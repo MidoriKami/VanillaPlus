@@ -1,6 +1,7 @@
 ﻿using System.Numerics;
-using KamiToolKit.Interfaces;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Interfaces;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
 
 namespace VanillaPlus.Features.HideUnwantedBanners.Nodes;
 
@@ -14,7 +15,7 @@ public class BannerConfigListItemNode : ListItemNode<BannerConfig>, IListItemNod
 
     public BannerConfigListItemNode() {
         checkboxNode = new CheckboxNode {
-            OnClick = OnCheckboxClicked,
+            OnChecked = newValue => ItemData?.IsSuppressed = newValue,
         };
         checkboxNode.AttachNode(this);
 
@@ -25,6 +26,16 @@ public class BannerConfigListItemNode : ListItemNode<BannerConfig>, IListItemNod
             FitTexture = true,
         };
         iconImageNode.AttachNode(imageContainerNode);
+
+        OnClick = _ => {
+            if (ItemData is null) return;
+
+            ItemData.IsSuppressed = !ItemData.IsSuppressed;
+            checkboxNode.IsChecked = ItemData.IsSuppressed;
+
+            IsSelected = false;
+            IsHovered = true;
+        };
     }
 
     protected override void OnSizeChanged() {
@@ -55,25 +66,9 @@ public class BannerConfigListItemNode : ListItemNode<BannerConfig>, IListItemNod
     protected override void SetNodeData(BannerConfig itemData) {
         iconImageNode.IconId = (uint)itemData.BannerId;
 
-        checkboxNode.OnClick = null;
-        checkboxNode.IsChecked = itemData.IsSuppressed;
-        checkboxNode.OnClick = newValue => {
-            itemData.IsSuppressed = newValue;
-        };
+        checkboxNode.SetValueSilent(itemData.IsSuppressed);
 
         textureResized = false;
-
-        OnClick = _ => {
-            itemData.IsSuppressed = !itemData.IsSuppressed;
-            checkboxNode.IsChecked = itemData.IsSuppressed;
-
-            IsSelected = false;
-            IsHovered = true;
-        };
-    }
-
-    private void OnCheckboxClicked(bool newValue) {
-        ItemData?.IsSuppressed = newValue;
     }
 
     public override void Update() {

@@ -1,6 +1,6 @@
 ﻿using System;
-using KamiToolKit.BaseTypes;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Primitives.NodeBase;
+using KamiToolKit.UI.Nodes.ComponentNode;
 
 namespace VanillaPlus.Classes;
 
@@ -10,7 +10,7 @@ public class CheckBoxConfig : BaseConfigEntry {
 
     public override NodeBase BuildNode() {
         return new CheckboxNode {
-            OnClick = OnOptionChanged,
+            OnChecked = OnOptionChanged,
             Height = 24.0f,
             String = Label,
             IsChecked = InitialState,

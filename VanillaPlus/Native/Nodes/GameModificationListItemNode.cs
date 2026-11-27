@@ -2,10 +2,11 @@
 using System.Threading.Tasks;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Classes;
-using KamiToolKit.Enums;
-using KamiToolKit.Interfaces;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Enums;
+using KamiToolKit.Core.Interfaces;
+using KamiToolKit.UI;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 using Addon = VanillaPlus.Utilities.Addon;
@@ -36,7 +37,7 @@ public class GameModificationListItemNode : ListItemNode<LoadedModification>, IL
         checkboxContainerNode.AttachNode(this);
 
         checkboxNode = new CheckboxNode {
-            OnClick = ToggleGameModification,
+            OnChecked = ToggleGameModification,
         };
 
         unsafe {

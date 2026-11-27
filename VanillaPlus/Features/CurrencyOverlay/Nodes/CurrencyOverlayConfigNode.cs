@@ -2,9 +2,11 @@ using System;
 using System.Numerics;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Components.Configuration;
-using KamiToolKit.Components.ConfigurationNodes;
-using KamiToolKit.Nodes;
+using KamiToolKit.Controls.Configuration;
+using KamiToolKit.Controls.ConfigurationNodes;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Features.CurrencyOverlay.Nodes;
 
@@ -43,7 +45,7 @@ public class CurrencyOverlayConfigNode : EntryConfigurationNode<CurrencySetting>
 
         layoutNode = new TabbedVerticalListNode {
             ItemSpacing = 6.0f,
-            FitWidth = true,
+            StretchWidth = true,
             NavIndex = 150,
             NavLeft = 1,
         };
@@ -51,33 +53,61 @@ public class CurrencyOverlayConfigNode : EntryConfigurationNode<CurrencySetting>
         layoutNode.AddNode(0, enableLowLimitCheckbox = new CheckboxNode {
             Height = 24.0f,
             String = Strings.CurrencyOverlay_LabelWarnBelowLimit,
+            OnChecked = newValue => {
+                ItemData?.EnableLowLimit = newValue;
+                SaveConfig?.Invoke();
+            },
         });
 
         layoutNode.AddNode(1, lowLimitInputNode = new NumericInputNode {
             Height = 24.0f,
+            OnValueUpdate = newValue => {
+                ItemData?.LowLimit = newValue;
+                SaveConfig?.Invoke();
+            },
         });
 
         layoutNode.AddNode(0, enableHighLimitCheckbox = new CheckboxNode {
             Height = 24.0f,
             String = Strings.CurrencyOverlay_LabelWarnAboveLimit,
+            OnChecked = newValue => {
+                ItemData?.EnableHighLimit = newValue;
+                SaveConfig?.Invoke();
+            },
         });
 
         layoutNode.AddNode(1, highLimitInputNode = new NumericInputNode {
             Height = 24.0f,
+            OnValueUpdate = newValue => {
+                ItemData?.HighLimit = newValue;
+                SaveConfig?.Invoke();
+            },
         });
 
         layoutNode.AddNode(0, [
             reverseIconCheckbox = new CheckboxNode {
                 Height = 24.0f,
                 String = Strings.CurrencyOverlay_LabelReverseIconPosition,
+                OnChecked = newValue => {
+                    ItemData?.IconReversed = newValue;
+                    SaveConfig?.Invoke();
+                },
             },
             reverseTextCheckbox = new CheckboxNode {
                 Height = 24.0f,
                 String = Strings.CurrencyOverlay_LabelReverseTextPosition,
+                OnChecked = newValue => {
+                    ItemData?.TextReversed = newValue;
+                    SaveConfig?.Invoke();
+                },
             },
             allowMovingCheckbox = new CheckboxNode {
                 Height = 24.0f,
                 String = Strings.CurrencyOverlay_LabelEnableMoving,
+                OnChecked = newValue => {
+                    ItemData?.IsNodeMoveable = newValue;
+                    SaveConfig?.Invoke();
+                },
             },
             new CategoryTextNode {
                 Height = 24.0f,
@@ -87,10 +117,18 @@ public class CurrencyOverlayConfigNode : EntryConfigurationNode<CurrencySetting>
                 Height = 24.0f,
                 Min = 0.50f,
                 Max = 3.00f,
+                OnValueUpdate = newValue => {
+                    ItemData?.Scale = newValue;
+                    SaveConfig?.Invoke();
+                },
             },
             fadeIfNoWarningsCheckbox = new CheckboxNode {
                 Height = 24.0f,
                 String = Strings.CurrencyOverlay_LabelFadeIfNoWarnings,
+                OnChecked = newValue => {
+                    ItemData?.FadeIfNoWarnings = newValue;
+                    SaveConfig?.Invoke();
+                },
             },
             new CategoryTextNode {
                 Height = 24.0f,
@@ -100,6 +138,10 @@ public class CurrencyOverlayConfigNode : EntryConfigurationNode<CurrencySetting>
                 Height = 24.0f,
                 Min = 0.0f,
                 Max = 0.90f,
+                OnValueUpdate = newValue => {
+                    ItemData?.FadePercent = newValue;
+                    SaveConfig?.Invoke();
+                },
             },
         ]);
 
@@ -119,10 +161,13 @@ public class CurrencyOverlayConfigNode : EntryConfigurationNode<CurrencySetting>
 
         layoutNode.Size = new Vector2(Width, Height - itemNameTextNode.Bounds.Bottom - 12.0f);
         layoutNode.Position = new Vector2(0.0f, itemNameTextNode.Bounds.Bottom + 12.0f);
-        layoutNode.RecalculateLayout();
     }
 
+    private CurrencySetting? ItemData { get; set; }
+
     protected override void PopulateEntryData(CurrencySetting entry) {
+        ItemData = entry;
+
         var itemInfo = IDataManager.Get().GetItem(entry.ItemId);
 
         iconImageNode.IconId = itemInfo.Icon;
@@ -130,74 +175,15 @@ public class CurrencyOverlayConfigNode : EntryConfigurationNode<CurrencySetting>
 
         itemNameTextNode.String = itemInfo.Name.ToString();
 
-        enableLowLimitCheckbox.OnClick = null;
-        enableLowLimitCheckbox.IsChecked = entry.EnableLowLimit;
-        enableLowLimitCheckbox.OnClick = newValue => {
-            entry.EnableLowLimit = newValue;
-            SaveConfig?.Invoke();
-        };
-
-        lowLimitInputNode.OnValueUpdate = null;
-        lowLimitInputNode.Value = entry.LowLimit;
-        lowLimitInputNode.OnValueUpdate = newValue => {
-            entry.LowLimit = newValue;
-            SaveConfig?.Invoke();
-        };
-
-        enableHighLimitCheckbox.OnClick = null;
-        enableHighLimitCheckbox.IsChecked = entry.EnableHighLimit;
-        enableHighLimitCheckbox.OnClick = newValue => {
-            entry.EnableHighLimit = newValue;
-            SaveConfig?.Invoke();
-        };
-
-        highLimitInputNode.OnValueUpdate = null;
-        highLimitInputNode.Value = entry.HighLimit;
-        highLimitInputNode.OnValueUpdate = newValue => {
-            entry.HighLimit = newValue;
-            SaveConfig?.Invoke();
-        };
-
-        reverseIconCheckbox.OnClick = null;
-        reverseIconCheckbox.IsChecked = entry.IconReversed;
-        reverseIconCheckbox.OnClick = newValue => {
-            entry.IconReversed = newValue;
-            SaveConfig?.Invoke();
-        };
-
-        reverseTextCheckbox.OnClick = null;
-        reverseTextCheckbox.IsChecked = entry.TextReversed;
-        reverseTextCheckbox.OnClick = newValue => {
-            entry.TextReversed = newValue;
-            SaveConfig?.Invoke();
-        };
-
-        allowMovingCheckbox.OnClick = null;
-        allowMovingCheckbox.IsChecked = entry.IsNodeMoveable;
-        allowMovingCheckbox.OnClick = newValue => {
-            entry.IsNodeMoveable = newValue;
-            SaveConfig?.Invoke();
-        };
-
-        scaleSliderNode.OnValueChanged = null;
-        scaleSliderNode.Value = entry.Scale;
-        scaleSliderNode.OnValueChanged = newValue => {
-            entry.Scale = newValue;
-            SaveConfig?.Invoke();
-        };
-
-        fadeIfNoWarningsCheckbox.OnClick = null;
-        fadeIfNoWarningsCheckbox.IsChecked = entry.FadeIfNoWarnings;
-        fadeIfNoWarningsCheckbox.OnClick = newValue => {
-            entry.FadeIfNoWarnings = newValue;
-            SaveConfig?.Invoke();
-        };
-
-        fadeSliderNode.OnValueChanged = null;
-        fadeSliderNode.Value = entry.FadePercent;
-        fadeSliderNode.OnValueChanged = newValue => {
-            entry.FadePercent = newValue;
-            SaveConfig?.Invoke();
-        };
+        enableLowLimitCheckbox.SetValueSilent(entry.EnableLowLimit);
+        lowLimitInputNode.SetValueSilent(entry.LowLimit);
+        enableHighLimitCheckbox.SetValueSilent(entry.EnableHighLimit);
+        highLimitInputNode.SetValueSilent(entry.HighLimit);
+        reverseIconCheckbox.SetValueSilent(entry.IconReversed);
+        reverseTextCheckbox.SetValueSilent(entry.TextReversed);
+        allowMovingCheckbox.SetValueSilent(entry.IsNodeMoveable);
+        scaleSliderNode.SetValueSilent(entry.Scale);
+        fadeIfNoWarningsCheckbox.SetValueSilent(entry.FadeIfNoWarnings);
+        fadeSliderNode.SetValueSilent(entry.FadePercent);
     }
 }

@@ -3,12 +3,13 @@ using System.Linq;
 using Dalamud.Game.Gui;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.BaseTypes;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Primitives.NativeAddon;
 using Lumina.Text.ReadOnly;
 using VanillaPlus.Classes;
 using VanillaPlus.Features.ListInventory.Nodes;
 using VanillaPlus.Utilities;
+using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Features.ListInventory.Addons;
 
@@ -20,7 +21,7 @@ public class InventoryListAddon : NativeAddon {
         new VerticalListNode {
             Position = ContentStartPosition,
             Size = ContentSize,
-            FitWidth = true,
+            StretchWidth = true,
             ItemSpacing = 4.0f,
             InitialNodes = [
                 new SearchInputNode {
@@ -30,7 +31,7 @@ public class InventoryListAddon : NativeAddon {
                 listNode = new ListNode<ItemStack, InventoryItemNode> {
                     Height = ContentSize.Y - 26.0f - 4.0f,
                     AutoResetScroll = false,
-                    OptionsList = [],
+                    Options = [],
                 },
             ],
 
@@ -63,10 +64,10 @@ public class InventoryListAddon : NativeAddon {
     }
 
     private void UpdateItemsList()
-        => listNode?.OptionsList = [
+        => listNode?.Options = [
             .. Inventory.GetInventoryStacks()
                 .Where(item => ItemStack.IsMatch(item, lastSearchString))
-                .OrderBy(item => item.ItemName),
+                .OrderBy(item => item.ItemName, StringComparer.OrdinalIgnoreCase),
         ];
 
     private ListNode<ItemStack, InventoryItemNode>? listNode;

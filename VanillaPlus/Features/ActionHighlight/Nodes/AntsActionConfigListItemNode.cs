@@ -1,11 +1,12 @@
 ﻿using System.Linq;
 using System.Numerics;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Enums;
-using KamiToolKit.Interfaces;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Enums;
+using KamiToolKit.Core.Interfaces;
 using Lumina.Excel.Sheets;
 using VanillaPlus.Features.ActionHighlight.Config;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
 
 namespace VanillaPlus.Features.ActionHighlight.Nodes;
 
@@ -24,9 +25,9 @@ public class AntsActionConfigListItemNode : ListItemNode<Action>, IListItemNode 
 
         var actionSetting = classJobConfig.ActionSettings.FirstOrDefault(actionSetting => actionSetting.ActionId == itemData.RowId);
 
-        checkboxNode.OnClick = null;
+        checkboxNode.OnChecked = null;
         checkboxNode.IsChecked = actionSetting?.IsEnabled ?? false;
-        checkboxNode.OnClick = newValue => {
+        checkboxNode.OnChecked = newValue => {
             if (actionSetting is not null) {
                 actionSetting.IsEnabled = newValue;
             }

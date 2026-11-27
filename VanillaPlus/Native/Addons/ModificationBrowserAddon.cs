@@ -4,10 +4,11 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.BaseTypes;
-using KamiToolKit.Classes;
-using KamiToolKit.Enums;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Primitives.NativeAddon;
+using KamiToolKit.Core.Enums;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Layout;
 using Lumina.Text.ReadOnly;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
@@ -31,7 +32,7 @@ public class ModificationBrowserAddon : NativeAddon {
         new VerticalListNode { // Main Container
             Position = ContentStartPosition,
             Size = ContentSize,
-            FitWidth = true,
+            StretchWidth = true,
             InitialNodes = [
                 new HorizontalListNode { // Search Container
                     Height = 28.0f,
@@ -44,7 +45,7 @@ public class ModificationBrowserAddon : NativeAddon {
                             Width = 28.0f,
                             TextTooltip = Strings.ModificationBrowser_PersistSearchTooltip,
                             IsChecked = System.SystemConfig.PersistSearch,
-                            OnClick = value => {
+                            OnChecked = value => {
                                 System.SystemConfig.PersistSearch = value;
                                 System.SystemConfig.Save();
                             },
@@ -55,7 +56,7 @@ public class ModificationBrowserAddon : NativeAddon {
                             AutoSelectAll = true,
                             String = System.SystemConfig.PersistSearch ? System.SystemConfig.CurrentSearch : string.Empty,
                             OnInputReceived = OnSearchInputReceived,
-                            OnFocusLost = () => {
+                            OnUnfocused = () => {
                                 if (System.SystemConfig.PersistSearch) {
                                     System.SystemConfig.Save();
                                 }
@@ -69,7 +70,7 @@ public class ModificationBrowserAddon : NativeAddon {
                     InitialNodes = [
                         new VerticalListNode { // Option Select Container
                             Width = ContentSize.X * 4.5f / 10.0f,
-                            FitWidth = true,
+                            StretchWidth = true,
                             InitialNodes = [
                                 new TabBarNode { // Option Category Select
                                     Height = 28.0f,
@@ -100,8 +101,8 @@ public class ModificationBrowserAddon : NativeAddon {
                                     NavIndex = 10,
                                     NavUp = 6,
                                     NavRight = 100,
-                                    OptionsList = GetModifications(),
-                                    OnItemSelected = selectedItem
+                                    Options = GetModifications(),
+                                    OnOptionSelected = selectedItem
                                         => modificationInfoNode?.SetDisplayedGameModification(selectedItem),
                                 },
                             ],
@@ -147,7 +148,7 @@ public class ModificationBrowserAddon : NativeAddon {
     }
 
     private void UpdateListNode() {
-        listNode?.OptionsList = GetModifications();
+        listNode?.Options = GetModifications();
         listNode?.ResetScroll();
         modificationInfoNode?.SetDisplayedGameModification(null);
     }
@@ -156,7 +157,7 @@ public class ModificationBrowserAddon : NativeAddon {
         try {
             searchRegex = new Regex(input.ToString(), RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
             System.SystemConfig.CurrentSearch = input.ToString();
-            listNode?.OptionsList = GetModifications();
+            listNode?.Options = GetModifications();
             listNode?.ResetScroll();
         }
         catch (RegexParseException) {
@@ -164,8 +165,8 @@ public class ModificationBrowserAddon : NativeAddon {
         }
     }
 
-    private List<LoadedModification> GetModifications() =>
-        System.ModificationManager.LoadedModifications
+    private List<LoadedModification> GetModifications() => [
+        .. System.ModificationManager.LoadedModifications
             .Where(ShouldShowByLoadedState)
             .Where(ShouldShowByCategory)
             .Where(loadedModification => searchRegex is null || loadedModification.Modification.ModificationInfo.IsMatch(searchRegex))
@@ -174,8 +175,8 @@ public class ModificationBrowserAddon : NativeAddon {
                 var isSeasonalGameMod = loadedModification.Modification.ModificationInfo.Type is ModificationType.Seasonal;
                 return DateTime.Now.IsSeasonalEvent ? !isSeasonalGameMod : isSeasonalGameMod;
             })
-            .ThenBy(loadedModification => loadedModification.Modification.ModificationInfo.DisplayName)
-            .ToList();
+            .ThenBy(loadedModification => loadedModification.Modification.ModificationInfo.DisplayName, StringComparer.OrdinalIgnoreCase),
+    ];
 
     private bool ShouldShowByCategory(LoadedModification loadedModification) => selectedCategory switch {
         BrowserSelectedCategory.All

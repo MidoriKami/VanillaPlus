@@ -1,6 +1,8 @@
 ﻿using System.Numerics;
-using KamiToolKit.BaseTypes;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Primitives.NodeBase;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Layout;
 using Lumina.Data.Parsing.Uld;
 using VanillaPlus.Native.Nodes;
 
@@ -17,7 +19,7 @@ public class NodeConfig<T> : IConfigEntry where T : NodeStyle, new() {
         var layoutNode = new VerticalListNode {
             Height = 24.0f,
             FitContents = true,
-            FitWidth = true,
+            StretchWidth = true,
             ItemSpacing = 4.0f,
         };
 

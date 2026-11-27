@@ -1,8 +1,8 @@
 ﻿using System;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.BaseTypes;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Primitives.NativeAddon;
 using VanillaPlus.Features.HideUnwantedBanners.Nodes;
+using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Features.HideUnwantedBanners.Addons;
 
@@ -13,7 +13,7 @@ public class HideUnwantedBannersAddon(HideUnwantedBannersConfig config) : Native
         listNode = new ListNode<BannerConfig, BannerConfigListItemNode> {
             Position = ContentStartPosition,
             Size = ContentSize,
-            OptionsList = config.BannerSettings,
+            Options = config.BannerSettings,
         };
         listNode.AttachNode(this);
     }

@@ -3,8 +3,9 @@ using System.Linq;
 using Dalamud.Game.ClientState.Fates;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.BaseTypes;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Primitives.NativeAddon;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Features.FateListWindow;
 
@@ -17,7 +18,7 @@ public class FateListAddon : NativeAddon {
             Size = ContentSize,
             AutoResetScroll = false,
             ItemSpacing = 3.0f,
-            OptionsList = [],
+            Options = [],
         };
         fateListNode.AttachNode(this);
     }
@@ -25,7 +26,7 @@ public class FateListAddon : NativeAddon {
     protected override unsafe void OnUpdate(AtkUnitBase* addon) {
         base.OnUpdate(addon);
 
-        fateListNode?.OptionsList = [
+        fateListNode?.Options = [
             .. IFateTable.Get()
                 .Where(fate => fate is { State: FateState.Running or FateState.Preparing })
                 .OrderBy(fate => fate.TimeRemaining),

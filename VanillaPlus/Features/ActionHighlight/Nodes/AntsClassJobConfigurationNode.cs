@@ -2,12 +2,13 @@
 using System.Linq;
 using System.Numerics;
 using Dalamud.Plugin.Services;
-using KamiToolKit.Components.ConfigurationNodes;
-using KamiToolKit.Nodes;
+using KamiToolKit.Controls.ConfigurationNodes;
 using Lumina.Data.Parsing.Uld;
 using Lumina.Excel.Sheets;
 using VanillaPlus.Features.ActionHighlight.Config;
 using Action = Lumina.Excel.Sheets.Action;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Features.ActionHighlight.Nodes;
 
@@ -35,9 +36,9 @@ public class AntsClassJobConfigurationNode : EntryConfigurationNode<AntsClassJob
 
         backgroundImageNode.IconId = 62000 + entry.ClassJobId;
 
-        actionsListNode.OptionsList = ActionHighlight.GetClassActions(classJob);
+        actionsListNode.Options = ActionHighlight.GetClassActions(classJob);
 
-        rolesListNode.OptionsList = [
+        rolesListNode.Options = [
             .. IDataManager.Get().GetExcelSheet<Action>()
                 .Where(action => action.ClassJobCategory.Value.ClassesJobs[(int)entry.ClassJobId])
                 .Where(action => action is { IsRoleAction: true, IsPvP: false }),
@@ -59,7 +60,7 @@ public class AntsClassJobConfigurationNode : EntryConfigurationNode<AntsClassJob
 
         actionsListNode = new ListNode<Action, AntsActionConfigListItemNode> {
             ItemSpacing = 6.0f,
-            OptionsList = [],
+            Options = [],
         };
         actionsListNode.AttachNode(ConfigurationContentNode);
 
@@ -71,7 +72,7 @@ public class AntsClassJobConfigurationNode : EntryConfigurationNode<AntsClassJob
 
         rolesListNode = new ListNode<Action, AntsActionConfigListItemNode> {
             ItemSpacing = 6.0f,
-            OptionsList = [],
+            Options = [],
         };
         rolesListNode.AttachNode(ConfigurationContentNode);
     }

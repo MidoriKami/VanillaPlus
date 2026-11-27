@@ -4,13 +4,15 @@ using System.Numerics;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.UI.Misc;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Components.ConfigurationNodes;
-using KamiToolKit.Enums;
-using KamiToolKit.Nodes;
+using KamiToolKit.Controls.ConfigurationNodes;
+using KamiToolKit.Core.Enums;
 using Lumina.Data.Parsing.Uld;
 using Lumina.Excel.Sheets;
 using Lumina.Text.ReadOnly;
 using VanillaPlus.Features.GearsetRedirect.Config;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Features.GearsetRedirect.Nodes;
 
@@ -29,7 +31,7 @@ public class GearsetEntryConfigNode : EntryConfigurationNode<GearsetRedirectionE
         gearsetNameTextNode.String = gearsetInfo->NameString;
         backgroundImageNode.IconId = (uint) (62000 + gearsetInfo->ClassJob);
 
-        redirectionsListNode.OptionsList = entry.Redirections;
+        redirectionsListNode.Options = entry.Redirections;
     }
 
     public GearsetEntryConfigNode() {
@@ -42,7 +44,7 @@ public class GearsetEntryConfigNode : EntryConfigurationNode<GearsetRedirectionE
         layoutContainerNode = new VerticalListNode {
             FirstItemSpacing = 8.0f,
             ItemSpacing = 4.0f,
-            FitWidth = true,
+            StretchWidth = true,
             InitialNodes = [
                 gearsetNameTextNode = new TextNode {
                     Height = 64.0f,
@@ -60,8 +62,8 @@ public class GearsetEntryConfigNode : EntryConfigurationNode<GearsetRedirectionE
                 redirectionsListNode = new ListNode<RedirectionConfig, RedirectionEntryListItemNode> {
                     Height = 325.0f,
                     ItemSpacing = 4.0f,
-                    OptionsList = [],
-                    OnItemSelected = OnListItemSelected,
+                    Options = [],
+                    OnOptionSelected = OnListItemSelected,
                 },
             ],
         };
@@ -98,11 +100,9 @@ public class GearsetEntryConfigNode : EntryConfigurationNode<GearsetRedirectionE
         backgroundImageNode.Position = Size / 2.0f - backgroundImageNode.Size / 2.0f;
 
         layoutContainerNode.Size = new Vector2(Width, Height - 26.0f);
-        layoutContainerNode.RecalculateLayout();
 
         buttonLayoutNode.Size = new Vector2(Width, 26.0f);
         buttonLayoutNode.Position = new Vector2(0.0f, layoutContainerNode.Bounds.Bottom);
-        buttonLayoutNode.RecalculateLayout();
     }
 
     private void OnListItemSelected(RedirectionConfig? selectedOption) {
@@ -113,7 +113,7 @@ public class GearsetEntryConfigNode : EntryConfigurationNode<GearsetRedirectionE
     private unsafe void OnSearchInputChanged(ReadOnlySeString searchString) {
         var regex = searchString.AsRegex();
 
-        redirectionsListNode.OptionsList = redirectionEntry?.Redirections.Where(entry => {
+        redirectionsListNode.Options = redirectionEntry?.Redirections.Where(entry => {
             var targetGearset = RaptureGearsetModule.Instance()->GetGearset(entry.AlternateGearsetId);
             if (targetGearset is null) return false;
 
@@ -131,7 +131,7 @@ public class GearsetEntryConfigNode : EntryConfigurationNode<GearsetRedirectionE
         GearsetRedirect.CreateRedirectionAddon?.OnSelectionConfirmed = newRedirection => {
             if (newRedirection is { TerritoryType: not 0 }) {
                 redirectionEntry?.Redirections.Add(newRedirection);
-                redirectionsListNode.OptionsList = redirectionEntry?.Redirections ?? [];
+                redirectionsListNode.Options = redirectionEntry?.Redirections ?? [];
                 SaveConfig?.Invoke();
             }
         };
@@ -144,7 +144,7 @@ public class GearsetEntryConfigNode : EntryConfigurationNode<GearsetRedirectionE
         if (redirectionEntry is null) return;
 
         redirectionEntry.Redirections.Remove(selectedConfigOption);
-        redirectionsListNode.OptionsList = redirectionEntry.Redirections;
+        redirectionsListNode.Options = redirectionEntry.Redirections;
         SaveConfig?.Invoke();
     }
 

@@ -1,10 +1,11 @@
 ﻿using System.Numerics;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Classes;
-using KamiToolKit.Enums;
-using KamiToolKit.Interfaces;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Enums;
+using KamiToolKit.Core.Interfaces;
 using VanillaPlus.Features.CosmicExplorationProgressWindow.Classes;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.Layout;
+using KamiToolKit.UI;
 
 namespace VanillaPlus.Features.CosmicExplorationProgressWindow.Nodes;
 
@@ -76,7 +77,6 @@ public sealed class WksProgressListItemNode : ListItemNode<Progress>, IListItemN
         base.OnSizeChanged();
 
         layoutNode.Size = Size;
-        layoutNode.RecalculateLayout();
     }
 
     public uint IconId {

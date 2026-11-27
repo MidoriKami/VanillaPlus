@@ -3,13 +3,15 @@ using System.Numerics;
 using System.Threading.Tasks;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.BaseTypes;
-using KamiToolKit.Components.Search;
-using KamiToolKit.Enums;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Primitives.NativeAddon;
+using KamiToolKit.Controls.Search;
+using KamiToolKit.Core.Enums;
 using Lumina.Data.Parsing.Uld;
 using Lumina.Extensions;
 using VanillaPlus.Features.GearsetRedirect.Config;
+using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Features.GearsetRedirect.Addons;
 
@@ -31,7 +33,7 @@ public class NewRedirectionAddon : NativeAddon {
         new VerticalListNode {
             Position = ContentStartPosition,
             Size = new Vector2(ContentSize.X, ContentSize.Y - 26.0f),
-            FitWidth = true,
+            StretchWidth = true,
             FirstItemSpacing = 24.0f,
             ItemSpacing = 8.0f,
             InitialNodes = [

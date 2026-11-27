@@ -7,14 +7,14 @@ using Dalamud.Hooking;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Controllers;
-using KamiToolKit.Enums;
-using KamiToolKit.Nodes;
-using KamiToolKit.Nodes.Simplified;
-using KamiToolKit.Timelines;
+using KamiToolKit.Services.Controllers;
+using KamiToolKit.Core.Enums;
+using KamiToolKit.UI.Nodes.Simplified;
+using KamiToolKit.Services.Timelines;
 using Lumina.Excel.Sheets;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
+using KamiToolKit.UI.Nodes;
 
 namespace VanillaPlus.Features.FancyLoadingScreens;
 
@@ -30,7 +30,7 @@ public class FancyLoadingScreens : GameModification {
     private Hook<Telepo.Delegates.Teleport>? teleportHook;
 
     private AddonController? locationTitleController;
-    private TimelineNode<SimpleImageNode>? artworkImageNode;
+    private AnimationNode<SimpleImageNode>? artworkImageNode;
     private bool isTeleporting;
 
     public override async Task OnEnableAsync() {
@@ -67,7 +67,7 @@ public class FancyLoadingScreens : GameModification {
     }
 
     private unsafe void OnLocationTitleSetup(AtkUnitBase* addon) {
-        artworkImageNode = new TimelineNode<SimpleImageNode> {
+        artworkImageNode = new AnimationNode<SimpleImageNode> {
             ContentNode = {
                 FitTexture = true,
             },

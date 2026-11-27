@@ -2,8 +2,10 @@ using System;
 using System.Linq;
 using System.Numerics;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.BaseTypes;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Primitives.NativeAddon;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Features.LocationDisplay;
 
@@ -129,7 +131,7 @@ public class LocationDisplayConfigAddon : NativeAddon {
             Position = new Vector2(ContentStartPosition.X, infoBarTooltipLayoutNode.Y + infoBarTooltipLayoutNode.Height + 15.0f),
             String = Strings.LocationDisplay_ShowInstanceNumber,
             IsChecked = Config.ShowInstanceNumber,
-            OnClick = newValue => {
+            OnChecked = newValue => {
                 Config.ShowInstanceNumber = newValue;
                 Config.Save();
             },
@@ -141,7 +143,7 @@ public class LocationDisplayConfigAddon : NativeAddon {
             Position = new Vector2(ContentStartPosition.X, showInstanceNumberNode.Y + showInstanceNumberNode.Height),
             String = Strings.LocationDisplay_ShowPreciseHousing,
             IsChecked = Config.UsePreciseHousingLocation,
-            OnClick = newValue => {
+            OnChecked = newValue => {
                 Config.UsePreciseHousingLocation = newValue;
                 Config.Save();
             },

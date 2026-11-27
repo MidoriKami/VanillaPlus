@@ -2,10 +2,11 @@
 using System.Linq;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.BaseTypes;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Primitives.NativeAddon;
 using Lumina.Text.ReadOnly;
 using VanillaPlus.Features.QuestListWindow.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Features.QuestListWindow.Addons;
 
@@ -17,7 +18,7 @@ public class QuestListAddon : NativeAddon {
         new VerticalListNode {
             Position = ContentStartPosition,
             Size = ContentSize,
-            FitWidth = true,
+            StretchWidth = true,
             ItemSpacing = 4.0f,
             InitialNodes = [
                 new SearchInputNode {
@@ -28,7 +29,7 @@ public class QuestListAddon : NativeAddon {
                     Height = ContentSize.Y - 26.0f - 4.0f,
                     AutoResetScroll = false,
                     ItemSpacing = 3.0f,
-                    OptionsList = [],
+                    Options = [],
                 },
             ],
         }.AttachNode(this);
@@ -37,7 +38,7 @@ public class QuestListAddon : NativeAddon {
     protected override unsafe void OnUpdate(AtkUnitBase* addon) {
         base.OnUpdate(addon);
 
-        listNode?.OptionsList = [
+        listNode?.Options = [
             .. Map.Instance()->UnacceptedQuestMarkers
                 .Where(item => lastSearchString == string.Empty || MarkerInfoExtensions.IsRegexMatch(item, lastSearchString))
                 .OrderBy(item => item.Distance),

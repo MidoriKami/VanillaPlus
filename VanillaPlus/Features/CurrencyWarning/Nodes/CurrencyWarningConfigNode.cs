@@ -1,16 +1,18 @@
 ﻿using System;
-using System.Linq;
 using System.Numerics;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Classes;
-using KamiToolKit.Components.ConfigurationNodes;
-using KamiToolKit.Nodes;
+using KamiToolKit.Controls.ConfigurationNodes;
 using VanillaPlus.Enums;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Features.CurrencyWarning.Nodes;
 
 public class CurrencyWarningConfigNode : EntryConfigurationNode<CurrencyWarningSetting> {
+    private CurrencyWarningSetting? ItemData { get; set; }
+
     private readonly TextNode itemNameTextNode;
     private readonly IconImageNode iconImageNode;
     private readonly MultiStateButtonNode<WarningMode> modeStateButton;
@@ -36,10 +38,18 @@ public class CurrencyWarningConfigNode : EntryConfigurationNode<CurrencyWarningS
             InitialTabbedNodes = [
                 new TabbedListEntry(0, modeStateButton = new MultiStateButtonNode<WarningMode> {
                     Size = new Vector2(200.0f, 24.0f),
-                    States = Enum.GetValues<WarningMode>().ToList(),
+                    States = [.. Enum.GetValues<WarningMode>()],
+                    OnStateChanged = newState => {
+                        ItemData?.Mode = newState;
+                        SaveConfig?.Invoke();
+                    },
                 }),
                 new TabbedListEntry(1, limitInput = new NumericInputNode {
                     Size = new Vector2(160.0f, 24.0f),
+                    OnValueUpdate = newValue => {
+                        ItemData?.Limit = newValue;
+                        SaveConfig?.Invoke();
+                    },
                 }),
             ],
         };
@@ -47,24 +57,15 @@ public class CurrencyWarningConfigNode : EntryConfigurationNode<CurrencyWarningS
     }
 
     protected override void PopulateEntryData(CurrencyWarningSetting entry) {
+        ItemData = entry;
+
         var item = IDataManager.Get().GetItem(entry.ItemId);
         itemNameTextNode.String = item.Name.ToString();
         iconImageNode.IconId = item.Icon;
 
-        modeStateButton.OnStateChanged = null;
-        modeStateButton.SelectedState = entry.Mode;
-        modeStateButton.OnStateChanged = newState => {
-            entry.Mode = newState;
-            SaveConfig?.Invoke();
-        };
-
-        limitInput.OnValueUpdate = null;
+        modeStateButton.SetValueSilent(entry.Mode);
+        limitInput.SetValueSilent(entry.Limit);
         limitInput.Max = (int)item.StackSize;
-        limitInput.Value = entry.Limit;
-        limitInput.OnValueUpdate = newValue => {
-            entry.Limit = newValue;
-            SaveConfig?.Invoke();
-        };
     }
 
     protected override void OnSizeChanged() {
@@ -78,6 +79,5 @@ public class CurrencyWarningConfigNode : EntryConfigurationNode<CurrencyWarningS
 
         optionsContainer.Width = Width - 60.0f;
         optionsContainer.Position = new Vector2(40.0f, 80.0f);
-        optionsContainer.RecalculateLayout();
     }
 }

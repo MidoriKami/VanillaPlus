@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Numerics;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.BaseTypes;
-using KamiToolKit.Enums;
-using KamiToolKit.Nodes;
-using KamiToolKit.Nodes.Simplified;
+using KamiToolKit.Core.Primitives.NativeAddon;
+using KamiToolKit.Core.Enums;
+using KamiToolKit.UI.Nodes.Simplified;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Native.Addons;
 
@@ -50,7 +52,7 @@ public class SeasonEventAddon : NativeAddon {
             Position = ContentStartPosition,
             Anchor = VerticalListAnchor.Top,
             FitContents = true,
-            FitWidth = true,
+            StretchWidth = true,
             InitialNodes = [
                 new TextNode {
                     Height = 64.0f,

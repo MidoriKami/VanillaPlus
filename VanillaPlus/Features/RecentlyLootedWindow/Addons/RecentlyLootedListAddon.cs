@@ -5,9 +5,9 @@ using Dalamud.Game.Inventory.InventoryEventArgTypes;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.BaseTypes;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Primitives.NativeAddon;
 using VanillaPlus.Utilities;
+using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Features.RecentlyLootedWindow.Addons;
 
@@ -19,7 +19,7 @@ public class RecentlyLootedListAddon : NativeAddon {
         listNode = new ListNode<LootedItemInfo, LootedItemListItemNode> {
             Position = ContentStartPosition,
             Size = ContentSize,
-            OptionsList = lootedItems,
+            Options = lootedItems,
         };
 
         listNode.AttachNode(this);
@@ -82,7 +82,7 @@ public class RecentlyLootedListAddon : NativeAddon {
             ];
         }
 
-        listNode?.OptionsList = lootedItems;
+        listNode?.Options = lootedItems;
     }
 
     private bool enableTracking;

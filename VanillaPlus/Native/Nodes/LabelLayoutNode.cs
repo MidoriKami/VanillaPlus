@@ -1,18 +1,29 @@
 ﻿using System.Linq;
 using System.Numerics;
-using KamiToolKit.BaseTypes.ComponentNode;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Primitives.ComponentNode;
+using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Native.Nodes;
 
+// Todo: Remove this with NodeBuilder
 public class LabelLayoutNode : LayoutListNode {
 
     public bool FillWidth { get; set; }
 
-    public int NavUp { get; set; }
-    public int NavDown { get; set; }
+    protected override void OnUpdateSizes() {
+        if (Nodes.Count is 0) return;
 
-    protected override void OnRecalculateLayout() {
+        var labelNode = Nodes[0];
+        var labelNodeWidth = labelNode.Width;
+
+        foreach (var node in Nodes.Skip(1)) {
+            if (FillWidth) {
+                node.Width = (Width - labelNodeWidth - FirstItemSpacing) / (Nodes.Count - 1);
+            }
+        }
+    }
+
+    protected override void OnUpdateLayout() {
         if (Nodes.Count is 0) return;
 
         var labelNode = Nodes[0];
@@ -24,15 +35,11 @@ public class LabelLayoutNode : LayoutListNode {
         foreach (var node in Nodes.Skip(1)) {
             node.X = position;
 
-            if (FillWidth) {
-                node.Width = (Width - labelNodeWidth - FirstItemSpacing) / (Nodes.Count - 1);
-            }
-
             position += node.Width + ItemSpacing;
         }
     }
 
-    protected override void OnRecalculateNavigation() {
+    protected override void OnUpdateControllerNav() {
         var componentNodes = NodeList.OfType<ComponentNode>().ToList();
         if (componentNodes.Count is 0) return;
 

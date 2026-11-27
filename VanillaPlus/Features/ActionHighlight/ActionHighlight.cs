@@ -1,17 +1,19 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
 using Dalamud.Hooking;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game;
-using KamiToolKit.Components.Search;
+using KamiToolKit.Controls.Search;
 using Lumina.Excel.Sheets;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 using VanillaPlus.Features.ActionHighlight.Config;
 
-using AntsConfigAddon = KamiToolKit.Components.Configuration.TabbedConfigurationAddon<
+using Action = Lumina.Excel.Sheets.Action;
+using AntsConfigAddon = KamiToolKit.Controls.Configuration.TabbedConfigurationAddon<
     VanillaPlus.Features.ActionHighlight.Config.AntsClassJobConfig,
     VanillaPlus.Features.ActionHighlight.Nodes.AntsClassJobListItemNode,
     VanillaPlus.Features.ActionHighlight.Nodes.AntsClassJobConfigurationNode,
@@ -176,7 +178,7 @@ public class ActionHighlight : GameModification {
         Task.Run(() => {
             var results = Config.ClassJobConfigs
                 .Where(entry => entry.ClassJobId is not 0)
-                .OrderBy(entry => ISeStringEvaluator.Get().EvaluateFromAddon(981, [entry.ClassJobId]).ToString())
+                .OrderBy(entry => ISeStringEvaluator.Get().EvaluateFromAddon(981, [entry.ClassJobId]).ToString(), StringComparer.OrdinalIgnoreCase)
                 .ToList();
 
             IFramework.Get().Run(() => {

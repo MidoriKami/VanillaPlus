@@ -8,11 +8,15 @@ using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.BaseTypes;
-using KamiToolKit.Enums;
-using KamiToolKit.Nodes;
-using KamiToolKit.Nodes.Simplified;
+using KamiToolKit.Core.Primitives.NativeAddon;
+using KamiToolKit.Core.Primitives.NodeBase;
+using KamiToolKit.Core.Enums;
+using KamiToolKit.UI.Nodes.Simplified;
 using Lumina.Text.ReadOnly;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Layout;
+using KamiToolKit.UI.Nodes.Parts;
 
 namespace VanillaPlus.Features.BetterTeleportWindow;
 
@@ -48,18 +52,18 @@ public class TeleportAddon(BetterTeleportWindowConfig config) : NativeAddon {
             InitialNodes = [
                 new VerticalListNode { // Premade options + Region Lists
                     Width = ContentSize.X * 2.0f / 5.0f - itemSpacing,
-                    FitWidth = true,
+                    StretchWidth = true,
                     ItemSpacing = itemSpacing,
                     InitialNodes = [
                         new VerticalListNode { // Premade Options
                             FitContents = true,
-                            FitWidth = true,
+                            StretchWidth = true,
                             InitialNodes = GetPremadeNodes(),
                         },
                         new HorizontalLineNode { Height = 2.0f },
                         new VerticalListNode { // Regions
                             FitContents = true,
-                            FitWidth = true,
+                            StretchWidth = true,
                             ItemSpacing = itemSpacing / 2.0f,
                             InitialNodes = GetRegionNodes(),
                         },
@@ -69,7 +73,7 @@ public class TeleportAddon(BetterTeleportWindowConfig config) : NativeAddon {
                 new VerticalListNode { // Searchbar + Results
                     Width = ContentSize.X * 3.0f / 5.0f - itemSpacing,
                     ItemSpacing = itemSpacing,
-                    FitWidth = true,
+                    StretchWidth = true,
                     InitialNodes = [
                         new HorizontalListNode { // Search Container
                             Height = 28.0f,
@@ -86,7 +90,7 @@ public class TeleportAddon(BetterTeleportWindowConfig config) : NativeAddon {
                                     Size = new Vector2(28.0f, 28.0f),
                                     IsChecked = config.AutoFocusSearch,
                                     TextTooltip = Strings.BetterTeleportWindow_TooltipAutoFocus,
-                                    OnClick = newValue => {
+                                    OnChecked = newValue => {
                                         config.AutoFocusSearch = newValue;
                                         config.Save();
                                     },
@@ -96,7 +100,7 @@ public class TeleportAddon(BetterTeleportWindowConfig config) : NativeAddon {
                         listNode = new ListNode<IAetheryteEntry, TeleportListItemNode> { // Results
                             Height = ContentSize.Y - 28.0f - itemSpacing * 2.0f,
                             ItemSpacing = itemSpacing * 1.5f,
-                            OptionsList = [ .. IAetheryteList.Get() ],
+                            Options = [ .. IAetheryteList.Get() ],
                         },
                     ],
                 },
@@ -189,7 +193,7 @@ public class TeleportAddon(BetterTeleportWindowConfig config) : NativeAddon {
     }
 
     private void OnSearchBoxReturnPressed(ReadOnlySeString obj)
-        => listNode?.OptionsList.FirstOrDefault()?.Teleport();
+        => listNode?.Options.FirstOrDefault()?.Teleport();
 
     public unsafe void SetPreviewImage(IAetheryteEntry? entry) {
         if (entry is null) return;
@@ -277,7 +281,7 @@ public class TeleportAddon(BetterTeleportWindowConfig config) : NativeAddon {
     }
 
     private void OnSearchBoxInputReceived(ReadOnlySeString searchString) {
-        listNode?.OptionsList = currentMode switch {
+        listNode?.Options = currentMode switch {
             ListMode.All => [.. IAetheryteList.Get().Where(entry => IsMatch(entry, searchString))],
             ListMode.Region => [.. IAetheryteList.Get().Where(entry => entry.RegionId == currentRegionId && IsMatch(entry, searchString))],
             ListMode.Cities => [.. IAetheryteList.Get().Where(entry => entry.AetheryteData.ValueNullable?.AethernetGroup is not 0 && IsMatch(entry, searchString))],
@@ -285,8 +289,8 @@ public class TeleportAddon(BetterTeleportWindowConfig config) : NativeAddon {
             _ => [.. IAetheryteList.Get().Where(entry => IsMatch(entry, searchString))],
         };
 
-        if (listNode?.OptionsList.Count > 0) {
-            SetPreviewImage(listNode?.OptionsList.FirstOrDefault());
+        if (listNode?.Options.Count > 0) {
+            SetPreviewImage(listNode?.Options.FirstOrDefault());
         }
         else {
             ClearPreviewImage();

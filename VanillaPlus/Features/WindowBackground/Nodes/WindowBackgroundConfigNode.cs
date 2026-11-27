@@ -2,10 +2,10 @@
 using System.Numerics;
 using Dalamud.Interface;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Classes;
-using KamiToolKit.Components.ConfigurationNodes;
-using KamiToolKit.Components.DataConfigNodes;
-using KamiToolKit.Nodes;
+using KamiToolKit.Controls.ConfigurationNodes;
+using KamiToolKit.Controls.DataInput;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Features.WindowBackground.Nodes;
 
@@ -25,7 +25,7 @@ public class WindowBackgroundConfigNode : EntryConfigurationNode<WindowBackgroun
 
         verticalListNode = new TabbedVerticalListNode {
             ItemSpacing = 20.0f,
-            FitWidth = true,
+            StretchWidth = true,
             InitialTabbedNodes = [
                 new TabbedListEntry(0, new CategoryTextNode {
                     String = Strings.WindowBackground_CategoryBackgroundColor,
@@ -51,7 +51,6 @@ public class WindowBackgroundConfigNode : EntryConfigurationNode<WindowBackgroun
 
         verticalListNode.Width = Width;
         verticalListNode.Position = new Vector2(0.0f, Height / 3.0f);
-        verticalListNode.RecalculateLayout();
     }
 
     protected override void PopulateEntryData(WindowBackgroundSetting entry) {

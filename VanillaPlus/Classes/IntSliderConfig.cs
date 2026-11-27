@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Numerics;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.BaseTypes;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Primitives.NodeBase;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Classes;
 
@@ -19,7 +21,7 @@ public class IntSliderConfig : BaseConfigEntry {
         var sliderNode = new SliderNode {
             Size = new Vector2(175.0f, 24.0f),
             Range = Range,
-            OnValueChanged = OnOptionChanged,
+            OnValueUpdate = OnOptionChanged,
             Value = InitialValue,
         };
 

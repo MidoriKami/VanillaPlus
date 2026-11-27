@@ -1,7 +1,8 @@
 ﻿using System;
 using System.Numerics;
-using KamiToolKit.Classes;
-using KamiToolKit.Nodes;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Features.ActionHighlight.Nodes;
 
@@ -23,7 +24,7 @@ public class AntsGeneralConfigurationNode : ResNode {
                 new TabbedListEntry(2, [
                     new CheckboxNode {
                         IsChecked = ActionHighlight.Config.ShowOnlyInCombat,
-                        OnClick = value => {
+                        OnChecked = value => {
                             ActionHighlight.Config.ShowOnlyInCombat = value;
                             ActionHighlight.Config.Save();
                         },
@@ -32,7 +33,7 @@ public class AntsGeneralConfigurationNode : ResNode {
                     },
                     new CheckboxNode {
                         IsChecked = ActionHighlight.Config.AntOnlyOnFinalStack,
-                        OnClick = value => {
+                        OnChecked = value => {
                             ActionHighlight.Config.AntOnlyOnFinalStack = value;
                             ActionHighlight.Config.Save();
                         },
@@ -41,7 +42,7 @@ public class AntsGeneralConfigurationNode : ResNode {
                     },
                     new CheckboxNode {
                         IsChecked = ActionHighlight.Config.ShowOnlyUsableActions,
-                        OnClick = value => {
+                        OnChecked = value => {
                             ActionHighlight.Config.ShowOnlyUsableActions = value;
                             ActionHighlight.Config.Save();
                         },
@@ -50,7 +51,7 @@ public class AntsGeneralConfigurationNode : ResNode {
                     },
                     new CheckboxNode {
                         IsChecked = ActionHighlight.Config.UseGlocalPreAntMs,
-                        OnClick = value => {
+                        OnChecked = value => {
                             ActionHighlight.Config.UseGlocalPreAntMs = value;
                             ActionHighlight.Config.Save();
                         },
@@ -79,7 +80,6 @@ public class AntsGeneralConfigurationNode : ResNode {
         base.OnSizeChanged();
 
         settingsListNode.Size = Size;
-        settingsListNode.RecalculateLayout();
     }
 
     private readonly TabbedVerticalListNode settingsListNode;

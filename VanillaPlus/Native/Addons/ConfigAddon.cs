@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.BaseTypes;
-using KamiToolKit.BaseTypes.ComponentNode;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Primitives.NativeAddon;
 using VanillaPlus.Classes;
+using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Layout;
+using KamiToolKit.Core.Primitives.ComponentNode;
 
 namespace VanillaPlus.Native.Addons;
 
@@ -26,7 +27,7 @@ public class ConfigAddon : NativeAddon {
         configurationListNode = new ScrollingNode<TabbedVerticalListNode> {
             ContentNode = {
                 FitContents = true,
-                FitWidth = true,
+                StretchWidth = true,
                 NavIndex = 1,
             },
             AutoHideScrollBar = true,
@@ -51,8 +52,6 @@ public class ConfigAddon : NativeAddon {
     private void RecalculateWindowSize() {
         if (configurationListNode is null) return;
 
-        configurationListNode.RecalculateSizes();
-
         if (configurationListNode.ContentNode.Height < MaximumHeight) {
             Size = new Vector2(Width, configurationListNode.ContentNode.Height + ContentStartPosition.Y + 24.0f);
         }
@@ -64,11 +63,9 @@ public class ConfigAddon : NativeAddon {
 
         configurationListNode.Size = ContentSize + new Vector2(0.0f, ContentPadding.Y);
         configurationListNode.Position = ContentStartPosition - new Vector2(0.0f, ContentPadding.Y);
-        configurationListNode.RecalculateSizes();
 
         foreach (var node in configurationListNode.ContentNode.GetNodes<TabbedVerticalListNode>()) {
             node.Width = configurationListNode.ContentNode.Width;
-            node.RecalculateLayout();
         }
     }
 

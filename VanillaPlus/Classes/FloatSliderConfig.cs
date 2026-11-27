@@ -1,6 +1,7 @@
 ﻿using System.Numerics;
-using KamiToolKit.BaseTypes;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Primitives.NodeBase;
+using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Classes;
 
@@ -21,7 +22,7 @@ public class FloatSliderConfig : BaseConfigEntry {
             Position = new Vector2(0.0f, 4.0f),
             Min = MinValue,
             Max = MaxValue,
-            OnValueChanged = OnOptionChanged,
+            OnValueUpdate = OnOptionChanged,
             Value = InitialValue,
             Step = StepSpeed,
         };

@@ -6,11 +6,11 @@ using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game.WKS;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.BaseTypes;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Primitives.NativeAddon;
 using Lumina.Excel.Sheets;
 using VanillaPlus.Features.CosmicExplorationProgressWindow.Classes;
 using VanillaPlus.Features.CosmicExplorationProgressWindow.Nodes;
+using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Features.CosmicExplorationProgressWindow.Addons;
 
@@ -34,7 +34,7 @@ public class CosmicExplorationProgressAddon : NativeAddon {
         listNode = new ListNode<Progress, WksProgressListItemNode> {
             Position = ContentStartPosition,
             Size = ContentSize,
-            OptionsList = [.. allOptions.Where(entry => entry.JobId == IPlayerState.Get().ClassJob.Value.RowId - 7)],
+            Options = [.. allOptions.Where(entry => entry.JobId == IPlayerState.Get().ClassJob.Value.RowId - 7)],
             ItemSpacing = 0.0f,
         };
         listNode.AttachNode(this);
@@ -69,10 +69,10 @@ public class CosmicExplorationProgressAddon : NativeAddon {
 
         if (lastClassJob != IPlayerState.Get().ClassJob.Value.RowId) {
             lastClassJob = IPlayerState.Get().ClassJob.Value.RowId;
-            listNode.OptionsList = [.. allOptions.Where(entry => entry.JobId == lastClassJob - 7)];
+            listNode.Options = [.. allOptions.Where(entry => entry.JobId == lastClassJob - 7)];
         }
 
-        foreach (var progress in listNode.OptionsList) {
+        foreach (var progress in listNode.Options) {
             progress.Current = research->GetCurrentAnalysis(progress.JobId, progress.ResearchType);
             progress.Needed = research->GetNeededAnalysis(progress.JobId, progress.ResearchType);
             progress.Max = research->GetMaxAnalysis(progress.JobId, progress.ResearchType);

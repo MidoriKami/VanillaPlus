@@ -1,9 +1,10 @@
 ﻿using System;
 using System.Numerics;
-using KamiToolKit.Classes;
-using KamiToolKit.Components.Icons;
-using KamiToolKit.Enums;
-using KamiToolKit.Nodes;
+using KamiToolKit.Data.Icons;
+using KamiToolKit.Core.Enums;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Features.CurrencyWarning.Nodes;
 
@@ -35,7 +36,7 @@ public class CurrencyWarningGeneralConfigNode : ResNode {
                                 Size = new Vector2(200.0f, 26.0f),
                                 String = Strings.CurrencyWarning_EnableMoving,
                                 IsChecked = config.IsMoveable,
-                                OnClick = newValue => {
+                                OnChecked = newValue => {
                                     config.IsMoveable = newValue;
                                     config.Save();
                                 },
@@ -44,7 +45,7 @@ public class CurrencyWarningGeneralConfigNode : ResNode {
                                 Size = new Vector2(200.0f, 26.0f),
                                 String = Strings.CurrencyWarning_PlayAnimations,
                                 IsChecked = config.PlayAnimations,
-                                OnClick = newValue => {
+                                OnChecked = newValue => {
                                     config.PlayAnimations = newValue;
                                     config.Save();
                                 },
@@ -53,7 +54,7 @@ public class CurrencyWarningGeneralConfigNode : ResNode {
                                 Size = new Vector2(200.0f, 26.0f),
                                 String = Strings.CurrencyWarning_LabelHideInDuties,
                                 IsChecked = config.HideInDuties,
-                                OnClick = newValue => {
+                                OnChecked = newValue => {
                                     config.HideInDuties = newValue;
                                     config.Save();
                                 },
@@ -68,7 +69,7 @@ public class CurrencyWarningGeneralConfigNode : ResNode {
                             Min = 0.25f,
                             Max = 4.00f,
                             Value = config.Scale,
-                            OnValueChanged = newValue => {
+                            OnValueUpdate = newValue => {
                                 config.Scale = newValue;
                                 config.Save();
                             },
@@ -135,6 +136,5 @@ public class CurrencyWarningGeneralConfigNode : ResNode {
         base.OnSizeChanged();
 
         mainLayoutContainer.Size = Size;
-        mainLayoutContainer.RecalculateLayout();
     }
 }

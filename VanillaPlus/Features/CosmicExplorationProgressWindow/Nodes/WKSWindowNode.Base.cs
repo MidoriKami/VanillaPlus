@@ -1,10 +1,13 @@
 ﻿using System.Numerics;
 using Dalamud.Utility.Numerics;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Classes;
-using KamiToolKit.Enums;
-using KamiToolKit.Nodes;
-using KamiToolKit.Nodes.Simplified;
+using KamiToolKit.Core.Enums;
+using KamiToolKit.UI.Nodes.Simplified;
+using Lumina.Text.ReadOnly;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Parts;
+using KamiToolKit.UI;
 
 namespace VanillaPlus.Features.CosmicExplorationProgressWindow.Nodes;
 
@@ -202,10 +205,25 @@ public sealed unsafe partial class WksWindowNode : WindowNodeBase {
     private static Vector2 BorderThickness => new(17.0f, 22.0f);
     private static Vector2 ContentPadding => new(HorizontalPadding, VerticalPadding);
 
+    public override ReadOnlySeString Title { get; set; }
+
+    public override ReadOnlySeString Subtitle { get; set; }
+
+    public override bool ShowCloseButton {
+        get => closeButtonNode.IsVisible;
+        set => closeButtonNode.IsVisible = value;
+    }
+
+    public override bool ShowConfigButton { get; set; }
+    public override bool ShowHelpButton { get; set; }
+
+    public override bool Focused {
+        get => borderNode.IsVisible;
+        set => borderNode.IsVisible = value;
+    }
+
     public override Vector2 ContentSize => Size - (2 * (BorderThickness + ContentPadding)) - Vector2.Zero.WithY(20);
     public override Vector2 ContentStartPosition => BorderThickness + ContentPadding + Vector2.Zero.WithY(20);
     public override float HeaderHeight => WindowHeaderFocusNode.Height;
     public override ResNode WindowHeaderFocusNode { get; }
-
-    public override void SetTitle(string title, string? subtitle = null) { }
 }
