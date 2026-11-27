@@ -1,8 +1,8 @@
 ﻿using System.Numerics;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Classes;
-using KamiToolKit.Nodes;
 using VanillaPlus.Classes;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI;
 
 namespace VanillaPlus.Native.Nodes;
 

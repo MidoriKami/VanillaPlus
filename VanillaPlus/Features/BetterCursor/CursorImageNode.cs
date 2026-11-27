@@ -3,10 +3,10 @@ using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.System.Input;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Enums;
-using KamiToolKit.Nodes;
-using KamiToolKit.Timelines;
-using KamiToolKit.UiOverlay;
+using KamiToolKit.Core.Enums;
+using KamiToolKit.Services.Timelines;
+using KamiToolKit.UI.Overlays.UiOverlay;
+using KamiToolKit.UI.Nodes;
 
 namespace VanillaPlus.Features.BetterCursor;
 

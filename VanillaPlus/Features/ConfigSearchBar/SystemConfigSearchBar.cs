@@ -4,11 +4,11 @@ using System.Numerics;
 using System.Threading.Tasks;
 using Dalamud.Interface;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Controllers;
-using KamiToolKit.Nodes;
+using KamiToolKit.Services.Controllers;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 using VanillaPlus.Native.Addons;
+using KamiToolKit.UI.Nodes.ComponentNode;
 
 namespace VanillaPlus.Features.ConfigSearchBar;
 

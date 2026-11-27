@@ -7,11 +7,11 @@ using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Classes;
-using KamiToolKit.Enums;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Enums;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
+using KamiToolKit.UI.Events;
+using KamiToolKit.UI.Nodes;
 
 namespace VanillaPlus.Features.DraggableWindowDeadSpace;
 

@@ -1,5 +1,5 @@
 ﻿using System;
-using KamiToolKit.BaseTypes;
+using KamiToolKit.Core.Primitives.NodeBase;
 
 namespace VanillaPlus.Classes;
 

@@ -2,8 +2,10 @@
 using System.Linq;
 using System.Numerics;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Addons;
-using KamiToolKit.Nodes;
+using KamiToolKit.UI.Addons;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Layout;
 using Lumina.Data.Parsing.Uld;
 using VanillaPlus.Native.Nodes;
 
@@ -154,7 +156,7 @@ public class TextNodeConfig : NodeConfig<TextNodeStyle> {
             Height = 28.0f,
             Range = 8..32,
             Value = (int)StyleObject.FontSize,
-            OnValueChanged = newValue => {
+            OnValueUpdate = newValue => {
                 StyleObject.FontSize = (uint)newValue;
                 SaveStyleObject();
             },

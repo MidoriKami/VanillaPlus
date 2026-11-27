@@ -2,11 +2,11 @@
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game.Character;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Classes;
-using KamiToolKit.Enums;
-using KamiToolKit.Nodes;
-using KamiToolKit.UiOverlay;
+using KamiToolKit.Core.Enums;
+using KamiToolKit.UI.Overlays.UiOverlay;
 using VanillaPlus.Utilities;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI;
 
 namespace VanillaPlus.Features.ZoneTransitionLabels.Nodes;
 

@@ -2,7 +2,7 @@
 using System.Threading.Tasks;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game.Character;
-using KamiToolKit.MapOverlay;
+using KamiToolKit.UI.Overlays.MapOverlay;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 

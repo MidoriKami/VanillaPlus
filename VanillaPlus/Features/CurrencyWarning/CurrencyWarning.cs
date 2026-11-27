@@ -3,14 +3,14 @@ using System.Numerics;
 using System.Threading.Tasks;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Components.Search;
-using KamiToolKit.UiOverlay;
+using KamiToolKit.Controls.Search;
+using KamiToolKit.UI.Overlays.UiOverlay;
 using Lumina.Excel.Sheets;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 using VanillaPlus.Features.CurrencyWarning.Nodes;
 
-using CurrencyWarningConfigAddon = KamiToolKit.Components.Configuration.TabbedConfigurationAddon<
+using CurrencyWarningConfigAddon = KamiToolKit.Controls.Configuration.TabbedConfigurationAddon<
     VanillaPlus.Features.CurrencyWarning.CurrencyWarningSetting,
     VanillaPlus.Features.CurrencyWarning.Nodes.CurrencyWarningSettingListItemNode,
     VanillaPlus.Features.CurrencyWarning.Nodes.CurrencyWarningConfigNode,

@@ -1,6 +1,6 @@
 ﻿using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.UI;
-using KamiToolKit.BaseTypes;
+using KamiToolKit.Core.Primitives.NodeBase;
 
 namespace VanillaPlus.Utilities;
 

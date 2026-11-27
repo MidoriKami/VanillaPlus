@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Controllers;
+using KamiToolKit.Services.Controllers;
 
 namespace VanillaPlus.Features.BiggerConfigWindows;
 

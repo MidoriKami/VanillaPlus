@@ -3,7 +3,7 @@ using System.Numerics;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
-using KamiToolKit.MapOverlay;
+using KamiToolKit.UI.Overlays.MapOverlay;
 using Lumina.Excel.Sheets;
 
 namespace VanillaPlus.Features.ShowGatheringPoints;

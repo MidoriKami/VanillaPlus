@@ -1,7 +1,7 @@
 ﻿using System.Numerics;
 using System.Threading.Tasks;
 using FFXIVClientStructs.FFXIV.Client.UI;
-using KamiToolKit.Controllers;
+using KamiToolKit.Services.Controllers;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 

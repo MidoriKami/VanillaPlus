@@ -4,7 +4,7 @@ using System.Linq;
 using System.Numerics;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Controllers;
+using KamiToolKit.Services.Controllers;
 using VanillaPlus.Utilities;
 
 namespace VanillaPlus.Features.InventoryCooldowns;

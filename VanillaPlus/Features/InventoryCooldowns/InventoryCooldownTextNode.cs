@@ -2,7 +2,7 @@ using System.Globalization;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.UI.Misc;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Nodes;
+using KamiToolKit.UI.Nodes;
 
 namespace VanillaPlus.Features.InventoryCooldowns;
 

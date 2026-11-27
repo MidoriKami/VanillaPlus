@@ -3,10 +3,10 @@ using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Controllers;
-using KamiToolKit.Enums;
-using KamiToolKit.Nodes.Simplified;
-using KamiToolKit.Timelines;
+using KamiToolKit.Services.Controllers;
+using KamiToolKit.Core.Enums;
+using KamiToolKit.UI.Nodes.Simplified;
+using KamiToolKit.Services.Timelines;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 

@@ -2,12 +2,12 @@
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Classes;
-using KamiToolKit.Interfaces;
-using KamiToolKit.Nodes;
+using KamiToolKit.Data;
+using KamiToolKit.Core.Interfaces;
 using Lumina.Excel.Sheets;
 using VanillaPlus.Classes;
 using VanillaPlus.Native.Nodes;
+using KamiToolKit.UI.Nodes;
 
 namespace VanillaPlus.Features.ListInventory.Nodes;
 

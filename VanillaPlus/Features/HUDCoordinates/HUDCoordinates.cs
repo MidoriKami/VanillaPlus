@@ -2,10 +2,10 @@
 using System.Numerics;
 using System.Threading.Tasks;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Controllers;
-using KamiToolKit.Nodes;
+using KamiToolKit.Services.Controllers;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
+using KamiToolKit.UI.Nodes;
 
 namespace VanillaPlus.Features.HUDCoordinates;
 

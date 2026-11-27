@@ -1,6 +1,6 @@
 ﻿using System;
-using KamiToolKit.BaseTypes;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Primitives.NodeBase;
+using KamiToolKit.UI.Nodes.ComponentNode;
 
 namespace VanillaPlus.Classes;
 

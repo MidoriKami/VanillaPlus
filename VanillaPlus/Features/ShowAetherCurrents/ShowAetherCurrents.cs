@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using Dalamud.Plugin.Services;
-using KamiToolKit.MapOverlay;
+using KamiToolKit.UI.Overlays.MapOverlay;
 using Lumina.Excel.Sheets;
 using Lumina.Extensions;
 using VanillaPlus.Classes;

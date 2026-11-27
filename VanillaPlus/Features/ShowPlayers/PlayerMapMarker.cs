@@ -3,7 +3,7 @@ using System.Numerics;
 using FFXIVClientStructs.FFXIV.Client.Game.Character;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
-using KamiToolKit.MapOverlay;
+using KamiToolKit.UI.Overlays.MapOverlay;
 
 namespace VanillaPlus.Features.ShowPlayers;
 

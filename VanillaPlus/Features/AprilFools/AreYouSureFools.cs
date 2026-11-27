@@ -3,9 +3,10 @@ using System.Numerics;
 using System.Threading.Tasks;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.BaseTypes;
-using KamiToolKit.Controllers;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Primitives.NativeAddon;
+using KamiToolKit.Services.Controllers;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
 
 namespace VanillaPlus.Features.AprilFools;
 

@@ -4,10 +4,11 @@ using System.Linq;
 using System.Numerics;
 using Dalamud.Interface;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Enums;
-using KamiToolKit.Nodes;
-using KamiToolKit.Nodes.Simplified;
-using KamiToolKit.UiOverlay;
+using KamiToolKit.Core.Enums;
+using KamiToolKit.UI.Nodes.Simplified;
+using KamiToolKit.UI.Overlays.UiOverlay;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Features.CurrencyWarning.Nodes;
 

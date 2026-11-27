@@ -3,9 +3,9 @@ using System.Numerics;
 using System.Threading.Tasks;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.BaseTypes;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Primitives.NativeAddon;
 using VanillaPlus.Utilities;
+using KamiToolKit.UI.Nodes;
 
 namespace VanillaPlus.Features.AprilFools;
 

@@ -4,8 +4,8 @@ using Dalamud.Game.Addon.Events.EventDataTypes;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Controllers;
-using KamiToolKit.Enums;
+using KamiToolKit.Services.Controllers;
+using KamiToolKit.Core.Enums;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 

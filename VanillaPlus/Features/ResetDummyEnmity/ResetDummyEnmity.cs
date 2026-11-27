@@ -8,11 +8,11 @@ using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Arrays;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Controllers;
-using KamiToolKit.Enums;
-using KamiToolKit.Nodes;
+using KamiToolKit.Services.Controllers;
+using KamiToolKit.Core.Enums;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
+using KamiToolKit.UI.Nodes.ComponentNode;
 
 namespace VanillaPlus.Features.ResetDummyEnmity;
 

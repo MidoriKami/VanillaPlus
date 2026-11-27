@@ -1,4 +1,4 @@
-﻿using KamiToolKit.Nodes.Simplified;
+﻿using KamiToolKit.UI.Nodes.Simplified;
 using VanillaPlus.Features.CosmicExplorationProgressWindow.Enums;
 
 namespace VanillaPlus.Features.CosmicExplorationProgressWindow.Nodes;

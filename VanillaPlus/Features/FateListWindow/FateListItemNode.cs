@@ -4,11 +4,12 @@ using Dalamud.Game.ClientState.Fates;
 using Dalamud.Game.Text;
 using FFXIVClientStructs.FFXIV.Client.Game.Fate;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Interfaces;
-using KamiToolKit.Nodes;
-using KamiToolKit.Nodes.Simplified;
-using KamiToolKit.Timelines;
+using KamiToolKit.Core.Interfaces;
+using KamiToolKit.UI.Nodes.Simplified;
+using KamiToolKit.Services.Timelines;
 using FateState = Dalamud.Game.ClientState.Fates.FateState;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
 
 namespace VanillaPlus.Features.FateListWindow;
 

@@ -8,15 +8,15 @@ using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Classes;
-using KamiToolKit.Controllers;
-using KamiToolKit.Enums;
-using KamiToolKit.Nodes;
-using KamiToolKit.Nodes.Simplified;
-using KamiToolKit.Timelines;
+using KamiToolKit.Services.Controllers;
+using KamiToolKit.Core.Enums;
+using KamiToolKit.UI.Nodes.Simplified;
+using KamiToolKit.Services.Timelines;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 using VanillaPlus.Utilities;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI;
 
 namespace VanillaPlus.Features.WondrousTailsProbabilities;
 

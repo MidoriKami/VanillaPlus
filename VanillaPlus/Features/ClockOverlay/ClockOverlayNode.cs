@@ -1,10 +1,10 @@
 using System;
 using FFXIVClientStructs.FFXIV.Client.System.Framework;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Enums;
-using KamiToolKit.Nodes;
-using KamiToolKit.UiOverlay;
+using KamiToolKit.Core.Enums;
+using KamiToolKit.UI.Overlays.UiOverlay;
 using VanillaPlus.Enums;
+using KamiToolKit.UI.Nodes;
 
 namespace VanillaPlus.Features.ClockOverlay;
 

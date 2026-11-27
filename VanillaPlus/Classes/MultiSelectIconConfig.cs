@@ -1,7 +1,8 @@
 ﻿using System.Collections.Generic;
 using System.Numerics;
-using KamiToolKit.BaseTypes;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Primitives.NodeBase;
+using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Classes;
 

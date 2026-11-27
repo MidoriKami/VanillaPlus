@@ -6,13 +6,13 @@ using Dalamud.Hooking;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Classes;
-using KamiToolKit.Controllers;
-using KamiToolKit.Enums;
-using KamiToolKit.Nodes;
-using KamiToolKit.Timelines;
+using KamiToolKit.Services.Controllers;
+using KamiToolKit.Core.Enums;
+using KamiToolKit.Services.Timelines;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.Parts;
 
 namespace VanillaPlus.Features.BetterInterruptableCastBars;
 

@@ -2,10 +2,12 @@
 using System.Numerics;
 using System.Threading.Tasks;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.BaseTypes;
-using KamiToolKit.Classes;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Primitives.NativeAddon;
 using VanillaPlus.Classes;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI;
+using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Native.Addons;
 
@@ -160,7 +162,7 @@ public class AddonConfigAddon : NativeAddon {
             Size = new Vector2(ContentSize.X, 24.0f),
             String = Strings.AddonConfig_DisableKeybindInCombat,
             IsChecked = AddonConfig.DisableInCombat,
-            OnClick = newValue => {
+            OnChecked = newValue => {
                 AddonConfig.DisableInCombat = newValue;
                 Task.Run(AddonConfig.Save);
             },

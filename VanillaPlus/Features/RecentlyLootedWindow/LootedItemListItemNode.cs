@@ -1,8 +1,8 @@
 ﻿using System.Numerics;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Interfaces;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Interfaces;
 using VanillaPlus.Native.Nodes;
+using KamiToolKit.UI.Nodes;
 
 namespace VanillaPlus.Features.RecentlyLootedWindow;
 

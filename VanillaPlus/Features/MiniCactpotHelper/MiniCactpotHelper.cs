@@ -5,14 +5,14 @@ using System.Threading.Tasks;
 using Dalamud.Interface;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.UI;
-using KamiToolKit.Controllers;
-using KamiToolKit.Enums;
-using KamiToolKit.Nodes;
+using KamiToolKit.Services.Controllers;
+using KamiToolKit.Core.Enums;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 using VanillaPlus.Native.Addons;
 using Exception = System.Exception;
 using OperationCanceledException = System.OperationCanceledException;
+using KamiToolKit.UI.Nodes.ComponentNode;
 
 namespace VanillaPlus.Features.MiniCactpotHelper;
 

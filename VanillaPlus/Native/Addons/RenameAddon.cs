@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Numerics;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.BaseTypes;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Primitives.NativeAddon;
 using Lumina.Text.ReadOnly;
+using KamiToolKit.UI.Nodes.ComponentNode;
 
 namespace VanillaPlus.Native.Addons;
 

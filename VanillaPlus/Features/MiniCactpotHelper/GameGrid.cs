@@ -2,8 +2,8 @@
 using System.Linq;
 using System.Numerics;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Nodes;
-using KamiToolKit.Timelines;
+using KamiToolKit.Services.Timelines;
+using KamiToolKit.UI.Nodes;
 
 namespace VanillaPlus.Features.MiniCactpotHelper;
 

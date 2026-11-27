@@ -1,6 +1,6 @@
 ﻿using System.Numerics;
-using KamiToolKit.Classes;
 using Lumina.Excel.Sheets;
+using KamiToolKit.UI;
 
 namespace VanillaPlus.Extensions;
 

@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 using FFXIVClientStructs.FFXIV.Client.UI;
-using KamiToolKit.Controllers;
+using KamiToolKit.Services.Controllers;
 
 namespace VanillaPlus.Features.InventoryCooldowns;
 

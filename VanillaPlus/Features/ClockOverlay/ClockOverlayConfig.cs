@@ -1,9 +1,9 @@
 ﻿using System.Numerics;
 using System.Text.Json.Serialization;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Classes;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
+using KamiToolKit.UI;
 
 namespace VanillaPlus.Features.ClockOverlay;
 

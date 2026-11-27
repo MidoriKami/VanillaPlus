@@ -1,6 +1,6 @@
 ﻿using System.Numerics;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Timelines;
+using KamiToolKit.Services.Timelines;
 
 namespace VanillaPlus.Features.CosmicExplorationProgressWindow.Nodes;
 

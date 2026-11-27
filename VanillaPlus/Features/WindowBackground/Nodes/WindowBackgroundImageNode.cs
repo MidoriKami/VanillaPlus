@@ -1,9 +1,9 @@
 ﻿using System.Numerics;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Enums;
-using KamiToolKit.Nodes;
-using KamiToolKit.UiOverlay;
+using KamiToolKit.Core.Enums;
+using KamiToolKit.UI.Overlays.UiOverlay;
+using KamiToolKit.UI.Nodes;
 
 namespace VanillaPlus.Features.WindowBackground.Nodes;
 

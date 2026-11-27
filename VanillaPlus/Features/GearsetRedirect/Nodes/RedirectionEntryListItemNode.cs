@@ -3,11 +3,11 @@ using Dalamud.Game.Text;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.UI.Misc;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Classes;
-using KamiToolKit.Interfaces;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Interfaces;
 using Lumina.Excel.Sheets;
 using VanillaPlus.Features.GearsetRedirect.Config;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI;
 
 namespace VanillaPlus.Features.GearsetRedirect.Nodes;
 
