@@ -2653,6 +2653,15 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Hides the matching requirements, purpose, and practice phase selections in the Ultimate Raids tab to make room for the duty list..
+        /// </summary>
+        internal static string ModificationDescription_BetterUltimateRaidFinder {
+            get {
+                return ResourceManager.GetString("ModificationDescription_BetterUltimateRaidFinder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Removes the letterboxing in cutscenes when using ultrawide displays..
         /// </summary>
         internal static string ModificationDescription_BorderlessCutscenes {
@@ -3423,6 +3432,15 @@ namespace Resources {
         internal static string ModificationDisplay_BetterTeleportWindow {
             get {
                 return ResourceManager.GetString("ModificationDisplay_BetterTeleportWindow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Better Ultimate Raid Finder.
+        /// </summary>
+        internal static string ModificationDisplay_BetterUltimateRaidFinder {
+            get {
+                return ResourceManager.GetString("ModificationDisplay_BetterUltimateRaidFinder", resourceCulture);
             }
         }
         
