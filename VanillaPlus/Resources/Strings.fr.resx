@@ -1873,4 +1873,10 @@ Vous devez maintenir la touche Maj enfoncée tout en cliquant avec le bouton dro
   <data name="LogSubtitles_Narrator" xml:space="preserve">
       <value>Narrateur</value>
   </data>
+  <data name="ModificationDisplay_BetterUltimateRaidFinder" xml:space="preserve">
+    <value>Better Ultimate Raid Finder</value>
+  </data>
+  <data name="ModificationDescription_BetterUltimateRaidFinder" xml:space="preserve">
+    <value>Hides the matching requirements, purpose, and practice phase selections in the Ultimate Raids tab to make room for the duty list.</value>
+  </data>
 </root>
