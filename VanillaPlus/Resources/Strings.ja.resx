@@ -1876,4 +1876,10 @@ ID: {0}</value>
   <data name="LogSubtitles_Narrator" xml:space="preserve">
       <value>ナレーター</value>
   </data>
+  <data name="ModificationDisplay_BetterUltimateRaidFinder" xml:space="preserve">
+    <value>Better Ultimate Raid Finder</value>
+  </data>
+  <data name="ModificationDescription_BetterUltimateRaidFinder" xml:space="preserve">
+    <value>Hides the matching requirements, purpose, and practice phase selections in the Ultimate Raids tab to make room for the duty list.</value>
+  </data>
 </root>
