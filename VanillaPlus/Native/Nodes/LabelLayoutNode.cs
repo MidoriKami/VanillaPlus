@@ -1,14 +1,19 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using System.Numerics;
-using KamiToolKit.Core.Primitives.ComponentNode;
+using KamiToolKit.Core.Enums;
+using KamiToolKit.Core.Interfaces;
 using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Native.Nodes;
 
 // Todo: Remove this with NodeBuilder
-public class LabelLayoutNode : LayoutListNode {
+public class LabelLayoutNode : LayoutNode {
 
     public bool FillWidth { get; set; }
+
+    protected override IEnumerable<INavigationTarget> GetNavigationTargets(NavigationEdge edge)
+        => NodeList.OfType<INavigationTarget>();
 
     protected override void OnUpdateSizes() {
         if (Nodes.Count is 0) return;
@@ -39,30 +44,7 @@ public class LabelLayoutNode : LayoutListNode {
         }
     }
 
-    protected override void OnUpdateControllerNav() {
-        var componentNodes = NodeList.OfType<ComponentNode>().ToList();
-        if (componentNodes.Count is 0) return;
+    protected override void OnNavigationUpdate() {
 
-        foreach (var (index, node) in componentNodes.Index()) {
-            node.NavIndex = index + NavIndex;
-            node.NavUp = NavUp;
-            node.NavDown = NavDown;
-
-            // First Element
-            if (index is 0) {
-                node.NavLeft = componentNodes.Count - 1 + NavIndex;
-            }
-            else {
-                node.NavLeft = index - 1 + NavIndex;
-            }
-
-            // Last Element
-            if (index == componentNodes.Count - 1) {
-                node.NavRight = NavIndex;
-            }
-            else {
-                node.NavRight = index + 1 + NavIndex;
-            }
-        }
     }
 }

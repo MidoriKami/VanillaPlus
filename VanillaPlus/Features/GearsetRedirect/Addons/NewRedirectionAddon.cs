@@ -3,13 +3,13 @@ using System.Numerics;
 using System.Threading.Tasks;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Core.Primitives.NativeAddon;
+using KamiToolKit.Core.Primitives;
 using KamiToolKit.Controls.Search;
 using KamiToolKit.Core.Enums;
 using Lumina.Data.Parsing.Uld;
 using Lumina.Extensions;
 using VanillaPlus.Features.GearsetRedirect.Config;
-using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Components;
 using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Nodes.Layout;
 

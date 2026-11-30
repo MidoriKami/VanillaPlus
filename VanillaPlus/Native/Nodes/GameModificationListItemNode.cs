@@ -6,7 +6,7 @@ using KamiToolKit.Core.Enums;
 using KamiToolKit.Core.Interfaces;
 using KamiToolKit.UI;
 using KamiToolKit.UI.Nodes;
-using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Components;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 using Addon = VanillaPlus.Utilities.Addon;
@@ -196,28 +196,28 @@ public class GameModificationListItemNode : ListItemNode<LoadedModification>, IL
         }
     }
 
-    public override void ProcessNav(int index, int up, int down, int left, int right) {
-        base.ProcessNav(index, up, down, left, right);
-
-        checkboxNode.NavIndex = index;
-        refreshCompatabilityButton.NavIndex = index + 1;
-        openConfigButton.NavIndex = index + 2;
-
-        checkboxNode.NavUp = up;
-        checkboxNode.NavDown = down;
-        checkboxNode.NavRight = refreshCompatabilityButton.NavIndex;
-        checkboxNode.NavLeft = left;
-
-        refreshCompatabilityButton.NavUp = up;
-        refreshCompatabilityButton.NavDown = down;
-        refreshCompatabilityButton.NavRight = openConfigButton.NavIndex;
-        refreshCompatabilityButton.NavLeft = checkboxNode.NavIndex;
-
-        openConfigButton.NavUp = up;
-        openConfigButton.NavDown = down;
-        openConfigButton.NavRight = right;
-        openConfigButton.NavLeft = refreshCompatabilityButton.NavIndex;
-    }
+    // public override void ProcessNav(int index, int up, int down, int left, int right) {
+    //     base.ProcessNav(index, up, down, left, right);
+    //
+    //     checkboxNode.NavIndex = index;
+    //     refreshCompatabilityButton.NavIndex = index + 1;
+    //     openConfigButton.NavIndex = index + 2;
+    //
+    //     checkboxNode.NavUp = up;
+    //     checkboxNode.NavDown = down;
+    //     checkboxNode.NavRight = refreshCompatabilityButton.NavIndex;
+    //     checkboxNode.NavLeft = left;
+    //
+    //     refreshCompatabilityButton.NavUp = up;
+    //     refreshCompatabilityButton.NavDown = down;
+    //     refreshCompatabilityButton.NavRight = openConfigButton.NavIndex;
+    //     refreshCompatabilityButton.NavLeft = checkboxNode.NavIndex;
+    //
+    //     openConfigButton.NavUp = up;
+    //     openConfigButton.NavDown = down;
+    //     openConfigButton.NavRight = right;
+    //     openConfigButton.NavLeft = refreshCompatabilityButton.NavIndex;
+    // }
 
     private unsafe void OnCheckboxInputReceived(AtkEventListener* thisPtr, AtkEventType eventType, int eventParam, AtkEvent* atkEvent, AtkEventData* atkEventData) {
         if (eventType is not AtkEventType.InputReceived) return;

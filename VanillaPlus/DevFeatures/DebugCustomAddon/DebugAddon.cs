@@ -2,7 +2,7 @@
 
 using System;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Core.Primitives.NativeAddon;
+using KamiToolKit.Core.Primitives;
 
 namespace VanillaPlus.DevFeatures.DebugCustomAddon;
 

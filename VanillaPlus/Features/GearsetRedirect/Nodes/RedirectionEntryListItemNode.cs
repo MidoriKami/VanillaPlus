@@ -15,7 +15,7 @@ namespace VanillaPlus.Features.GearsetRedirect.Nodes;
 /// List item node for representing a specific <see cref="RedirectionConfig"/> within a specific gearsets redirection list.
 /// For use with <see cref="GearsetRedirect"/>.
 /// </summary>
-public class RedirectionEntryListItemNode : ListItemWithFocusNav<RedirectionConfig>, IListItemNode {
+public class RedirectionEntryListItemNode : ListItemNode<RedirectionConfig>, IListItemNode {
 
     /// <inheritdoc/>
     public static float ItemHeight => 48.0f;

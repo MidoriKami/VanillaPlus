@@ -1,7 +1,7 @@
 ﻿using System.Numerics;
 using System.Threading.Tasks;
 using Dalamud.Plugin.Services;
-using KamiToolKit.Core.Primitives.NativeAddon;
+using KamiToolKit.Core.Primitives;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 

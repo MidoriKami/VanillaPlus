@@ -13,7 +13,7 @@ namespace VanillaPlus.Features.GearsetRedirect.Nodes;
 /// <summary>
 /// Node representing a gearset option.
 /// </summary>
-public class GearsetEntryListItemNode : ListItemWithFocusNav<GearsetRedirectionEntry>, IListItemNode {
+public class GearsetEntryListItemNode : ListItemNode<GearsetRedirectionEntry>, IListItemNode {
 
     /// <inheritdoc/>
     public static float ItemHeight => 48.0f;

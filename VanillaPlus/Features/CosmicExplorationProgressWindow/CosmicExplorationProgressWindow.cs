@@ -6,7 +6,7 @@ using KamiToolKit.Core.Enums;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 using VanillaPlus.Features.CosmicExplorationProgressWindow.Addons;
-using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Components;
 
 namespace VanillaPlus.Features.CosmicExplorationProgressWindow;
 

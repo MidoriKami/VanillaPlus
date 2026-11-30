@@ -7,7 +7,7 @@ using KamiToolKit.UI.Nodes;
 
 namespace VanillaPlus.Features.ActionHighlight.Nodes;
 
-public class AntsClassJobListItemNode : ListItemWithFocusNav<AntsClassJobConfig>, IListItemNode {
+public class AntsClassJobListItemNode : ListItemNode<AntsClassJobConfig>, IListItemNode {
 
     /// <inheritdoc/>
     public static float ItemHeight => 48.0f;

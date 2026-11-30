@@ -6,7 +6,7 @@ using KamiToolKit.Core.Interfaces;
 using Lumina.Excel.Sheets;
 using VanillaPlus.Features.ActionHighlight.Config;
 using KamiToolKit.UI.Nodes;
-using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Components;
 
 namespace VanillaPlus.Features.ActionHighlight.Nodes;
 

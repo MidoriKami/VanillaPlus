@@ -3,11 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Core.Primitives.NativeAddon;
+using KamiToolKit.Core.Primitives;
+using KamiToolKit.UI.Nodes.Components;
 using VanillaPlus.Classes;
-using KamiToolKit.UI.Nodes.ComponentNode;
 using KamiToolKit.UI.Nodes.Layout;
-using KamiToolKit.Core.Primitives.ComponentNode;
 
 namespace VanillaPlus.Native.Addons;
 
@@ -28,7 +27,6 @@ public class ConfigAddon : NativeAddon {
             ContentNode = {
                 FitContents = true,
                 StretchWidth = true,
-                NavIndex = 1,
             },
             AutoHideScrollBar = true,
         };

@@ -5,7 +5,7 @@ using KamiToolKit.Core.Enums;
 using KamiToolKit.UI.Nodes.Simplified;
 using Lumina.Text.ReadOnly;
 using KamiToolKit.UI.Nodes;
-using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Components;
 using KamiToolKit.UI.Nodes.Parts;
 using KamiToolKit.UI;
 

@@ -7,7 +7,7 @@ using KamiToolKit.UI.Nodes;
 
 namespace VanillaPlus.Features.CurrencyWarning.Nodes;
 
-public class CurrencyWarningSettingListItemNode : ListItemWithFocusNav<CurrencyWarningSetting>, IListItemNode {
+public class CurrencyWarningSettingListItemNode : ListItemNode<CurrencyWarningSetting>, IListItemNode {
 
     /// <inheritdoc/>
     public static float ItemHeight => 48.0f;

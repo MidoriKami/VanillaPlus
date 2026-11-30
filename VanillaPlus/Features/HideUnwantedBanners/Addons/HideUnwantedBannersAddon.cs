@@ -1,6 +1,6 @@
 ﻿using System;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Core.Primitives.NativeAddon;
+using KamiToolKit.Core.Primitives;
 using VanillaPlus.Features.HideUnwantedBanners.Nodes;
 using KamiToolKit.UI.Nodes.Layout;
 

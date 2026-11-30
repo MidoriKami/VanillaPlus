@@ -11,7 +11,7 @@ using Lumina.Excel.Sheets;
 using Lumina.Text.ReadOnly;
 using VanillaPlus.Features.GearsetRedirect.Config;
 using KamiToolKit.UI.Nodes;
-using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Components;
 using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Features.GearsetRedirect.Nodes;
@@ -149,7 +149,7 @@ public class GearsetEntryConfigNode : EntryConfigurationNode<GearsetRedirectionE
     }
 
     private readonly IconImageNode backgroundImageNode;
-    private readonly LayoutListNode layoutContainerNode;
+    private readonly LayoutNode layoutContainerNode;
     private readonly HorizontalFlexNode buttonLayoutNode;
     private readonly TextNode gearsetNameTextNode;
     private readonly TextButtonNode removeButtonNode;

@@ -12,7 +12,7 @@ using VanillaPlus.Enums;
 using VanillaPlus.Native.Addons;
 using Exception = System.Exception;
 using OperationCanceledException = System.OperationCanceledException;
-using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Components;
 
 namespace VanillaPlus.Features.MiniCactpotHelper;
 

@@ -3,8 +3,7 @@ using System.Linq;
 using Dalamud.Game.ClientState.Fates;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Core.Primitives.NativeAddon;
-using KamiToolKit.UI.Nodes;
+using KamiToolKit.Core.Primitives;
 using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Features.FateListWindow;

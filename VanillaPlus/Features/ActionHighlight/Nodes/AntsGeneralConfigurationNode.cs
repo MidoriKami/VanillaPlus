@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Numerics;
 using KamiToolKit.UI.Nodes;
-using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Components;
 using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Features.ActionHighlight.Nodes;

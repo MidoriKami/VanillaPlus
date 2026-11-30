@@ -8,7 +8,7 @@ namespace VanillaPlus.Features.WindowBackground.Nodes;
 /// <summary>
 /// Represents a <see cref="WindowBackgroundSetting"/>'s data for display in a <see cref="ListNode{T,TU}"/>.
 /// </summary>
-public class WindowBackgroundSettingListItemNode : ListItemWithFocusNav<WindowBackgroundSetting>, IListItemNode {
+public class WindowBackgroundSettingListItemNode : ListItemNode<WindowBackgroundSetting>, IListItemNode {
 
     /// <inheritdoc/>
     public static float ItemHeight => 24.0f;

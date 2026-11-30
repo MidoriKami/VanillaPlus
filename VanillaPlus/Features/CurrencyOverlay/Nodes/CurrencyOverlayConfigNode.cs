@@ -5,7 +5,7 @@ using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Controls.Configuration;
 using KamiToolKit.Controls.ConfigurationNodes;
 using KamiToolKit.UI.Nodes;
-using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Components;
 using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Features.CurrencyOverlay.Nodes;
@@ -46,8 +46,6 @@ public class CurrencyOverlayConfigNode : EntryConfigurationNode<CurrencySetting>
         layoutNode = new TabbedVerticalListNode {
             ItemSpacing = 6.0f,
             StretchWidth = true,
-            NavIndex = 150,
-            NavLeft = 1,
         };
 
         layoutNode.AddNode(0, enableLowLimitCheckbox = new CheckboxNode {

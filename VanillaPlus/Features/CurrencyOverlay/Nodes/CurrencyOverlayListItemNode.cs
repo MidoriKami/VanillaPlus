@@ -6,7 +6,7 @@ using KamiToolKit.UI.Nodes;
 
 namespace VanillaPlus.Features.CurrencyOverlay.Nodes;
 
-public class CurrencyOverlayListItemNode : ListItemWithFocusNav<CurrencySetting>, IListItemNode {
+public class CurrencyOverlayListItemNode : ListItemNode<CurrencySetting>, IListItemNode {
 
     /// <inheritdoc/>
     public static float ItemHeight => 48.0f;

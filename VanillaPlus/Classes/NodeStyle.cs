@@ -2,7 +2,7 @@
 using System.Numerics;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
-using KamiToolKit.Core.Primitives.NodeBase;
+using KamiToolKit.Core.Primitives;
 
 namespace VanillaPlus.Classes;
 

@@ -3,7 +3,7 @@ using System.Numerics;
 using KamiToolKit.Data.Icons;
 using KamiToolKit.Core.Enums;
 using KamiToolKit.UI.Nodes;
-using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Components;
 using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Features.CurrencyWarning.Nodes;

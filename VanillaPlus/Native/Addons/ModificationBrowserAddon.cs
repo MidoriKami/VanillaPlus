@@ -4,10 +4,10 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Core.Primitives.NativeAddon;
+using KamiToolKit.Core.Primitives;
 using KamiToolKit.Core.Enums;
 using KamiToolKit.UI.Nodes;
-using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Components;
 using KamiToolKit.UI.Nodes.Layout;
 using Lumina.Text.ReadOnly;
 using VanillaPlus.Classes;
@@ -38,8 +38,6 @@ public class ModificationBrowserAddon : NativeAddon {
                     Height = 28.0f,
                     FitHeight = true,
                     Alignment = HorizontalListAnchor.Right,
-                    NavIndex = 1,
-                    NavDown = 3,
                     InitialNodes = [
                         new CheckboxNode { // Persist Search Button
                             Width = 28.0f,
@@ -74,9 +72,6 @@ public class ModificationBrowserAddon : NativeAddon {
                             InitialNodes = [
                                 new TabBarNode { // Option Category Select
                                     Height = 28.0f,
-                                    NavIndex = 3,
-                                    NavUp = 1,
-                                    NavDown = 6,
                                     InitialEntries = [
                                         new TabBarEntry{ Label = Strings.ModificationBrowser_TabAll, OnClick = () => SwitchTab(BrowserSelectedTab.All) },
                                         new TabBarEntry{ Label = Strings.ModificationBrowser_TabEnabled, OnClick = () => SwitchTab(BrowserSelectedTab.Enabled) },
@@ -85,9 +80,6 @@ public class ModificationBrowserAddon : NativeAddon {
                                 },
                                 new TabBarNode {
                                     Height = 28.0f,
-                                    NavIndex = 6,
-                                    NavUp = 3,
-                                    NavDown = 10,
                                     InitialEntries = [
                                         new TabBarEntry{ Label = Strings.ModificationBrowser_TabAll, OnClick = () => SwitchCategory(BrowserSelectedCategory.All) },
                                         new TabBarEntry{ Label = Strings.ModificationBrowser_CategoryWindow, OnClick = () => SwitchCategory(BrowserSelectedCategory.Window), Tooltip = Strings.ModificationBrowser_CategoryWindowTooltip },
@@ -98,9 +90,6 @@ public class ModificationBrowserAddon : NativeAddon {
                                 new ResNode { Height = 12.0f },
                                 listNode = new ListNode<LoadedModification, GameModificationListItemNode> { // Options
                                     Height = ContentSize.Y - 28.0f - 28.0f - 28.0f - 12.0f,
-                                    NavIndex = 10,
-                                    NavUp = 6,
-                                    NavRight = 100,
                                     Options = GetModifications(),
                                     OnOptionSelected = selectedItem
                                         => modificationInfoNode?.SetDisplayedGameModification(selectedItem),

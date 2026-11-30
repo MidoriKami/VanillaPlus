@@ -12,7 +12,7 @@ using KamiToolKit.Services.Controllers;
 using KamiToolKit.Core.Enums;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
-using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Components;
 
 namespace VanillaPlus.Features.ResetDummyEnmity;
 

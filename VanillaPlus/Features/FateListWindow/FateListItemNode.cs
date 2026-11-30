@@ -9,7 +9,7 @@ using KamiToolKit.UI.Nodes.Simplified;
 using KamiToolKit.Services.Timelines;
 using FateState = Dalamud.Game.ClientState.Fates.FateState;
 using KamiToolKit.UI.Nodes;
-using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Components;
 
 namespace VanillaPlus.Features.FateListWindow;
 

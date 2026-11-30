@@ -6,7 +6,7 @@ using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game.WKS;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Core.Primitives.NativeAddon;
+using KamiToolKit.Core.Primitives;
 using Lumina.Excel.Sheets;
 using VanillaPlus.Features.CosmicExplorationProgressWindow.Classes;
 using VanillaPlus.Features.CosmicExplorationProgressWindow.Nodes;
