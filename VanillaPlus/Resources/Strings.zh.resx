@@ -1874,9 +1874,9 @@ ID：{0}</value>
       <value>讲述人</value>
   </data>
   <data name="ModificationDisplay_BetterUltimateRaidFinder" xml:space="preserve">
-    <value>Better Ultimate Raid Finder</value>
+    <value>更好的绝境战搜索器</value>
   </data>
   <data name="ModificationDescription_BetterUltimateRaidFinder" xml:space="preserve">
-    <value>Hides the matching requirements, purpose, and practice phase selections in the Ultimate Raids tab to make room for the duty list.</value>
+    <value>在“绝境战”标签页中隐藏匹配条件、目的和指定练习阶段，以便为副本列表腾出空间。</value>
   </data>
 </root>
