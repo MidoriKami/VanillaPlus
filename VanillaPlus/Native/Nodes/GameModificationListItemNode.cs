@@ -40,9 +40,9 @@ public class GameModificationListItemNode : ListItemNode<LoadedModification>, IL
             OnChecked = ToggleGameModification,
         };
 
-        unsafe {
-            checkboxNode.AddEvent(AtkEventType.InputReceived, OnCheckboxInputReceived);
-        }
+        // unsafe {
+        //     checkboxNode.AddEvent(AtkEventType.InputReceived, OnCheckboxInputReceived);
+        // }
 
         checkboxNode.AttachNode(checkboxContainerNode);
 
@@ -196,40 +196,17 @@ public class GameModificationListItemNode : ListItemNode<LoadedModification>, IL
         }
     }
 
-    // public override void ProcessNav(int index, int up, int down, int left, int right) {
-    //     base.ProcessNav(index, up, down, left, right);
+    // private unsafe void OnCheckboxInputReceived(AtkEventListener* thisPtr, AtkEventType eventType, int eventParam, AtkEvent* atkEvent, AtkEventData* atkEventData) {
+    //     if (eventType is not AtkEventType.InputReceived) return;
     //
-    //     checkboxNode.NavIndex = index;
-    //     refreshCompatabilityButton.NavIndex = index + 1;
-    //     openConfigButton.NavIndex = index + 2;
-    //
-    //     checkboxNode.NavUp = up;
-    //     checkboxNode.NavDown = down;
-    //     checkboxNode.NavRight = refreshCompatabilityButton.NavIndex;
-    //     checkboxNode.NavLeft = left;
-    //
-    //     refreshCompatabilityButton.NavUp = up;
-    //     refreshCompatabilityButton.NavDown = down;
-    //     refreshCompatabilityButton.NavRight = openConfigButton.NavIndex;
-    //     refreshCompatabilityButton.NavLeft = checkboxNode.NavIndex;
-    //
-    //     openConfigButton.NavUp = up;
-    //     openConfigButton.NavDown = down;
-    //     openConfigButton.NavRight = right;
-    //     openConfigButton.NavLeft = refreshCompatabilityButton.NavIndex;
+    //     if (atkEventData->InputData.State is InputState.Down) {
+    //         IsHovered = false;
+    //     }
+    //     else if (atkEventData->InputData.State is InputState.Up or InputState.Held) {
+    //         IsHovered = true;
+    //         OnClick?.Invoke(this);
+    //     }
     // }
-
-    private unsafe void OnCheckboxInputReceived(AtkEventListener* thisPtr, AtkEventType eventType, int eventParam, AtkEvent* atkEvent, AtkEventData* atkEventData) {
-        if (eventType is not AtkEventType.InputReceived) return;
-
-        if (atkEventData->InputData.State is InputState.Down) {
-            IsHovered = false;
-        }
-        else if (atkEventData->InputData.State is InputState.Up or InputState.Held) {
-            IsHovered = true;
-            OnClick?.Invoke(this);
-        }
-    }
 
     private void ToggleGameModification(bool isEnabled) {
         if (ItemData is null) return;

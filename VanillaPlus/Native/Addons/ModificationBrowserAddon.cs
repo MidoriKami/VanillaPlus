@@ -2,11 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Core.Primitives;
+using KamiToolKit.Controls.Builders;
 using KamiToolKit.Core.Enums;
-using KamiToolKit.UI.Nodes;
+using KamiToolKit.Core.Primitives;
 using KamiToolKit.UI.Nodes.Components;
 using KamiToolKit.UI.Nodes.Layout;
 using Lumina.Text.ReadOnly;
@@ -18,10 +17,11 @@ namespace VanillaPlus.Native.Addons;
 
 public class ModificationBrowserAddon : NativeAddon {
 
-    private TextInputNode? textInputNode;
-    private ListNode<LoadedModification, GameModificationListItemNode>? listNode;
-    private GameModificationInfoNode? modificationInfoNode;
+    private SearchInputNode? textInputNode;
+    private ListNode<LoadedModification, FeatureListItem>? listNode;
     private Regex? searchRegex;
+
+    private ModuleInfoNode? moduleInfoNode;
 
     private BrowserSelectedTab selectedTab = BrowserSelectedTab.All;
     private BrowserSelectedCategory selectedCategory = BrowserSelectedCategory.All;
@@ -29,84 +29,11 @@ public class ModificationBrowserAddon : NativeAddon {
     protected override unsafe void OnSetup(AtkUnitBase* addon, Span<AtkValue> atkValueSpan) {
         base.OnSetup(addon, atkValueSpan);
 
-        new VerticalListNode { // Main Container
-            Position = ContentStartPosition,
-            Size = ContentSize,
-            StretchWidth = true,
-            InitialNodes = [
-                new HorizontalListNode { // Search Container
-                    Height = 28.0f,
-                    FitHeight = true,
-                    Alignment = HorizontalListAnchor.Right,
-                    InitialNodes = [
-                        new CheckboxNode { // Persist Search Button
-                            Width = 28.0f,
-                            TextTooltip = Strings.ModificationBrowser_PersistSearchTooltip,
-                            IsChecked = System.SystemConfig.PersistSearch,
-                            OnChecked = value => {
-                                System.SystemConfig.PersistSearch = value;
-                                System.SystemConfig.Save();
-                            },
-                        },
-                        textInputNode = new TextInputNode { // Search Input
-                            Width = ContentSize.X - 28.0f,
-                            PlaceholderString = Strings.SearchPlaceholder,
-                            AutoSelectAll = true,
-                            String = System.SystemConfig.PersistSearch ? System.SystemConfig.CurrentSearch : string.Empty,
-                            OnInputReceived = OnSearchInputReceived,
-                            OnUnfocused = () => {
-                                if (System.SystemConfig.PersistSearch) {
-                                    System.SystemConfig.Save();
-                                }
-                            },
-                        },
-                    ],
-                },
-                new HorizontalListNode { // Body Container
-                    Height = ContentSize.Y - 28.0f,
-                    FitHeight = true,
-                    InitialNodes = [
-                        new VerticalListNode { // Option Select Container
-                            Width = ContentSize.X * 4.5f / 10.0f,
-                            StretchWidth = true,
-                            InitialNodes = [
-                                new TabBarNode { // Option Category Select
-                                    Height = 28.0f,
-                                    InitialEntries = [
-                                        new TabBarEntry{ Label = Strings.ModificationBrowser_TabAll, OnClick = () => SwitchTab(BrowserSelectedTab.All) },
-                                        new TabBarEntry{ Label = Strings.ModificationBrowser_TabEnabled, OnClick = () => SwitchTab(BrowserSelectedTab.Enabled) },
-                                        new TabBarEntry{ Label = Strings.ModificationBrowser_TabDisabled, OnClick = () => SwitchTab(BrowserSelectedTab.Disabled) },
-                                    ],
-                                },
-                                new TabBarNode {
-                                    Height = 28.0f,
-                                    InitialEntries = [
-                                        new TabBarEntry{ Label = Strings.ModificationBrowser_TabAll, OnClick = () => SwitchCategory(BrowserSelectedCategory.All) },
-                                        new TabBarEntry{ Label = Strings.ModificationBrowser_CategoryWindow, OnClick = () => SwitchCategory(BrowserSelectedCategory.Window), Tooltip = Strings.ModificationBrowser_CategoryWindowTooltip },
-                                        new TabBarEntry{ Label = Strings.ModificationBrowser_CategoryUi, OnClick = () => SwitchCategory(BrowserSelectedCategory.Ui), Tooltip = Strings.ModificationBrowser_CategoryUiTooltip },
-                                        new TabBarEntry{ Label = Strings.ModificationBrowser_CategoryBehavior, OnClick = () => SwitchCategory(BrowserSelectedCategory.Behavior), Tooltip = Strings.ModificationBrowser_CategoryBehaviorTooltip },
-                                    ],
-                                },
-                                new ResNode { Height = 12.0f },
-                                listNode = new ListNode<LoadedModification, GameModificationListItemNode> { // Options
-                                    Height = ContentSize.Y - 28.0f - 28.0f - 28.0f - 12.0f,
-                                    Options = GetModifications(),
-                                    OnOptionSelected = selectedItem
-                                        => modificationInfoNode?.SetDisplayedGameModification(selectedItem),
-                                },
-                            ],
-                        },
-                        modificationInfoNode = new GameModificationInfoNode { // Option Info Container
-                            Width = ContentSize.X * 5.5f / 10.0f,
-                        },
-                    ],
-                },
-            ],
-        }.AttachNode(this);
-
-        modificationInfoNode.AddInteractionNode(addon);
-
-        addon->FocusNode = textInputNode;
+        NativeUiBuilder.Create(ContentSize, ContentStartPosition, builder => builder
+            .BuildAction(BuildSearchBar)
+            .Spacer(5.0f)
+            .BuildAction(BuildMainSplit)
+        ).AttachNode(this);
 
         if (System.SystemConfig.PersistSearch) {
             textInputNode?.String = System.SystemConfig.CurrentSearch;
@@ -119,27 +46,102 @@ public class ModificationBrowserAddon : NativeAddon {
 
         textInputNode = null;
         listNode = null;
-        modificationInfoNode = null;
         searchRegex = null;
+        moduleInfoNode = null;
 
         selectedTab = BrowserSelectedTab.All;
         selectedCategory = BrowserSelectedCategory.All;
     }
 
-    private void SwitchTab(BrowserSelectedTab tab) {
-        selectedTab = tab;
-        Task.Run(UpdateListNode);
+    private void BuildSearchBar(NodeBuilder builder) => builder
+        .RatioSplit([0.98f, 0.02f],
+            ratioConfigure => {
+                ratioConfigure.FitContents = false;
+                ratioConfigure.ShowSeparators = false;
+                ratioConfigure.LayoutFill = LayoutFill.Horizontal;
+            },
+            searchSplit => searchSplit
+                .Search(OnSearchInputReceived, out textInputNode),
+            checkboxSplit => checkboxSplit
+                .Checkbox(string.Empty, System.SystemConfig.PersistSearch, newValue => {
+                    System.SystemConfig.PersistSearch = newValue;
+                    System.SystemConfig.Save();
+                }, checkboxConfig => {
+                    checkboxConfig.TextTooltip = Strings.ModificationBrowser_PersistSearchTooltip;
+                }));
+
+    private void BuildMainSplit(NodeBuilder obj) => obj
+        .RatioSplit([0.35f, 0.65f], ratioConfigure => {
+                ratioConfigure.FitContents = false;
+                ratioConfigure.LayoutFill = LayoutFill.Both;
+            },
+            BuildModificationSelection,
+            BuildModificationInfo);
+
+    private void BuildModificationSelection(NodeBuilder leftSplit) => leftSplit
+        .TabBar(tabBuilder => tabBuilder
+            .AddTab(Strings.ModificationBrowser_TabAll, OnTabAllClicked)
+            .AddTab(Strings.ModificationBrowser_TabEnabled, OnTabEnabledClicked)
+            .AddTab(Strings.ModificationBrowser_TabDisabled, OnTabDisabledClicked)
+        )
+        .TabBar(tabBuilder => tabBuilder
+            .AddTab(Strings.ModificationBrowser_TabAll, OnTabCategoryAllClicked)
+            .AddTab(Strings.ModificationBrowser_CategoryWindow, OnTabCategoryWindowClicked, Strings.ModificationBrowser_CategoryWindowTooltip)
+            .AddTab(Strings.ModificationBrowser_CategoryUi, OnTabCategoryUiClicked, Strings.ModificationBrowser_CategoryUiTooltip)
+            .AddTab(Strings.ModificationBrowser_CategoryBehavior, OnTabCategoryBehaviorClicked, Strings.ModificationBrowser_CategoryBehaviorTooltip)
+        )
+        .Spacer(10.0f)
+        .List(GetModifications(), OnModificationSelected, out listNode, configureList => {
+            configureList.SelectOnNavigation = true;
+        });
+
+    private void BuildModificationInfo(NodeBuilder rightSplit)
+        => rightSplit.AddNode(moduleInfoNode = new ModuleInfoNode());
+
+    private void OnModificationSelected(LoadedModification selectedModification) {
+        moduleInfoNode?.SetModification(selectedModification);
     }
 
-    private void SwitchCategory(BrowserSelectedCategory category) {
-        selectedCategory = category;
-        Task.Run(UpdateListNode);
+    private void OnTabAllClicked() {
+        selectedTab = BrowserSelectedTab.All;
+        RefreshModificationList();
     }
 
-    private void UpdateListNode() {
+    private void OnTabEnabledClicked() {
+        selectedTab = BrowserSelectedTab.Enabled;
+        RefreshModificationList();
+    }
+
+    private void OnTabDisabledClicked() {
+        selectedTab = BrowserSelectedTab.Disabled;
+        RefreshModificationList();
+    }
+
+    private void OnTabCategoryAllClicked() {
+        selectedCategory = BrowserSelectedCategory.All;
+        RefreshModificationList();
+    }
+
+    private void OnTabCategoryWindowClicked() {
+        selectedCategory = BrowserSelectedCategory.Window;
+        RefreshModificationList();
+    }
+
+    private void OnTabCategoryUiClicked() {
+        selectedCategory = BrowserSelectedCategory.Ui;
+        RefreshModificationList();
+    }
+
+    private void OnTabCategoryBehaviorClicked() {
+        selectedCategory = BrowserSelectedCategory.Behavior;
+        RefreshModificationList();
+    }
+
+    private void RefreshModificationList() {
         listNode?.Options = GetModifications();
         listNode?.ResetScroll();
-        modificationInfoNode?.SetDisplayedGameModification(null);
+        listNode?.ClearSelection();
+        moduleInfoNode?.SetModification(null);
     }
 
     private void OnSearchInputReceived(ReadOnlySeString input) {

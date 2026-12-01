@@ -1,6 +1,7 @@
 ﻿// ReSharper disable RedundantUnsafeContext
 
 using System.Threading.Tasks;
+using KamiToolKit.Controls.Builders;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 
@@ -17,6 +18,10 @@ public unsafe class DebugGameModification : GameModification {
         Type = ModificationType.Debug,
         Authors = ["YourNameHere"],
     };
+
+    public override void BuildConfigUi(NodeBuilder nodeBuilder) {
+
+    }
 
     public override async Task OnEnableAsync() {
 

@@ -10,6 +10,7 @@ using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Native.Addons;
 
+// todo: remove this! and all associated config category types
 public class ConfigAddon : NativeAddon {
     private ScrollingNode<TabbedVerticalListNode>? configurationListNode;
 
