@@ -347,19 +347,19 @@
 Peut contenir des bugs ou faire planter votre jeu.</value>
   </data>
   <data name="ModuleInfo_ExperimentalLabel" xml:space="preserve">
-    <value>FONCTION EXPÉRIMENTALE</value>
+    <value>EXPERIMENTAL FEATURE</value>
   </data>
   <data name="ModuleInfo_CompatibilityErrorLabel" xml:space="preserve">
-    <value>ERREUR DE COMPATIBILITÉ</value>
+    <value>COMPATIBILITY ERROR</value>
   </data>
   <data name="ModuleInfo_LoadUnloadErrorLabel" xml:space="preserve">
-    <value>ERREUR DE CHARGEMENT/DÉCHARGEMENT</value>
+    <value>LOAD/UNLOAD ERROR</value>
   </data>
   <data name="ModuleInfo_DeveloperDisabledLabel" xml:space="preserve">
-    <value>DÉSACTIVÉ PAR LE DÉVELOPPEUR</value>
+    <value>DEVELOPER DISABLED</value>
   </data>
   <data name="ModuleInfo_WarningLabel" xml:space="preserve">
-    <value>Avertissement</value>
+    <value>Warning</value>
   </data>
   <data name="Tooltip_ModificationFailedToLoad" xml:space="preserve">
     <value>Échec du chargement, ce module a été désactivé</value>
@@ -377,14 +377,14 @@ Peut contenir des bugs ou faire planter votre jeu.</value>
     <value>Réessayer la Vérification de Compatibilité</value>
   </data>
   <data name="CompatibilityModule_ActivePluginMessage" xml:space="preserve">
-    <value>« {0} » ne peut pas être activé tant que le plugin incompatible « {1} » est chargé. Désactivez ce plugin pour utiliser cette fonctionnalité dans VanillaPlus.</value>
+    <value>“{0}” cannot be enabled while the conflicting plugin “{1}” is loaded. Disable that plugin to use this feature in VanillaPlus.</value>
   </data>
   <data name="CompatibilityModule_SimpleTweaksActive" xml:space="preserve">
-    <value>« {0} » est déjà activé dans Simple Tweaks.
-ID de la fonctionnalité correspondante :
+    <value>Simple Tweaks already has “{0}” enabled.
+Matching tweak ID:
 {1}
 
-Désactivez-la dans Simple Tweaks pour utiliser VanillaPlus.</value>
+Disable it in Simple Tweaks to use VanillaPlus.</value>
   </data>
   <data name="Tooltip_SavePreset" xml:space="preserve">
     <value>[VanillaPlus] : Enregistrer les paramètres actuels dans un préréglage</value>
@@ -1751,14 +1751,14 @@ Pour participer aux festivités, rendez-vous dans la section « Saison » de Van
     <value>[Fenêtre de config plus grande] Impossible de redimensionner la fenêtre de configuration, la hauteur serait trop grande.</value>
   </data>
   <data name="CompatibilityModule_HaselTweaksActive" xml:space="preserve">
-    <value>« {0} » est déjà activé dans Hasel Tweaks.
-ID de la fonctionnalité correspondante :
+    <value>Hasel Tweaks already has “{0}” enabled.
+Matching tweak ID:
 {1}
 
-Désactivez-la dans Hasel Tweaks pour utiliser VanillaPlus.</value>
+Disable it in Hasel Tweaks to use VanillaPlus.</value>
   </data>
   <data name="CompatibilityModule_QuestAwayAetherytesActive" xml:space="preserve">
-    <value>« {0} » est incompatible avec la fonctionnalité « Aetherytes always in front » de QuestAWAY. Désactivez cette option dans QuestAWAY pour utiliser la version VanillaPlus.</value>
+    <value>“{0}” conflicts with QuestAWAY’s “Aetherytes always in front” feature. Disable that option in QuestAWAY to use the VanillaPlus version.</value>
   </data>
   <data name="CurrencyOverlay_CurrencySearchTitle" xml:space="preserve">
     <value>Recherche Devise</value>
