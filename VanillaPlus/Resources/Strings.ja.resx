@@ -346,6 +346,21 @@
     <value>注意: この機能は実験中です。
 不具合やクラッシュの恐れがあります。</value>
   </data>
+  <data name="ModuleInfo_ExperimentalLabel" xml:space="preserve">
+    <value>実験的機能</value>
+  </data>
+  <data name="ModuleInfo_CompatibilityErrorLabel" xml:space="preserve">
+    <value>互換性エラー</value>
+  </data>
+  <data name="ModuleInfo_LoadUnloadErrorLabel" xml:space="preserve">
+    <value>読み込み/アンロードエラー</value>
+  </data>
+  <data name="ModuleInfo_DeveloperDisabledLabel" xml:space="preserve">
+    <value>開発者により無効化</value>
+  </data>
+  <data name="ModuleInfo_WarningLabel" xml:space="preserve">
+    <value>警告</value>
+  </data>
   <data name="Tooltip_ModificationFailedToLoad" xml:space="preserve">
     <value>読み込みに失敗しました。このモジュールは無効化されています。</value>
   </data>
@@ -362,12 +377,14 @@
     <value>互換性チェックを再試行</value>
   </data>
   <data name="CompatibilityModule_ActivePluginMessage" xml:space="preserve">
-    <value>互換性のないバージョンのこの機能は、プラグイン '{0}' から有効にされています</value>
+    <value>競合するプラグイン「{1}」が読み込まれている間、「{0}」は有効にできません。VanillaPlus でこの機能を使うには、そのプラグインを無効にしてください。</value>
   </data>
   <data name="CompatibilityModule_SimpleTweaksActive" xml:space="preserve">
-    <value>この機能の元となる Simple Tweaks プラグインの機能が既に有効です。
+    <value>「{0}」は Simple Tweaks ですでに有効です。
+該当する機能のID：
+{1}
 
-ID: {0}</value>
+VanillaPlus 版を使用するには、Simple Tweaks でその機能を無効にしてください。</value>
   </data>
   <data name="Tooltip_SavePreset" xml:space="preserve">
     <value>[VanillaPlus]: 現在の設定をプリセットに保存</value>
@@ -1737,12 +1754,14 @@ ID: {0}</value>
     <value>[より大きな設定ウィンドウ] 設定ウィンドウを拡大できません。高さが大きくなりすぎます。</value>
   </data>
   <data name="CompatibilityModule_HaselTweaksActive" xml:space="preserve">
-    <value>この機能のオリジナル版は、すでにHaselTweaksプラグインで有効になっています。
+    <value>「{0}」は Hasel Tweaks ですでに有効です。
+該当する機能のID：
+{1}
 
-ID: {0}</value>
+VanillaPlus 版を使用するには、Hasel Tweaks でその機能を無効にしてください。</value>
   </data>
   <data name="CompatibilityModule_QuestAwayAetherytesActive" xml:space="preserve">
-    <value>QuestAWAYの「エーテライトを常に前面に表示」機能とは併用できません</value>
+    <value>「{0}」は QuestAWAY の「Aetherytes always in front」機能と競合します。VanillaPlus 版を使用するには、QuestAWAY でこの設定を無効にしてください。</value>
   </data>
   <data name="CurrencyOverlay_CurrencySearchTitle" xml:space="preserve">
     <value>通貨検索</value>
