@@ -21,5 +21,5 @@ public abstract class CompatibilityModule(string? allowedVersion = null) {
         return false;
     }
 
-    public abstract string GetErrorMessage();
+    public abstract string GetErrorMessage(string modificationName);
 }

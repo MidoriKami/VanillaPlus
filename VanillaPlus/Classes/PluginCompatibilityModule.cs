@@ -15,6 +15,6 @@ public class PluginCompatibilityModule(params string[] pluginNames) : Compatibil
         return true;
     }
 
-    public override string GetErrorMessage()
-        => Strings.CompatibilityModule_ActivePluginMessage.Format(erroringPluginName);
+    public override string GetErrorMessage(string modificationName)
+        => Strings.CompatibilityModule_ActivePluginMessage.Format(modificationName, erroringPluginName);
 }

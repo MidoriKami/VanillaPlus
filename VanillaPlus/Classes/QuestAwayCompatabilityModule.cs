@@ -11,8 +11,8 @@ public class QuestAwayCompatabilityModule : CompatibilityModule {
         return !IsAetheryteFeatureEnabled();
     }
 
-    public override string GetErrorMessage()
-        => Strings.CompatibilityModule_QuestAwayAetherytesActive;
+    public override string GetErrorMessage(string modificationName)
+        => Strings.CompatibilityModule_QuestAwayAetherytesActive.Format(modificationName);
 
     private static bool IsAetheryteFeatureEnabled() {
         var configFileInfo = GetConfigFileInfo();
