@@ -31,7 +31,13 @@ public class ModuleInfoNode : ResNode, ILayoutFiller {
     }
 
     public void SetModification(LoadedModification? newModification) {
+        if (modification == newModification) return;
+
         modification = newModification;
+        RebuildModification();
+    }
+
+    private void RebuildModification() {
         displayedState = modification?.State;
         displayedErrorMessage = modification?.ErrorMessage;
 
@@ -54,7 +60,7 @@ public class ModuleInfoNode : ResNode, ILayoutFiller {
     public void RefreshModificationState() {
         if (modification is null || displayedState == modification.State && displayedErrorMessage == modification.ErrorMessage) return;
 
-        SetModification(modification);
+        RebuildModification();
     }
 
     protected override void OnSizeChanged() {
