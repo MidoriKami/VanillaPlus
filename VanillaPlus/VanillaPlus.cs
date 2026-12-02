@@ -32,7 +32,7 @@ public sealed class VanillaPlus : IAsyncDalamudPlugin {
         System.ModificationBrowserAddon = new ModificationBrowserAddon {
             InternalName = "VanillaPlusConfig",
             Title = Strings.ModificationBrowserTitle,
-            Size = new Vector2(836.0f, 650.0f),
+            Size = new Vector2(950.0f, 650.0f),
         };
 
         System.SeasonEventAddon = new SeasonEventAddon {

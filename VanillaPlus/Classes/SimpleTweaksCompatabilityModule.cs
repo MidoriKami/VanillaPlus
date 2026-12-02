@@ -14,8 +14,8 @@ public class SimpleTweaksCompatibilityModule(string targetModuleName, string? al
         return !GetTargetPluginLoadedModules().Contains(targetModuleName);
     }
 
-    public override string GetErrorMessage()
-        => Strings.CompatibilityModule_SimpleTweaksActive.Format(targetModuleName);
+    public override string GetErrorMessage(string modificationName)
+        => Strings.CompatibilityModule_SimpleTweaksActive.Format(modificationName, targetModuleName);
 
     private bool IsSimpleTweaksLoaded()
         => IsPluginLoaded("SimpleTweaksPlugin");

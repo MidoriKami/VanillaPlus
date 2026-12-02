@@ -13,8 +13,8 @@ public class HaselTweaksCompatibilityModule(string moduleName) : CompatibilityMo
         return !GetTargetPluginLoadedModules().Contains(moduleName);
     }
 
-    public override string GetErrorMessage()
-        => Strings.CompatibilityModule_HaselTweaksActive.Format(moduleName);
+    public override string GetErrorMessage(string modificationName)
+        => Strings.CompatibilityModule_HaselTweaksActive.Format(modificationName, moduleName);
 
     private static List<string> GetTargetPluginLoadedModules() {
         var configFileInfo = GetConfigFileInfo();

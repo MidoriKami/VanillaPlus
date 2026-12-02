@@ -789,7 +789,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to An incompatible version of this feature is active from plugin &apos;{0}&apos;.
+        ///   Looks up a localized string similar to “{0}” cannot be enabled while the conflicting plugin “{1}” is loaded. Disable that plugin to use this feature in VanillaPlus.
         /// </summary>
         internal static string CompatibilityModule_ActivePluginMessage {
             get {
@@ -798,9 +798,11 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The original version of this feature is already active in HaselTweaks Plugin.
+        ///   Looks up a localized string similar to Hasel Tweaks already has “{0}” enabled.
+        ///Matching tweak ID:
+        ///{1}
         ///
-        ///ID: {0}.
+        ///Disable it in Hasel Tweaks to use VanillaPlus.
         /// </summary>
         internal static string CompatibilityModule_HaselTweaksActive {
             get {
@@ -809,7 +811,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Not compatible with QuestAWAY&apos;s &apos;Aetherytes always in front&apos; feature.
+        ///   Looks up a localized string similar to “{0}” conflicts with QuestAWAY’s “Aetherytes always in front” feature. Disable that option in QuestAWAY to use the VanillaPlus version.
         /// </summary>
         internal static string CompatibilityModule_QuestAwayAetherytesActive {
             get {
@@ -818,16 +820,18 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The original version of this feature is already active in Simple Tweaks Plugin.
+        ///   Looks up a localized string similar to Simple Tweaks already has “{0}” enabled.
+        ///Matching tweak ID:
+        ///{1}
         ///
-        ///ID: {0}.
+        ///Disable it in Simple Tweaks to use VanillaPlus.
         /// </summary>
         internal static string CompatibilityModule_SimpleTweaksActive {
             get {
                 return ResourceManager.GetString("CompatibilityModule_SimpleTweaksActive", resourceCulture);
             }
         }
-        
+
         /// <summary>
         ///   Looks up a localized string similar to Animations.
         /// </summary>
@@ -2467,6 +2471,51 @@ namespace Resources {
         internal static string MissingJobStone_WarningText {
             get {
                 return ResourceManager.GetString("MissingJobStone_WarningText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Experimental.
+        /// </summary>
+        internal static string ModuleInfo_ExperimentalLabel {
+            get {
+                return ResourceManager.GetString("ModuleInfo_ExperimentalLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to COMPATIBILITY ERROR.
+        /// </summary>
+        internal static string ModuleInfo_CompatibilityErrorLabel {
+            get {
+                return ResourceManager.GetString("ModuleInfo_CompatibilityErrorLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to LOAD/UNLOAD ERROR.
+        /// </summary>
+        internal static string ModuleInfo_LoadUnloadErrorLabel {
+            get {
+                return ResourceManager.GetString("ModuleInfo_LoadUnloadErrorLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to DEVELOPER DISABLED.
+        /// </summary>
+        internal static string ModuleInfo_DeveloperDisabledLabel {
+            get {
+                return ResourceManager.GetString("ModuleInfo_DeveloperDisabledLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Warning.
+        /// </summary>
+        internal static string ModuleInfo_WarningLabel {
+            get {
+                return ResourceManager.GetString("ModuleInfo_WarningLabel", resourceCulture);
             }
         }
         

@@ -346,6 +346,21 @@
     <value>Attention, cette fonctionnalité est expérimentale.
 Peut contenir des bugs ou faire planter votre jeu.</value>
   </data>
+  <data name="ModuleInfo_ExperimentalLabel" xml:space="preserve">
+    <value>FONCTION EXPÉRIMENTALE</value>
+  </data>
+  <data name="ModuleInfo_CompatibilityErrorLabel" xml:space="preserve">
+    <value>ERREUR DE COMPATIBILITÉ</value>
+  </data>
+  <data name="ModuleInfo_LoadUnloadErrorLabel" xml:space="preserve">
+    <value>ERREUR DE CHARGEMENT/DÉCHARGEMENT</value>
+  </data>
+  <data name="ModuleInfo_DeveloperDisabledLabel" xml:space="preserve">
+    <value>DÉSACTIVÉ PAR LE DÉVELOPPEUR</value>
+  </data>
+  <data name="ModuleInfo_WarningLabel" xml:space="preserve">
+    <value>Avertissement</value>
+  </data>
   <data name="Tooltip_ModificationFailedToLoad" xml:space="preserve">
     <value>Échec du chargement, ce module a été désactivé</value>
   </data>
@@ -362,12 +377,14 @@ Peut contenir des bugs ou faire planter votre jeu.</value>
     <value>Réessayer la Vérification de Compatibilité</value>
   </data>
   <data name="CompatibilityModule_ActivePluginMessage" xml:space="preserve">
-    <value>Une version incompatible de cette fonctionnalité est active depuis le plugin '{0}'</value>
+    <value>« {0} » ne peut pas être activé tant que le plugin incompatible « {1} » est chargé. Désactivez ce plugin pour utiliser cette fonctionnalité dans VanillaPlus.</value>
   </data>
   <data name="CompatibilityModule_SimpleTweaksActive" xml:space="preserve">
-    <value>La version originale de cette fonctionnalité est déjà active dans le plugin Simple Tweaks.
+    <value>« {0} » est déjà activé dans Simple Tweaks.
+ID de la fonctionnalité correspondante :
+{1}
 
-ID : {0}</value>
+Désactivez-la dans Simple Tweaks pour utiliser VanillaPlus.</value>
   </data>
   <data name="Tooltip_SavePreset" xml:space="preserve">
     <value>[VanillaPlus] : Enregistrer les paramètres actuels dans un préréglage</value>
@@ -1734,12 +1751,14 @@ Pour participer aux festivités, rendez-vous dans la section « Saison » de Van
     <value>[Fenêtre de config plus grande] Impossible de redimensionner la fenêtre de configuration, la hauteur serait trop grande.</value>
   </data>
   <data name="CompatibilityModule_HaselTweaksActive" xml:space="preserve">
-    <value>La version originale de cette fonctionnalité est déjà disponible dans le plugin HaselTweaks.
+    <value>« {0} » est déjà activé dans Hasel Tweaks.
+ID de la fonctionnalité correspondante :
+{1}
 
-ID: {0}</value>
+Désactivez-la dans Hasel Tweaks pour utiliser VanillaPlus.</value>
   </data>
   <data name="CompatibilityModule_QuestAwayAetherytesActive" xml:space="preserve">
-    <value>Non compatible avec la fonctionnalité « Éthérites toujours à l'avant » de QuestAWAY</value>
+    <value>« {0} » est incompatible avec la fonctionnalité « Aetherytes always in front » de QuestAWAY. Désactivez cette option dans QuestAWAY pour utiliser la version VanillaPlus.</value>
   </data>
   <data name="CurrencyOverlay_CurrencySearchTitle" xml:space="preserve">
     <value>Recherche Devise</value>

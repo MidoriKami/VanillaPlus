@@ -346,6 +346,21 @@
     <value>Caution, this feature is experimental.
 May contain bugs or crash your game.</value>
   </data>
+  <data name="ModuleInfo_ExperimentalLabel" xml:space="preserve">
+    <value>EXPERIMENTELLE FUNKTION</value>
+  </data>
+  <data name="ModuleInfo_CompatibilityErrorLabel" xml:space="preserve">
+    <value>KOMPATIBILITÄTSFEHLER</value>
+  </data>
+  <data name="ModuleInfo_LoadUnloadErrorLabel" xml:space="preserve">
+    <value>LADE-/ENTLADEFEHLER</value>
+  </data>
+  <data name="ModuleInfo_DeveloperDisabledLabel" xml:space="preserve">
+    <value>VOM ENTWICKLER DEAKTIVIERT</value>
+  </data>
+  <data name="ModuleInfo_WarningLabel" xml:space="preserve">
+    <value>Warnung</value>
+  </data>
   <data name="Tooltip_ModificationFailedToLoad" xml:space="preserve">
     <value>Failed to load, this module has been disabled</value>
   </data>
@@ -362,12 +377,14 @@ May contain bugs or crash your game.</value>
     <value>Retry compatibility check</value>
   </data>
   <data name="CompatibilityModule_ActivePluginMessage" xml:space="preserve">
-    <value>An incompatible version of this feature is active from plugin '{0}'</value>
+    <value>„{0}“ kann nicht aktiviert werden, solange das inkompatible Plugin „{1}“ geladen ist. Deaktiviere dieses Plugin, um diese Funktion in VanillaPlus zu verwenden.</value>
   </data>
   <data name="CompatibilityModule_SimpleTweaksActive" xml:space="preserve">
-    <value>The original version of this feature is already active in Simple Tweaks Plugin.
+    <value>„{0}“ ist bereits in Simple Tweaks aktiviert.
+ID des passenden Tweaks:
+{1}
 
-ID: {0}</value>
+Deaktiviere ihn in Simple Tweaks, um VanillaPlus zu verwenden.</value>
   </data>
   <data name="Tooltip_SavePreset" xml:space="preserve">
     <value>[VanillaPlus]: Save current settings to a preset</value>
@@ -1734,12 +1751,14 @@ To join in the festivities, check out the Seasonal section in VanillaPlus!</valu
     <value>[BiggerConfigWindow] Unable to resize config window, height would be too big.</value>
   </data>
   <data name="CompatibilityModule_HaselTweaksActive" xml:space="preserve">
-    <value>The original version of this feature is already active in HaselTweaks Plugin.
+    <value>„{0}“ ist bereits in Hasel Tweaks aktiviert.
+ID des passenden Tweaks:
+{1}
 
-ID: {0}</value>
+Deaktiviere ihn in Hasel Tweaks, um VanillaPlus zu verwenden.</value>
   </data>
   <data name="CompatibilityModule_QuestAwayAetherytesActive" xml:space="preserve">
-    <value>Not compatible with QuestAWAY's 'Aetherytes always in front' feature</value>
+    <value>„{0}“ ist nicht mit der QuestAWAY-Funktion „Aetherytes always in front“ kompatibel. Deaktiviere diese Option in QuestAWAY, um die VanillaPlus-Version zu verwenden.</value>
   </data>
   <data name="CurrencyOverlay_CurrencySearchTitle" xml:space="preserve">
     <value>Currency Search</value>

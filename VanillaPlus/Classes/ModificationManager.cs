@@ -15,6 +15,12 @@ public class ModificationManager : IAsyncDisposable {
 
     public IReadOnlyList<LoadedModification> LoadedModifications => loadedModifications;
 
+    /// <summary>
+    /// Event provided for notifying various ui nodes when a game modification has been unloaded/loaded/errored.
+    /// Generally used to show or hide various warning elements.
+    /// </summary>
+    public event Action? OnModificationStateChanged;
+
     public async Task LoadModulesAsync() {
         var allGameModifications = GetGameModifications();
 
@@ -55,53 +61,51 @@ public class ModificationManager : IAsyncDisposable {
         else {
             await Task.WhenAll(loadedModifications
                 .Where(loadedMod => loadedMod.State is LoadedState.Enabled)
-                .Select(async module => {
-                    await Task.Run(() => TryDisableModification(module, false));
-                })
+                .Select(module => Task.Run(() => TryDisableModification(module, false)))
             );
         }
     }
 
     // When loaded plugins change, re-evaluate any compat modules
     private void OnPluginsChanged(IActivePluginsChangedEventArgs args)
-        => Task.Run(ReloadConflictedModules);
+        => ReloadConflictedModules();
 
-    public async Task ReloadConflictedModules() {
-        List<Task> moduleTasks = [];
-
-        foreach (var gameModification in loadedModifications) {
-
-            // Only evaluate modules that have a compatability module
-            if (gameModification.Modification.ModificationInfo.CompatibilityModule is not { } compatibilityModule) continue;
-
-            switch (gameModification.State) {
-                // If the module is currently enabled, check that it should stay enabled, if not disable it
-                case LoadedState.Enabled:
-
-                    // This module was enabled, but after a refresh it's not allowed, disable it
-                    if (!compatibilityModule.ShouldLoadGameModification()) {
-                        IPluginLog.Get().Warning($"Loaded plugins have changed, and {gameModification.Name} is now no longer allowed to be enabled");
-                        moduleTasks.Add(Task.Run(() => TryDisableModification(gameModification, false)));
-                        gameModification.State = LoadedState.CompatError;
-                        gameModification.ErrorMessage = compatibilityModule.GetErrorMessage();
-                    }
-                    break;
-
-                // If the module is disabled due to a compat error, re-evaluate if it can be enabled now
-                case LoadedState.CompatError:
-
-                    // This module was disabled due to compat, it is now allowed, load it
-                    if (compatibilityModule.ShouldLoadGameModification()) {
-                        IPluginLog.Get().Info($"Loaded plugins have changed, and {gameModification.Name} is now allowed to be enabled");
-                        moduleTasks.Add(Task.Run(() => TryEnableModification(gameModification)));
-                    }
-                    break;
-            }
+    public Task ReloadConflictedModules() => Task.Run(async () => {
+        try {
+            await Task.WhenAll(loadedModifications.Select(ReevaluateCompatibilityAsync));
         }
+        catch (Exception exception) {
+            IPluginLog.Get().Error(exception, "Failed to reload modification compatibility");
+        }
+        finally {
+            await NotifyModificationStateChanged();
+        }
+    });
 
-        await Task.WhenAll(moduleTasks);
+    private static async Task ReevaluateCompatibilityAsync(LoadedModification modification) {
+        if (modification.Modification.ModificationInfo.CompatibilityModule is not { } compatibilityModule) return;
 
-        System.ModificationBrowserAddon.UpdateDisabledState();
+        switch (modification.State) {
+            case LoadedState.Enabled when !compatibilityModule.ShouldLoadGameModification():
+                IPluginLog.Get().Warning($"Loaded plugins have changed, and {modification.Name} is now no longer allowed to be enabled");
+                await TryDisableModification(modification, false);
+
+                if (modification.State is LoadedState.Disabled) {
+                    SetCompatibilityError(modification, compatibilityModule);
+                }
+                break;
+
+            case LoadedState.CompatError when compatibilityModule.ShouldLoadGameModification():
+                IPluginLog.Get().Info($"Loaded plugins have changed, and {modification.Name} is now allowed to be enabled");
+                await TryEnableModification(modification);
+                break;
+        }
+    }
+
+    private async Task NotifyModificationStateChanged() {
+        if (OnModificationStateChanged is null) return;
+
+        await IFramework.Get().Run(() => OnModificationStateChanged?.Invoke());
     }
 
     private static async Task TryEnableModification(LoadedModification modification) {
@@ -122,20 +126,19 @@ public class ModificationManager : IAsyncDisposable {
                 return;
             }
 
-            if (modification.Modification.ModificationInfo.CompatibilityModule is { } compatibilityModule) {
-                if (!compatibilityModule.ShouldLoadGameModification()) {
-                    modification.State = LoadedState.CompatError;
-                    modification.ErrorMessage = compatibilityModule.GetErrorMessage();
+            if (modification.Modification.ModificationInfo.CompatibilityModule is { } compatibilityModule && !compatibilityModule.ShouldLoadGameModification()) {
+                var errorMessage = SetCompatibilityError(modification, compatibilityModule);
 
-                    IPluginLog.Get().Warning($"[{modification.Name}] {compatibilityModule.GetErrorMessage()}");
-                    IPluginLog.Get().Warning($"Aborted enabling {modification.Name}");
-                    return;
-                }
+                IPluginLog.Get().Warning($"[{modification.Name}] {errorMessage}");
+                IPluginLog.Get().Warning($"Aborted enabling {modification.Name}");
+                return;
             }
 
             await modification.Modification.OnEnableAsync();
 
             modification.State = LoadedState.Enabled;
+            modification.ErrorMessage = string.Empty;
+
             IPluginLog.Get().Info($"Successfully Enabled {modification.Name}");
 
             if (System.SystemConfig.EnabledModifications.Add(modification.Name)) {
@@ -173,6 +176,8 @@ public class ModificationManager : IAsyncDisposable {
 
             modification.Modification.OpenConfigAction = null;
             modification.State = LoadedState.Disabled;
+            modification.ErrorMessage = string.Empty;
+
             IPluginLog.Get().Debug($"Successfully Disabled {modification.Name}");
         }
         catch (Exception e) {
@@ -186,25 +191,43 @@ public class ModificationManager : IAsyncDisposable {
         }
     }
 
-    public static async Task TryToggleModification(LoadedModification modification) {
-        switch (modification) {
-            case { State: LoadedState.Enabled }:
-                await TryDisableModification(modification);
-                break;
+    public Task TryToggleModification(LoadedModification modification) => Task.Run(async () => {
+        try {
+            switch (modification) {
+                case { State: LoadedState.Enabled }:
+                    await TryDisableModification(modification);
+                    break;
 
-            case { State: LoadedState.Disabled }:
-                await TryEnableModification(modification);
-                break;
+                case { State: LoadedState.Disabled }:
+                    await TryEnableModification(modification);
+                    break;
+            }
         }
+        catch (Exception exception) {
+            IPluginLog.Get().Error(exception, $"Failed to toggle {modification.Name}");
+        }
+        finally {
+            await NotifyModificationStateChanged();
+        }
+    });
+
+    private static string SetCompatibilityError(LoadedModification modification, CompatibilityModule compatibilityModule) {
+        var errorMessage = compatibilityModule.GetErrorMessage(modification.Modification.ModificationInfo.DisplayName);
+
+        modification.State = LoadedState.CompatError;
+        modification.ErrorMessage = errorMessage;
+
+        return errorMessage;
     }
 
-    private static List<GameModification> GetGameModifications() => Assembly
-        .GetCallingAssembly()
-        .GetTypes()
-        .Where(type => type.IsSubclassOf(typeof(GameModification)))
-        .Where(type => !type.IsAbstract)
-        .Select(type => (GameModification?)Activator.CreateInstance(type))
-        .Where(modification => modification?.ModificationInfo.Type is not ModificationType.Hidden)
-        .OfType<GameModification>()
-        .ToList();
+    private static List<GameModification> GetGameModifications() => [
+        .. Assembly
+            .GetCallingAssembly()
+            .GetTypes()
+            .Where(type => type.IsSubclassOf(typeof(GameModification)))
+            .Where(type => !type.IsAbstract)
+            .Select(type => (GameModification?)Activator.CreateInstance(type))
+            .Where(modification => modification?.ModificationInfo.Type is not ModificationType.Hidden)
+            .OfType<GameModification>(),
+    ];
 }
