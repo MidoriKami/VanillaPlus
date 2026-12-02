@@ -58,21 +58,19 @@ public class FeatureErrorStateNode : ResNode {
     public void SetNodeData(LoadedModification modification) {
         titleTextNode.String = modification.Modification.ModificationInfo.DisplayName;
 
-        var errorMessage = string.IsNullOrWhiteSpace(modification.ErrorMessage)
-            ? Strings.Tooltip_ModificationFailedToLoad
-            : modification.ErrorMessage;
+        errorTextNode.String = modification.State.ErrorString;
 
-        errorTextNode.String = modification.State switch {
-            LoadedState.CompatError => "Compatability Error",
-            LoadedState.Errored => "Load/Unload Error",
-            LoadedState.ForceDisabled => "Developer Disabled",
-            _ => modification.State.ToString(),
-        };
-
-        errorTextNode.TextTooltip = errorMessage;
-        errorImageNode.TextTooltip = errorMessage;
+        errorImageNode.TextTooltip = modification.ErrorMessage;
         reloadButton.IsVisible = modification.State is LoadedState.CompatError;
+        reloadButton.IsEnabled = true;
+        reloadButton.OnClick = RetryCompatibilityCheck;
         UpdateTextLayout();
+    }
+
+    private void RetryCompatibilityCheck() {
+        reloadButton.IsEnabled = false;
+        reloadButton.HideTooltip();
+        System.ModificationManager.ReloadConflictedModules();
     }
 
     // Resize the text nodes if the reload button is hidden.

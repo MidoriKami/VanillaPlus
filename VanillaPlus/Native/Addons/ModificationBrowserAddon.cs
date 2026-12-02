@@ -29,6 +29,8 @@ public class ModificationBrowserAddon : NativeAddon {
     protected override unsafe void OnSetup(AtkUnitBase* addon, Span<AtkValue> atkValueSpan) {
         base.OnSetup(addon, atkValueSpan);
 
+        System.ModificationManager.OnModificationStateChanged += OnModificationStateChanged;
+
         NativeUiBuilder.Create(ContentSize, ContentStartPosition, builder => builder
             .BuildAction(BuildSearchBar)
             .Spacer(5.0f)
@@ -43,6 +45,8 @@ public class ModificationBrowserAddon : NativeAddon {
 
     protected override unsafe void OnFinalize(AtkUnitBase* addon) {
         base.OnFinalize(addon);
+
+        System.ModificationManager.OnModificationStateChanged -= OnModificationStateChanged;
 
         textInputNode = null;
         listNode = null;
@@ -101,6 +105,9 @@ public class ModificationBrowserAddon : NativeAddon {
     private void OnModificationSelected(LoadedModification selectedModification) {
         moduleInfoNode?.SetModification(selectedModification);
     }
+
+    private void OnModificationStateChanged()
+        => RefreshModificationState();
 
     private void OnTabAllClicked() {
         selectedTab = BrowserSelectedTab.All;
@@ -203,11 +210,8 @@ public class ModificationBrowserAddon : NativeAddon {
         _ => false,
     };
 
-    public unsafe void UpdateDisabledState() {
+    private void RefreshModificationState() {
         listNode?.Update();
-
-        if (InternalAddon is not null) {
-            InternalAddon->UpdateCollisionNodeList(false);
-        }
+        moduleInfoNode?.RefreshModificationState();
     }
 }

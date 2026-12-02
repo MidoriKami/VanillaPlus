@@ -5,6 +5,7 @@ using KamiToolKit.Core.Layout;
 using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Nodes.Layout;
 using VanillaPlus.Classes;
+using VanillaPlus.Enums;
 
 namespace VanillaPlus.Native.Nodes;
 
@@ -13,8 +14,11 @@ public class ModuleInfoNode : ResNode, ILayoutFiller {
     public LayoutFill LayoutFill { get; set; } = LayoutFill.Both;
 
     private LoadedModification? modification;
+    private LoadedState? displayedState;
+    private string? displayedErrorMessage;
     private LayoutNode? layoutContainer;
-    private TextNode selectOptionNoticeNode;
+
+    private readonly TextNode selectOptionNoticeNode;
 
     public ModuleInfoNode() {
         selectOptionNoticeNode = new TextNode {
@@ -28,6 +32,8 @@ public class ModuleInfoNode : ResNode, ILayoutFiller {
 
     public void SetModification(LoadedModification? newModification) {
         modification = newModification;
+        displayedState = modification?.State;
+        displayedErrorMessage = modification?.ErrorMessage;
 
         layoutContainer?.Dispose();
 
@@ -43,6 +49,12 @@ public class ModuleInfoNode : ResNode, ILayoutFiller {
 
         layoutContainer?.AttachNode(this);
         layoutContainer?.Size = Size;
+    }
+
+    public void RefreshModificationState() {
+        if (modification is null || displayedState == modification.State && displayedErrorMessage == modification.ErrorMessage) return;
+
+        SetModification(modification);
     }
 
     protected override void OnSizeChanged() {
@@ -68,6 +80,8 @@ public class ModuleInfoNode : ResNode, ILayoutFiller {
     }
 
     private void BuildInformationTab(NodeBuilder nodeBuilder) {
+        if (modification is null) return;
 
+        nodeBuilder.AddNode(new ModuleInformationNode(modification));
     }
 }

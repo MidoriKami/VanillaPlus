@@ -41,7 +41,8 @@ public class FeatureListItem : ListItemNode<LoadedModification>, IListItemNode {
     }
 
     protected override void SetNodeData(LoadedModification itemData) {
-        var showErrorState = itemData.State is LoadedState.Errored or LoadedState.CompatError or LoadedState.ForceDisabled;
+        var showErrorState = itemData.State.IsTrouble;
+
         errorStateNode.IsVisible = showErrorState;
         normalStateNode.IsVisible = !showErrorState;
 
