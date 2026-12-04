@@ -8,6 +8,8 @@ using Dalamud.Plugin.Services;
 using Dalamud.Utility.Signatures;
 using FFXIVClientStructs.FFXIV.Client.System.Framework;
 using KamiToolKit.Controls.Builders;
+using KamiToolKit.Core.Enums;
+using KamiToolKit.UI.Nodes.Components;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 using Task = System.Threading.Tasks.Task;
@@ -26,18 +28,11 @@ public class DebugProfiler : GameModification {
         Authors = ["YourNameHere"],
     };
 
-    [Signature("40 57 48 83 EC ?? 48 8B 49 ?? 48 8B FA 48 85 C9 74 ?? 48 89 5C 24", DetourName = nameof(OnExecuteTask))]
-    private Hook<TaskManager.RootTask.Delegates.Execute>? executeTaskHook;
-
-    private int hitchThreshold = 50000;
-
-    private Stopwatch taskTime = new();
-
-    private readonly Dictionary<nint, string> taskNames = new() {
+    private static readonly Dictionary<nint, string> TaskNames = new() {
         [0xD3670] = "Begin",
         [0xD38F0] = "Draw2DBegin",
         [0xD3930] = "UpdateInputDevice",
-        [0xD3B70] = "UpdateInputUI",
+        [0xD3B70] = "UpdateInputUi",
         [0xD3D30] = "InputDeviceApply",
         [0xD3E90] = "UpdateCamera",
         [0xD3EB0] = "UpdateNetwork",
@@ -57,10 +52,16 @@ public class DebugProfiler : GameModification {
         [0xD4460] = "UpdateGame",
     };
 
+    [Signature("40 57 48 83 EC ?? 48 8B 49 ?? 48 8B FA 48 85 C9 74 ?? 48 89 5C 24", DetourName = nameof(OnExecuteTask))]
+    private Hook<TaskManager.RootTask.Delegates.Execute>? executeTaskHook;
+
+    private DebugProfilerConfig config = new();
+    private Stopwatch taskTime = new();
+
     public override async Task OnEnableAsync() {
-        await IFramework.Get().Run(() => {
-            IGameInteropProvider.Get().InitializeFromAttributes(this);
-        });
+        config = await DebugProfilerConfig.Load();
+
+        await IGameInteropProvider.Get().InitializeFromAttributesAsync(this);
 
         if (executeTaskHook is not null) {
             await executeTaskHook.EnableAsync();
@@ -89,35 +90,89 @@ public class DebugProfiler : GameModification {
             var elapsedMicroseconds = taskTime.Elapsed.TotalMicroseconds;
 
             if (taskName is null) return;
-            if (elapsedMicroseconds < hitchThreshold) return;
+            if (elapsedMicroseconds < config.HitchThreshold) return;
+            if (config.TaskHitchLogging.TryGetValue(taskName, out var shouldLog) && !shouldLog) return;
 
-            IPluginLog.Get().Warning($"Framework.Tick | Task: {taskName,-40} | Duration: {elapsedMicroseconds,6:F0} μs");
+            IPluginLog.Get().Warning($"TaskRoot.Execute | Task: {taskName,-30} | Duration: {elapsedMicroseconds,6:F0} μs");
         }
         catch (Exception e) {
             IPluginLog.Get().Exception(e);
         }
     }
 
-    public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
-        .Row("Hitch Threshold (μs)", configBuilder => configBuilder
-            .InputInt(hitchThreshold, 50, 50000, newValue => hitchThreshold = newValue)
-        );
+    public override void BuildConfigUi(NodeBuilder nodeBuilder) {
+        var taskCheckboxes = new List<CheckboxNode>();
 
-    private unsafe string? GetTaskName(TaskManager.RootTask* task) {
-        if (task is null) return null;
-        if (task->Func is not null) return GetTaskName((IntPtr) task->Func);
+        nodeBuilder.VerticalList(configBuilder => configBuilder
+            .Row("Hitch Threshold (μs)", thresholdBuilder => thresholdBuilder
+                .InputInt(config.HitchThreshold, 50, 50000, newValue => {
+                    config.HitchThreshold = newValue;
+                    config.Save();
+                })
+            )
+            .Spacer(10.0f)
+            .HorizontalList(
+                buttonBuilder => buttonBuilder
+                    .TextButton("Enable All", () => SetAllTaskHitchLogging(true, taskCheckboxes))
+                    .TextButton("Disable All", () => SetAllTaskHitchLogging(false, taskCheckboxes)),
+                configure => configure.Height = 24.0f
+            )
+            .Spacer(10.0f)
+            .Scrolling(taskListBuilder => taskListBuilder
+                .BuildAction(builder => {
+                    foreach (var taskName in TaskNames.Values) {
+                        AddTaskHitchCheckbox(builder, taskName, taskCheckboxes);
+                    }
+
+                    AddTaskHitchCheckbox(builder, "Other", taskCheckboxes);
+                })
+            ),
+            configure => {
+                configure.LayoutFill = LayoutFill.Both;
+                configure.StretchWidth = true;
+            }
+        );
+    }
+
+    private void AddTaskHitchCheckbox(NodeBuilder builder, string taskName, List<CheckboxNode> taskCheckboxes) {
+        var shouldLog = !config.TaskHitchLogging.TryGetValue(taskName, out var enabled) || enabled;
+
+        builder.Checkbox(taskName, shouldLog, newValue => {
+            config.TaskHitchLogging[taskName] = newValue;
+            config.Save();
+        }, out var checkbox);
+
+        taskCheckboxes.Add(checkbox);
+    }
+
+    private void SetAllTaskHitchLogging(bool shouldLog, List<CheckboxNode> taskCheckboxes) {
+        foreach (var taskName in TaskNames.Values) {
+            config.TaskHitchLogging[taskName] = shouldLog;
+        }
+
+        config.TaskHitchLogging["Other"] = shouldLog;
+
+        foreach (var checkbox in taskCheckboxes) {
+            checkbox.SetValueSilent(shouldLog);
+        }
+
+        config.Save();
+    }
+
+    private static unsafe string? GetTaskName(TaskManager.RootTask* task) {
+        if (task is null) return GetTaskName((IntPtr) task->Func);
         if (task->Next is not null) return GetTaskName((IntPtr) task->Next->Func);
 
         return null;
     }
 
-    private string? GetTaskName(nint functionAddress) {
+    private static string? GetTaskName(nint functionAddress) {
         if (functionAddress == nint.Zero) return null;
 
         var gameBaseAddress = Process.GetCurrentProcess().MainModule!.BaseAddress;
         var relativeAddress = functionAddress - gameBaseAddress;
 
-        return taskNames.TryGetValue(relativeAddress, out var taskName) ? taskName : $"Unknown task at RVA {relativeAddress:X}";
+        return TaskNames.GetValueOrDefault(relativeAddress, $"Other 0x{relativeAddress}");
     }
 }
 #endif
