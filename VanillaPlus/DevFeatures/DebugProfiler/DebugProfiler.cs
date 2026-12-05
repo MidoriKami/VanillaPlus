@@ -93,7 +93,7 @@ public class DebugProfiler : GameModification {
             if (elapsedMicroseconds < config.HitchThreshold) return;
             if (config.TaskHitchLogging.TryGetValue(taskName, out var shouldLog) && !shouldLog) return;
 
-            IPluginLog.Get().Warning($"TaskRoot.Execute | Task: {taskName,-30} | Duration: {elapsedMicroseconds,6:F0} μs");
+            IPluginLog.Get().Warning($"TaskRoot.Execute | Task: {taskName,-40} | Duration: {elapsedMicroseconds,6:F0} μs");
         }
         catch (Exception e) {
             IPluginLog.Get().Exception(e);
