@@ -9,6 +9,7 @@ public class TargetCastBarCountdown : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_TargetCastBarCountdown,
         Description = Strings.ModificationDescription_TargetCastBarCountdown,
+        ImageName = "TargetCastBarCountdown.png",
         Authors = ["MidoriKami"],
         Type = ModificationType.UserInterface,
         CompatibilityModule = new SimpleTweaksCompatibilityModule("UiAdjustments@TargetCastbarCountdown"),
@@ -21,8 +22,6 @@ public class TargetCastBarCountdown : GameModification {
 
     private TargetCastBarCountdownConfig? config;
     private ConfigAddon? configAddon;
-
-    public override string ImageName => "TargetCastBarCountdown.png";
 
     public override async Task OnEnableAsync() {
         config = await TargetCastBarCountdownConfig.Load();

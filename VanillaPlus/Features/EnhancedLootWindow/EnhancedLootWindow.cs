@@ -23,6 +23,7 @@ public class EnhancedLootWindow : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_EnhancedLootWindow,
         Description = Strings.ModificationDescription_EnhancedLootWindow,
+        ImageName = "EnhancedLootWindow.png",
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami"],
         CompatibilityModule = new SimpleTweaksCompatibilityModule("UiAdjustments@LootWindowDuplicateUniqueItemIndicator"),
@@ -33,8 +34,6 @@ public class EnhancedLootWindow : GameModification {
     private AddonController<AddonNeedGreed>? needGreedController;
 
     private List<NodeBase>? attachedNodes;
-
-    public override string ImageName => "EnhancedLootWindow.png";
 
     public override async Task OnEnableAsync() {
         config = await EnhancedLootWindowConfig.Load();

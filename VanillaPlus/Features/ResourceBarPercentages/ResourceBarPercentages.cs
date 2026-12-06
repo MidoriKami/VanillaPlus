@@ -17,6 +17,7 @@ public class ResourceBarPercentages : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_ResourceBarPercentages,
         Description = Strings.ModificationDescription_ResourceBarPercentages,
+        ImageName = "ResourcePercentages.png",
         Type = ModificationType.UserInterface,
         Authors = ["Zeffuro"],
         Tags = ["Party List", "Parameter Bars"],
@@ -27,8 +28,6 @@ public class ResourceBarPercentages : GameModification {
 
     private const short MpDisabledXOffset = -17;
     private const short MpEnabledXOffset = 4;
-
-    public override string ImageName => "ResourcePercentages.png";
 
     public override async Task OnEnableAsync() {
         config = await ResourceBarPercentagesConfig.Load();

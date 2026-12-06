@@ -1,6 +1,8 @@
-﻿using FFXIVClientStructs.FFXIV.Component.GUI;
+﻿using System;
+using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Controls.Builders;
 using KamiToolKit.Core.Enums;
+using KamiToolKit.Core.Interfaces.Nodes;
 using KamiToolKit.Core.Layout;
 using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Nodes.Layout;
@@ -9,14 +11,15 @@ using VanillaPlus.Enums;
 
 namespace VanillaPlus.Native.Nodes;
 
-public class ModuleInfoNode : ResNode, ILayoutFiller {
+public unsafe class ModuleInfoNode : ResNode, ILayoutFiller {
 
     public LayoutFill LayoutFill { get; set; } = LayoutFill.Both;
 
     private LoadedModification? modification;
     private LoadedState? displayedState;
-    private string? displayedErrorMessage;
     private LayoutNode? layoutContainer;
+    private ITabbedContentNode? tabbedContentNode;
+    private ModuleInformationNode? moduleInformationNode;
 
     private readonly TextNode selectOptionNoticeNode;
 
@@ -30,6 +33,20 @@ public class ModuleInfoNode : ResNode, ILayoutFiller {
         selectOptionNoticeNode.AttachNode(this);
     }
 
+    protected override void OnSizeChanged() {
+        base.OnSizeChanged();
+
+        layoutContainer?.Size = Size;
+        selectOptionNoticeNode.Size = Size;
+    }
+
+    protected override void Dispose(bool isNativeDestructor) {
+        base.Dispose(isNativeDestructor);
+
+        if (IsDisposed) return;
+        modification?.Modification.UnloadConfigUi();
+    }
+
     public void SetModification(LoadedModification? newModification) {
         if (modification == newModification) return;
 
@@ -39,7 +56,8 @@ public class ModuleInfoNode : ResNode, ILayoutFiller {
 
     private void RebuildModification() {
         displayedState = modification?.State;
-        displayedErrorMessage = modification?.ErrorMessage;
+        tabbedContentNode = null;
+        moduleInformationNode = null;
 
         layoutContainer?.Dispose();
 
@@ -51,23 +69,22 @@ public class ModuleInfoNode : ResNode, ILayoutFiller {
             .TextCentered(modification.Modification.ModificationInfo.DisplayName, 14)
             .Separator()
             .Spacer(1.0f)
-            .TabbedContent(BuildTabs)) as VerticalListNode;
+            .TabbedContent(BuildTabs, configure: tabbedContent => {
+                tabbedContentNode = tabbedContent;
+                UpdateConfigurationTabState();
+            })) as VerticalListNode;
 
         layoutContainer?.AttachNode(this);
         layoutContainer?.Size = Size;
     }
 
     public void RefreshModificationState() {
-        if (modification is null || displayedState == modification.State && displayedErrorMessage == modification.ErrorMessage) return;
+        if (modification is null || displayedState == modification.State) return;
 
-        RebuildModification();
-    }
+        displayedState = modification.State;
 
-    protected override void OnSizeChanged() {
-        base.OnSizeChanged();
-
-        layoutContainer?.Size = Size;
-        selectOptionNoticeNode.Size = Size;
+        UpdateConfigurationTabState();
+        moduleInformationNode?.UpdateModificationState(modification);
     }
 
     private void BuildTabs(TabbedContentBuilder tabBar) {
@@ -81,13 +98,25 @@ public class ModuleInfoNode : ResNode, ILayoutFiller {
         tabBar.AddTab("Information", BuildInformationTab);
 
         if (hasCustomConfigUi) {
-            tabBar.AddTab("Configuration", builder => builder.BuildAction(modification.Modification.BuildConfigUi));
+            tabBar.AddTab("Configuration", builder => builder
+                .BuildAction(modification.Modification.BuildConfigUi));
         }
     }
 
     private void BuildInformationTab(NodeBuilder nodeBuilder) {
         if (modification is null) return;
 
-        nodeBuilder.AddNode(new ModuleInformationNode(modification));
+        moduleInformationNode = new ModuleInformationNode(modification);
+        nodeBuilder.AddNode(moduleInformationNode);
+    }
+
+    private void UpdateConfigurationTabState() {
+        if (modification?.State is LoadedState.Enabled) {
+            tabbedContentNode?.EnableTab("Configuration");
+        }
+        else {
+            tabbedContentNode?.DisableTab("Configuration");
+            tabbedContentNode?.SelectTab("Information");
+        }
     }
 }

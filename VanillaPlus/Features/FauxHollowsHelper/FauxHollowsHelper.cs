@@ -17,6 +17,7 @@ public class FauxHollowsHelper : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_FauxHollowsHelper,
         Description = Strings.ModificationDescription_FauxHollowsHelper,
+        ImageName = "FauxHollowsHelper.png",
         Authors = ["daemitus", "MidoriKami", "Glorou", "JoshuaEN", "MapleRecall"],
         Type = ModificationType.UserInterface,
         Tags = [
@@ -32,8 +33,6 @@ public class FauxHollowsHelper : GameModification {
     private List<RevealedTile>? lastReveals;
     private TileHint[]? lastHints;
     private bool updatePending;
-
-    public override string ImageName => "FauxHollowsHelper.png";
 
     public override async Task OnEnableAsync() {
         FauxHollowsSolver.LoadData();

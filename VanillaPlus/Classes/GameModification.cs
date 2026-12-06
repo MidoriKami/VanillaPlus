@@ -19,19 +19,9 @@ public abstract class GameModification {
     public virtual void BuildConfigUi(NodeBuilder nodeBuilder) { }
 
     /// <summary>
-    /// Indicates this modification is experimental in nature and may cause issues.
+    /// Function is called when the config ui is unloaded.
     /// </summary>
-    public virtual bool IsExperimental => false;
-
-    /// <summary>
-    /// Warning message to display similar to IsExperimental.
-    /// </summary>
-    public virtual string? WarningMessage => null;
-
-    /// <summary>
-    /// Set this to the filename of an image in the Assets folder, the image must be square or it will render very weirdly.
-    /// </summary>
-    public virtual string? ImageName => null;
+    public virtual void UnloadConfigUi() { }
 
     public string Name => LongName.Split(".").Last();
     private string LongName => GetType().ToString();

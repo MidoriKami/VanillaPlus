@@ -358,9 +358,6 @@
   <data name="ModuleInfo_DeveloperDisabledLabel" xml:space="preserve">
     <value>開発者により無効化</value>
   </data>
-  <data name="ModuleInfo_WarningLabel" xml:space="preserve">
-    <value>警告</value>
-  </data>
   <data name="Tooltip_ModificationFailedToLoad" xml:space="preserve">
     <value>読み込みに失敗しました。このモジュールは無効化されています。</value>
   </data>

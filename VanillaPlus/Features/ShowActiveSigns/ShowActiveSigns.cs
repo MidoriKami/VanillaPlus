@@ -13,11 +13,10 @@ public class ShowActiveSigns : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = "Show Active Signs",
         Description = "Adds a checkmark icon to the signs window to indicate if a sign is already active on someone.",
+        ImageName = "ActiveSigns.png",
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami"],
     };
-
-    public override string ImageName => "ActiveSigns.png";
 
     private AddonController? addonController;
 

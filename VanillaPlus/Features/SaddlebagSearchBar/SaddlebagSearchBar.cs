@@ -18,13 +18,12 @@ public class SaddlebagSearchBar : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_SaddlebagSearchBar,
         Description = Strings.ModificationDescription_SaddlebagSearchBar,
+        ImageName = "SaddlebagSearchBar.png",
         Type = ModificationType.UserInterface,
         SubType = ModificationSubType.Inventory,
         Authors = ["MidoriKami"],
         CompatibilityModule = new PluginCompatibilityModule("InventorySearchBar"),
     };
-
-    public override string ImageName => "SaddlebagSearchBar.png";
 
     private AddonController? inventoryController;
     private KeybindListener? keybindListener;

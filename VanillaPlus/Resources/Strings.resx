@@ -358,9 +358,6 @@ May contain bugs or crash your game.</value>
   <data name="ModuleInfo_DeveloperDisabledLabel" xml:space="preserve">
     <value>DEVELOPER DISABLED</value>
   </data>
-  <data name="ModuleInfo_WarningLabel" xml:space="preserve">
-    <value>Warning</value>
-  </data>
   <data name="Tooltip_ModificationFailedToLoad" xml:space="preserve">
     <value>Failed to load, this module has been disabled</value>
   </data>

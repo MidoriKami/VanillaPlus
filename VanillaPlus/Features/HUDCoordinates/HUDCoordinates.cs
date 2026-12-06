@@ -13,11 +13,10 @@ public class HUDCoordinates : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_HUDCoordinates,
         Description = Strings.ModificationDescription_HUDCoordinates,
+        ImageName = "HUDCoordinates.png",
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami"],
     };
-
-    public override string ImageName => "HUDCoordinates.png";
 
     private AddonController? hudLayoutScreenController;
 

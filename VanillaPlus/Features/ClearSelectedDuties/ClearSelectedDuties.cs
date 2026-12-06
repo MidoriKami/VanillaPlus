@@ -1,5 +1,4 @@
-﻿using System.Numerics;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using Dalamud.Game.Addon.Lifecycle;
 using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
 using Dalamud.Plugin.Services;
@@ -7,9 +6,9 @@ using FFXIVClientStructs.FFXIV.Client.Enums;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
+using KamiToolKit.Controls.Builders;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
-using VanillaPlus.Native.Addons;
 
 namespace VanillaPlus.Features.ClearSelectedDuties;
 
@@ -22,34 +21,32 @@ public class ClearSelectedDuties : GameModification {
     };
 
     private ClearSelectedDutiesConfig? config;
-    private ConfigAddon? configWindow;
 
     public override async Task OnEnableAsync() {
         config = await ClearSelectedDutiesConfig.Load();
 
-        configWindow = new ConfigAddon {
-            Size = new Vector2(300.0f, 135.0f),
-            InternalName = "ClearSelectedConfig",
-            Title = Strings.ClearSelectedDuties_ConfigTitle,
-            Config = config,
-        };
-
-        configWindow.AddCategory(Strings.Settings)
-            .AddCheckbox(Strings.ClearSelectedDuties_DisableWhenUnrestricted, nameof(config.DisableWhenUnrestricted));
-
-        OpenConfigAction = configWindow.Toggle;
-
         IAddonLifecycle.Get().RegisterListener(AddonEvent.PostSetup, "ContentsFinder", OnContentsFinderSetup);
     }
 
-    public override async Task OnDisableAsync() {
+    public override Task OnDisableAsync() {
         IAddonLifecycle.Get().UnregisterListener(OnContentsFinderSetup);
 
-        await configWindow.DisposeAsyncSafe();
-        configWindow = null;
-
         config = null;
+
+        return Task.CompletedTask;
     }
+
+    public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
+        .Spacer(10.0f)
+        .VerticalList(listBuilder => listBuilder
+            .TextCentered(Strings.Settings, 18)
+            .Spacer(2.0f)
+            .Separator()
+            .Spacer(6.0f)
+            .CheckboxRow(Strings.ClearSelectedDuties_DisableWhenUnrestricted, config?.DisableWhenUnrestricted ?? true, newValue => {
+                config?.DisableWhenUnrestricted = newValue;
+                config?.Save();
+            }));
 
     private unsafe void OnContentsFinderSetup(AddonEvent type, AddonArgs args) {
         if (config is null) return;

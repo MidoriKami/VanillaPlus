@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Threading;
 using System.Threading.Tasks;
 using Dalamud.Plugin;
 using Dalamud.Plugin.Services;
@@ -12,6 +13,8 @@ namespace VanillaPlus.Classes;
 public class ModificationManager : IAsyncDisposable {
 
     private readonly List<LoadedModification> loadedModifications = [];
+    private readonly SemaphoreSlim operationLock = new(1, 1);
+    private int isDisposing;
 
     public IReadOnlyList<LoadedModification> LoadedModifications => loadedModifications;
 
@@ -22,47 +25,59 @@ public class ModificationManager : IAsyncDisposable {
     public event Action? OnModificationStateChanged;
 
     public async Task LoadModulesAsync() {
-        var allGameModifications = GetGameModifications();
+        await operationLock.WaitAsync();
+        try {
+            if (Volatile.Read(ref isDisposing) != 0) return;
 
-        List<Task> loadingTasks = [];
+            var allGameModifications = GetGameModifications();
 
-        foreach (var gameMod in allGameModifications) {
-            var newLoadedModification = new LoadedModification(gameMod, LoadedState.Disabled);
+            List<Task> loadingTasks = [];
 
-            loadedModifications.Add(newLoadedModification);
+            foreach (var gameMod in allGameModifications) {
+                var newLoadedModification = new LoadedModification(gameMod, LoadedState.Disabled);
 
-            if (System.SystemConfig.EnabledModifications.Contains(gameMod.Name)) {
-                if (System.SystemConfig.SafeMode) {
-                    TryEnableModification(newLoadedModification).GetAwaiter().GetResult();
-                }
-                else {
-                    loadingTasks.Add(Task.Run(() => TryEnableModification(newLoadedModification)));
+                loadedModifications.Add(newLoadedModification);
+
+                if (System.SystemConfig.EnabledModifications.Contains(gameMod.Name)) {
+                    if (System.SystemConfig.SafeMode) {
+                        TryEnableModification(newLoadedModification).GetAwaiter().GetResult();
+                    }
+                    else {
+                        loadingTasks.Add(Task.Run(() => TryEnableModification(newLoadedModification)));
+                    }
                 }
             }
+
+            await Task.WhenAll(loadingTasks);
+
+            if (Volatile.Read(ref isDisposing) == 0) {
+                VanillaPlus.PluginInterface.ActivePluginsChanged += OnPluginsChanged;
+            }
         }
-
-        await Task.WhenAll(loadingTasks);
-
-        VanillaPlus.PluginInterface.ActivePluginsChanged += OnPluginsChanged;
+        finally {
+            operationLock.Release();
+        }
     }
 
     public async ValueTask DisposeAsync() {
-        VanillaPlus.PluginInterface.ActivePluginsChanged -= OnPluginsChanged;
+        if (Interlocked.Exchange(ref isDisposing, 1) != 0) return;
 
-        IPluginLog.Get().Debug("Disposing Modification Manager, now disabling all GameModifications");
+        await operationLock.WaitAsync();
+        try {
+            VanillaPlus.PluginInterface.ActivePluginsChanged -= OnPluginsChanged;
 
-        if (System.SystemConfig.SafeMode) {
-            IPluginLog.Get().Debug("Disposing in safemode, all modules will be unloaded sequentially.");
+            IPluginLog.Get().Debug("Disposing Modification Manager, now disabling all GameModifications");
+
+            if (System.SystemConfig.SafeMode) {
+                IPluginLog.Get().Debug("Disposing in safemode, all modules will be unloaded sequentially.");
+            }
 
             foreach (var modification in loadedModifications.Where(mod => mod.State is LoadedState.Enabled)) {
-                TryDisableModification(modification, false).GetAwaiter().GetResult();
+                await TryDisableModification(modification, false);
             }
         }
-        else {
-            await Task.WhenAll(loadedModifications
-                .Where(loadedMod => loadedMod.State is LoadedState.Enabled)
-                .Select(module => Task.Run(() => TryDisableModification(module, false)))
-            );
+        finally {
+            operationLock.Release();
         }
     }
 
@@ -71,14 +86,19 @@ public class ModificationManager : IAsyncDisposable {
         => ReloadConflictedModules();
 
     public Task ReloadConflictedModules() => Task.Run(async () => {
+        await operationLock.WaitAsync();
         try {
-            await Task.WhenAll(loadedModifications.Select(ReevaluateCompatibilityAsync));
-        }
-        catch (Exception exception) {
-            IPluginLog.Get().Error(exception, "Failed to reload modification compatibility");
+            if (Volatile.Read(ref isDisposing) != 0) return;
+
+            try {
+                await Task.WhenAll(loadedModifications.Select(ReevaluateCompatibilityAsync));
+            }
+            finally {
+                await NotifyModificationStateChanged();
+            }
         }
         finally {
-            await NotifyModificationStateChanged();
+            operationLock.Release();
         }
     });
 
@@ -151,7 +171,6 @@ public class ModificationManager : IAsyncDisposable {
             IPluginLog.Get().Error(e, $"Error while enabling {modification.Name}, attempting to disable");
 
             try {
-
                 await modification.Modification.OnDisableAsync();
 
                 IPluginLog.Get().Info($"Successfully disabled erroring modification {modification.Name}");
@@ -192,7 +211,10 @@ public class ModificationManager : IAsyncDisposable {
     }
 
     public Task TryToggleModification(LoadedModification modification) => Task.Run(async () => {
+        await operationLock.WaitAsync();
         try {
+            if (Volatile.Read(ref isDisposing) != 0) return;
+
             switch (modification) {
                 case { State: LoadedState.Enabled }:
                     await TryDisableModification(modification);
@@ -207,7 +229,14 @@ public class ModificationManager : IAsyncDisposable {
             IPluginLog.Get().Error(exception, $"Failed to toggle {modification.Name}");
         }
         finally {
-            await NotifyModificationStateChanged();
+            try {
+                if (Volatile.Read(ref isDisposing) == 0) {
+                    await NotifyModificationStateChanged();
+                }
+            }
+            finally {
+                operationLock.Release();
+            }
         }
     });
 

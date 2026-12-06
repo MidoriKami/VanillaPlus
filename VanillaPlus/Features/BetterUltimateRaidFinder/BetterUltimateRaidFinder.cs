@@ -1,4 +1,6 @@
 ﻿using System.Threading.Tasks;
+using Dalamud.Plugin.Services;
+using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Services.Controllers;
 using VanillaPlus.Classes;
@@ -10,16 +12,16 @@ public class BetterUltimateRaidFinder : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_BetterUltimateRaidFinder,
         Description = Strings.ModificationDescription_BetterUltimateRaidFinder,
+        ImageName = "BetterUltimateRaidFinder.png",
         Type = ModificationType.UserInterface,
         Authors = ["anomek"],
         Tags = ["Duty Finder"],
     };
 
-    public override string ImageName => "BetterUltimateRaidFinder.png";
-
     private AddonController? raidFinderController;
     private readonly uint[] hiddenNodeIds = [47, 48, 52, 56];
-    private ushort originalListHeight;
+
+    private ushort originalListHeight; // todo: fix this sillyness.
     private ushort adjustedListHeight;
     private short originalVisibleRowCount;
     private short adjustedVisibleRowCount;

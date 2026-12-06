@@ -4,6 +4,7 @@ using System.Numerics;
 using System.Threading.Tasks;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Component.GUI;
+using KamiToolKit.Controls.Builders;
 using KamiToolKit.Controls.Configuration;
 using KamiToolKit.Controls.Search;
 using KamiToolKit.Core.Enums;
@@ -19,11 +20,10 @@ public class CurrencyOverlay : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_CurrencyOverlay,
         Description = Strings.ModificationDescription_CurrencyOverlay,
+        ImageName = "CurrencyOverlay.png",
         Type = ModificationType.NewOverlay,
         Authors = ["MidoriKami"],
     };
-
-    public override string ImageName => "CurrencyOverlay.png";
 
     private CurrencyOverlayConfig? config;
     private ConfigurationAddon<CurrencySetting, CurrencyOverlayListItemNode, CurrencyOverlayConfigNode>? configAddon;
@@ -69,6 +69,8 @@ public class CurrencyOverlay : GameModification {
                 overlayController.AddNode(newCurrencyNode);
             }
         });
+
+        await configAddon.OpenAsync();
     }
 
     public override async Task OnDisableAsync() {
@@ -143,4 +145,7 @@ public class CurrencyOverlay : GameModification {
 
         return newCurrencyNode;
     }
+
+    public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
+        .TextCentered("Butts");
 }

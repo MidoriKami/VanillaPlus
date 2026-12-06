@@ -12,6 +12,7 @@ public class PetSizeContextMenu : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_PetSizeContextMenu,
         Description = Strings.ModificationDescription_PetSizeContextMenu,
+        ImageName = "PetSizeContextMenu.png",
         Authors = ["MidoriKami"],
         Type = ModificationType.GameBehavior,
     };
@@ -20,8 +21,6 @@ public class PetSizeContextMenu : GameModification {
         UiConfigOption.BahamutSize, UiConfigOption.PhoenixSize, UiConfigOption.GarudaSize,
         UiConfigOption.TitanSize, UiConfigOption.IfritSize, UiConfigOption.SolBahamutSize,
     ];
-
-    public override string ImageName => "PetSizeContextMenu.png";
 
     public override Task OnEnableAsync() {
         IContextMenu.Get().OnMenuOpened += OnMenuOpened;

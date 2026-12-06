@@ -22,6 +22,7 @@ public class CurrencyWarning : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.CurrencyWarning_DisplayName,
         Description = Strings.CurrencyWarning_Description,
+        ImageName = "CurrencyWarning.png",
         Type = ModificationType.NewOverlay,
         Authors = ["Zeffuro"],
     };
@@ -32,8 +33,6 @@ public class CurrencyWarning : GameModification {
 
     private CurrencyWarningConfigAddon? configAddon;
     private ItemSearchAddon? itemSearchAddon;
-
-    public override string ImageName => "CurrencyWarning.png";
 
     public override async Task OnEnableAsync() {
         Config = await CurrencyWarningConfig.Load();

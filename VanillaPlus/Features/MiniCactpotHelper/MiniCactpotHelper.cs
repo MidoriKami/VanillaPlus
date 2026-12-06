@@ -20,6 +20,7 @@ public class MiniCactpotHelper : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_MiniCactpotHelper,
         Description = Strings.ModificationDescription_MiniCactpotHelper,
+        ImageName = "MiniCactpotHelper.png",
         Authors = ["MidoriKami"],
         Type = ModificationType.UserInterface,
         CompatibilityModule = new PluginCompatibilityModule("MiniCactpotSolver"),
@@ -35,8 +36,6 @@ public class MiniCactpotHelper : GameModification {
     private GameGrid? gameGrid;
     private Task? gameTask;
     private ButtonBase? configButton;
-
-    public override string ImageName => "MiniCactpotHelper.png";
 
     public override async Task OnEnableAsync() {
         boardState = [];

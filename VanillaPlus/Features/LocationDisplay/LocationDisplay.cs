@@ -16,6 +16,7 @@ public class LocationDisplay : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_LocationDisplay,
         Description = Strings.ModificationDescription_LocationDisplay,
+        ImageName = "LocationDisplay.png",
         Authors = ["MidoriKami"],
         Type = ModificationType.UserInterface,
         CompatibilityModule = new PluginCompatibilityModule("WhereAmIAgain"),
@@ -42,8 +43,6 @@ public class LocationDisplay : GameModification {
 
     private LocationDisplayConfig? config;
     private LocationDisplayConfigAddon? configWindow;
-
-    public override string ImageName => "LocationDisplay.png";
 
     public override async Task OnEnableAsync() {
         config = await LocationDisplayConfig.Load();

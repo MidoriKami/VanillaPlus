@@ -15,14 +15,13 @@ public class HideMpBars : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_HideMpBars,
         Description = Strings.ModificationDescription_HideMpBars,
+        ImageName = "HideMpBars.png",
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami"],
         Tags = ["Party List"],
     };
 
     private List<uint>? manaUsingClassJobs;
-
-    public override string ImageName => "HideMpBars.png";
 
     private AddonController<AddonPartyList>? partyListController;
     private AddonController<AddonParameterWidget>? paramController;

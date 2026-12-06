@@ -22,11 +22,10 @@ public class MSQProgressBar : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.MSQProgressBar_DisplayName,
         Description = Strings.MSQProgressBar_Description,
+        ImageName = "MSQProgressBar.png",
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami"],
     };
-
-    public override string ImageName => "MSQProgressBar.png";
 
     private AddonController? scenarioTreeAddonController;
     private ProgressBarNode? progressBarNode;

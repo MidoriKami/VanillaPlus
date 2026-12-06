@@ -13,12 +13,10 @@ public class QuestListWindow : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_QuestListWindow,
         Description = Strings.ModificationDescription_QuestListWindow,
+        ImageName = "QuestList.png",
         Type = ModificationType.NewWindow,
         Authors = ["MidoriKami"],
     };
-
-
-    public override string ImageName => "QuestList.png";
 
     private QuestListAddon? questListAddon;
     private KeybindListener? keybindListener;

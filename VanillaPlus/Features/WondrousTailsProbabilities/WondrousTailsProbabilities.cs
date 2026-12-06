@@ -24,6 +24,7 @@ public class WondrousTailsProbabilities : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_WondrousTailsProbabilities,
         Description = Strings.ModificationDescription_WondrousTailsProbabilities,
+        ImageName = "WondrousTailsProbabilities.png",
         Authors = ["MidoriKami"],
         Type = ModificationType.UserInterface,
         CompatibilityModule = new PluginCompatibilityModule("WondrousTailsSolver"),
@@ -34,8 +35,6 @@ public class WondrousTailsProbabilities : GameModification {
     private PerfectTails? perfectTails;
     private ResNode? animationContainer;
     private NineGridNode? currentDutyNode;
-
-    public override string ImageName => "WondrousTailsProbabilities.png";
 
     public override async Task OnEnableAsync() {
         perfectTails = new PerfectTails();

@@ -13,11 +13,10 @@ public class PersistentRetainerGil : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.PersistentRetainerGil_PersistentRetainerGil,
         Description = Strings.PersistentRetainerGil_Description,
+        ImageName = "PersistentRetainerGil.png",
         Type = ModificationType.GameBehavior,
         Authors = ["Zeffuro"],
     };
-
-    public override string ImageName => "PersistentRetainerGil.png";
 
     private int previousGil;
     private bool needsUpdate;

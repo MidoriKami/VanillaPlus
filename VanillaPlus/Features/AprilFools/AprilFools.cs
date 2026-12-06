@@ -1,9 +1,9 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using KamiToolKit.Controls.Builders;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
-using VanillaPlus.Native.Addons;
 
 namespace VanillaPlus.Features.AprilFools;
 
@@ -14,15 +14,11 @@ public class AprilFools : GameModification {
         Type = ModificationType.Seasonal,
         Authors = ["Evil MidoriKami"],
         CompatibilityModule = new AprilFoolsCompatabilityModule(),
+        ImageName = "AprilFools.png",
+        IsExperimental = true,
     };
 
-    public override string ImageName => "AprilFools.png";
-
-    public override bool IsExperimental => true;
-
     private AprilFoolsConfig? config;
-    private ConfigAddon? configAddon;
-
     private List<FoolsModule>? modules;
 
     public override async Task OnEnableAsync() {
@@ -38,36 +34,6 @@ public class AprilFools : GameModification {
             new AreYouSureFools { Config = config },
         ];
 
-        configAddon = new ConfigAddon {
-            Title = "April Fools Config",
-            InternalName = "AprilFoolsConfig",
-            Config = config,
-        };
-
-        configAddon.AddCategory("Suffering Toggles")
-            .AddCheckbox("Invert Scroll", nameof(config.InvertScroll), enabled => Task.Run(() => modules[0].Toggle(enabled)))
-            .AddTooltip("What? Can't deal with a little up'n down?")
-
-            .AddCheckbox("Indecisive", nameof(config.Indecisive), enabled => Task.Run(() => modules[1].Toggle(enabled)))
-            .AddTooltip("Having a hard time deciding? Don't worry, I'll give you some more options!")
-
-            .AddCheckbox("Emotional Damage", nameof(config.EmotionalDamage), enabled => Task.Run(() => modules[2].Toggle(enabled)))
-            .AddTooltip("It's self damage ya' know. Would be unfair to inflict onto others.")
-
-            .AddCheckbox("Just Monika", nameof(config.JustMonika), enabled => Task.Run(() => modules[3].Toggle(enabled)))
-            .AddTooltip("Just Monika.")
-
-            .AddCheckbox("Duty Pop", nameof(config.DutyPop), enabled => Task.Run(() => modules[4].Toggle(enabled)))
-            .AddTooltip("Queuing for lots of duties? They seem to be poppin a lot.")
-
-            .AddCheckbox("Flipping Out", nameof(config.FlippingOut), enabled => Task.Run(() => modules[5].Toggle(enabled)))
-            .AddTooltip("Placeholder text, make CERTAIN to replace this before releasing or else you'll look really silly. \n    - MidoriKami")
-
-            .AddCheckbox("Are You Sure?", nameof(config.AreYouSure), enabled => Task.Run(() => modules[6].Toggle(enabled)))
-            .AddTooltip("Are you sure about that? Like really sure? Like super sure?");
-
-        OpenConfigAction = configAddon.Toggle;
-
         await Task.WhenAll(modules
             .Where(module => module.IsEnabledByConfig)
             .Select(module => module.EnableAsync())
@@ -75,13 +41,54 @@ public class AprilFools : GameModification {
     }
 
     public override async Task OnDisableAsync() {
-        await configAddon.DisposeAsyncSafe();
-        configAddon = null;
-
         await Task.WhenAll(modules?.Select(module => module.DisableAsync()) ?? []);
+
         modules?.Clear();
         modules = null;
 
         config = null;
     }
+
+    public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
+        .Spacer(10.0f)
+        .VerticalList(listBuilder => listBuilder
+            .TextCentered("Suffering Toggles", 18)
+            .Spacer(2.0f)
+            .Separator()
+            .Spacer(6.0f)
+            .CheckboxRow("Invert Scroll", config?.InvertScroll ?? false, newValue => {
+                Task.Run(() => modules?[0].Toggle(newValue));
+                config?.InvertScroll = newValue;
+                config?.Save();
+            }, configureCheckbox: checkbox => checkbox.TextTooltip = "What? Can't deal with a little up'n down?")
+            .CheckboxRow("Indecisive", config?.Indecisive ?? false, newValue => {
+                Task.Run(() => modules?[1].Toggle(newValue));
+                config?.Indecisive = newValue;
+                config?.Save();
+            }, configureCheckbox: checkbox => checkbox.TextTooltip = "Having a hard time deciding? Don't worry, I'll give you some more options!")
+            .CheckboxRow("Emotional Damage", config?.EmotionalDamage ?? false, newValue => {
+                Task.Run(() => modules?[2].Toggle(newValue));
+                config?.EmotionalDamage = newValue;
+                config?.Save();
+            }, configureCheckbox: checkbox => checkbox.TextTooltip = "It's self damage ya' know. Would be unfair to inflict onto others.")
+            .CheckboxRow("Just Monika", config?.JustMonika ?? false, newValue => {
+                Task.Run(() => modules?[3].Toggle(newValue));
+                config?.JustMonika = newValue;
+                config?.Save();
+            }, configureCheckbox: checkbox => checkbox.TextTooltip = "Just Monika.")
+            .CheckboxRow("Duty Pop", config?.DutyPop ?? false, newValue => {
+                Task.Run(() => modules?[4].Toggle(newValue));
+                config?.DutyPop = newValue;
+                config?.Save();
+            }, configureCheckbox: checkbox => checkbox.TextTooltip = "Queuing for lots of duties? They seem to be poppin a lot.")
+            .CheckboxRow("Flipping Out", config?.FlippingOut ?? false, newValue => {
+                Task.Run(() => modules?[5].Toggle(newValue));
+                config?.FlippingOut = newValue;
+                config?.Save();
+            }, configureCheckbox: checkbox => checkbox.TextTooltip = "Placeholder text, make CERTAIN to replace this before releasing or else you'll look really silly. \n    - MidoriKami")
+            .CheckboxRow("Are You Sure?", config?.AreYouSure ?? false, newValue => {
+                Task.Run(() => modules?[6].Toggle(newValue));
+                config?.AreYouSure = newValue;
+                config?.Save();
+            }, configureCheckbox: checkbox => checkbox.TextTooltip = "Are you sure about that? Like really sure? Like super sure?"));
 }

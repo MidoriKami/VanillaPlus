@@ -19,13 +19,12 @@ public class ArmourySearchBar : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_ArmourySearchBar,
         Description = Strings.ModificationDescription_ArmourySearchBar,
+        ImageName = "ArmourySearchBar.png",
         Type = ModificationType.UserInterface,
         SubType = ModificationSubType.Inventory,
         Authors = ["MidoriKami"],
         CompatibilityModule = new PluginCompatibilityModule("InventorySearchBar"),
     };
-
-    public override string ImageName => "ArmourySearchBar.png";
 
     private AddonController? inventoryController;
     private KeybindListener? keybindListener;

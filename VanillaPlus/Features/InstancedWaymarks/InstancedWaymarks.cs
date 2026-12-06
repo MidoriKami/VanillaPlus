@@ -26,6 +26,7 @@ public class InstancedWaymarks : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_InstancedWaymarks,
         Description = Strings.ModificationDescription_InstancedWaymarks,
+        ImageName = "InstanceWaymarks.png",
         Type = ModificationType.GameBehavior,
         Authors = ["MidoriKami"],
         CompatibilityModule = new PluginCompatibilityModule("WaymarkPresetPlugin", "MemoryMarker"),
@@ -35,8 +36,6 @@ public class InstancedWaymarks : GameModification {
     private int slotClicked = -1;
     private InstancedWaymarksConfig? config;
     private RenameAddon? renameWindow;
-
-    public override string ImageName => "InstanceWaymarks.png";
 
     public override async Task OnEnableAsync() {
         config = await InstancedWaymarksConfig.Load();
@@ -48,28 +47,30 @@ public class InstancedWaymarks : GameModification {
             AutoSelectAll = true,
         };
 
-        IClientState.Get().TerritoryChanged += OnTerritoryChanged;
-        IContextMenu.Get().OnMenuOpened += OnMenuOpened;
+        await IFramework.Get().Run(() => {
+            IClientState.Get().TerritoryChanged += OnTerritoryChanged;
+            IContextMenu.Get().OnMenuOpened += OnMenuOpened;
+            IAddonLifecycle.Get().RegisterListener(AddonEvent.PreDraw, "FieldMarker", OnFieldMarkerDraw);
 
-        IAddonLifecycle.Get().RegisterListener(AddonEvent.PreDraw, "FieldMarker", OnFieldMarkerDraw);
+            SaveWaymarks(0);
 
-        SaveWaymarks(0);
-
-        unsafe {
-            var currentCfc = GameMain.Instance()->CurrentContentFinderConditionId;
-            if (currentCfc is not 0) {
-                LoadWaymarks(currentCfc);
-                previousCfc = currentCfc;
+            unsafe {
+                var currentCfc = GameMain.Instance()->CurrentContentFinderConditionId;
+                if (currentCfc is not 0) {
+                    LoadWaymarks(currentCfc);
+                    previousCfc = currentCfc;
+                }
             }
-        }
+        });
     }
 
     public override async Task OnDisableAsync() {
-        IAddonLifecycle.Get().UnregisterListener(OnFieldMarkerDraw);
-        IClientState.Get().TerritoryChanged -= OnTerritoryChanged;
-        IContextMenu.Get().OnMenuOpened -= OnMenuOpened;
-
-        LoadWaymarks(0);
+        await IFramework.Get().Run(() => {
+            IAddonLifecycle.Get().UnregisterListener(OnFieldMarkerDraw);
+            IClientState.Get().TerritoryChanged -= OnTerritoryChanged;
+            IContextMenu.Get().OnMenuOpened -= OnMenuOpened;
+            LoadWaymarks(0);
+        });
 
         await renameWindow.DisposeAsyncSafe();
         renameWindow = null;

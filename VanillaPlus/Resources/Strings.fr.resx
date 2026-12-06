@@ -358,9 +358,6 @@ Peut contenir des bugs ou faire planter votre jeu.</value>
   <data name="ModuleInfo_DeveloperDisabledLabel" xml:space="preserve">
     <value>DÉSACTIVÉ PAR LE DÉVELOPPEUR</value>
   </data>
-  <data name="ModuleInfo_WarningLabel" xml:space="preserve">
-    <value>Avertissement</value>
-  </data>
   <data name="Tooltip_ModificationFailedToLoad" xml:space="preserve">
     <value>Échec du chargement, ce module a été désactivé</value>
   </data>

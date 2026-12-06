@@ -13,13 +13,12 @@ public class ShowAetherCurrents : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_ShowAetherCurrents,
         Description = Strings.ModificationDescription_ShowAetherCurrents,
+        ImageName = "ShowAetherCurrents.png",
         Type = ModificationType.UserInterface,
         SubType = ModificationSubType.Map,
         Authors = ["MidoriKami"],
         CompatibilityModule = new QuestAwayCompatabilityModule(),
     };
-
-    public override string ImageName => "ShowAetherCurrents.png";
 
     private MapOverlayController? mapOverlayController;
 

@@ -16,11 +16,10 @@ public class GearSetReorderButtons : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_GearSetReorderButtons,
         Description = Strings.ModificationDescription_GearSetReorderButtons,
+        ImageName = "GearSetReorderButtons.png",
         Type = ModificationType.UserInterface,
         Authors = ["zajrik"],
     };
-
-    public override string ImageName => "GearSetReorderButtons.png";
 
     private AddonController<AddonGearSetList>? gearSetsAddonController;
     private NativeListController<AddonGearSetList, GearSetListListItem>? gearSetsListController;

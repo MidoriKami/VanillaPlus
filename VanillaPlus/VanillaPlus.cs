@@ -80,8 +80,11 @@ public sealed class VanillaPlus : IAsyncDalamudPlugin {
         PluginInterface.LanguageChanged -= SetCultureInfo;
 
         await System.ModificationBrowserAddon.DisposeAsync();
+
         await System.SeasonEventAddon.DisposeAsync();
+
         await System.ModificationManager.DisposeAsync();
+
         await KamiToolKitLibrary.DisposeAsync();
     }
 

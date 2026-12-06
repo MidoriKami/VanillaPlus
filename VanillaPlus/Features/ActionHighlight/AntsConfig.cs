@@ -7,7 +7,7 @@ using Newtonsoft.Json.Linq;
 using VanillaPlus.Classes;
 using Action = Lumina.Excel.Sheets.Action;
 
-namespace VanillaPlus.Features.ActionHighlight.Config;
+namespace VanillaPlus.Features.ActionHighlight;
 
 public class AntsConfig : GameModificationConfig<AntsConfig> {
     protected override string FileName => "ActionHighlightConfig";
@@ -78,4 +78,41 @@ public class AntsConfig : GameModificationConfig<AntsConfig> {
             ThresholdMs = source.ThresholdMs,
         });
     }
+}
+
+/// <summary>
+/// Data object representing a specific action's settings.
+/// </summary>
+public class AntsActionSetting {
+
+    /// <summary>
+    /// Gets or sets this actions ID.
+    /// </summary>
+    public uint ActionId { get; set; }
+
+    /// <summary>
+    /// Gets or sets whether this action should be modified.
+    /// </summary>
+    public bool IsEnabled { get; set; }
+
+    /// <summary>
+    /// Gets or sets the threshold value for this action.
+    /// </summary>
+    public int ThresholdMs { get; set; } = 3000;
+}
+
+/// <summary>
+/// Data object representing a config entry for a specific ClassJob.
+/// </summary>
+public class AntsClassJobConfig {
+
+    /// <summary>
+    /// Gets or sets the ClassJob id for this config.
+    /// </summary>
+    public uint ClassJobId { get; set; }
+
+    /// <summary>
+    /// Gets or sets the list of ActionSettings.
+    /// </summary>
+    public List<AntsActionSetting> ActionSettings { get; set; } = [];
 }

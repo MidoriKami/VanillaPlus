@@ -4,10 +4,10 @@ using System.Numerics;
 using System.Threading.Tasks;
 using Dalamud.Interface;
 using FFXIVClientStructs.FFXIV.Component.GUI;
+using KamiToolKit.Controls.Builders;
 using KamiToolKit.Services.Controllers;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
-using VanillaPlus.Native.Addons;
 using KamiToolKit.UI.Nodes.Components;
 
 namespace VanillaPlus.Features.ConfigSearchBar;
@@ -16,33 +16,19 @@ public class SystemConfigSearchBar : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_SystemConfigSearchBar,
         Description = Strings.ModificationDescription_SystemConfigSearchBar,
+        ImageName = "SystemConfigSearchBar.png",
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami"],
     };
-
-    public override string ImageName => "SystemConfigSearchBar.png";
 
     private AddonController? systemConfigController;
     private SearchInputNode? systemConfigInput;
     private List<TabEntry>? systemConfigTabs;
 
     private ConfigSearchBarConfig? config;
-    private ConfigAddon? configAddon;
 
     public override async Task OnEnableAsync() {
         config = await ConfigSearchBarConfig.Load();
-
-        configAddon = new ConfigAddon {
-            Title = Strings.SystemConfigSearchBar_ConfigTitle,
-            InternalName = "ConfigSearchBarConfig",
-            Config = config,
-        };
-
-        configAddon.AddCategory(Strings.SystemConfigSearchBar_CategoryGeneral)
-            .AddColorEdit(Strings.SystemConfigSearchBar_LabelTabHighlight, nameof(config.TabColor), KnownColor.LimeGreen.Vector())
-            .AddColorEdit(Strings.SystemConfigSearchBar_LabelTextHighlight, nameof(config.HighlightColor), KnownColor.Red.Vector());
-
-        OpenConfigAction = configAddon.Toggle;
 
         unsafe {
             systemConfigController = new AddonController {
@@ -59,11 +45,26 @@ public class SystemConfigSearchBar : GameModification {
         await systemConfigController.DisposeAsyncSafe();
         systemConfigController = null;
 
-        await configAddon.DisposeAsyncSafe();
-        configAddon = null;
-
         config = null;
     }
+
+    public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
+        .Spacer(10.0f)
+        .VerticalList(listBuilder => listBuilder
+            .TextCentered(Strings.SystemConfigSearchBar_CategoryGeneral, 18)
+            .Spacer(2.0f)
+            .Separator()
+            .Spacer(6.0f)
+            .Row(Strings.SystemConfigSearchBar_LabelTabHighlight, colorBuilder => colorBuilder
+                .ColorEdit4(config?.TabColor ?? KnownColor.LimeGreen.Vector(), KnownColor.LimeGreen.Vector(), newValue => {
+                    config?.TabColor = newValue;
+                    config?.Save();
+                }))
+            .Row(Strings.SystemConfigSearchBar_LabelTextHighlight, colorBuilder => colorBuilder
+                .ColorEdit4(config?.HighlightColor ?? KnownColor.MediumVioletRed.Vector(), KnownColor.Red.Vector(), newValue => {
+                    config?.HighlightColor = newValue;
+                    config?.Save();
+                })));
 
     private unsafe void SetupConfigSystem(AtkUnitBase* addon) {
         if (config is null) return;

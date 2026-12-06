@@ -19,11 +19,10 @@ public class DraggableWindowDeadSpace : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_DraggableWindowDeadSpace,
         Description = Strings.ModificationDescription_DraggableWindowDeadSpace,
+        IsExperimental = true,
         Type = ModificationType.GameBehavior,
         Authors = ["MidoriKami"],
     };
-
-    public override bool IsExperimental => true;
 
     private ViewportEventListener? cursorEventListener;
 

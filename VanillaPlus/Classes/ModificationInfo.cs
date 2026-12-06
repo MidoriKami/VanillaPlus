@@ -15,6 +15,16 @@ public class ModificationInfo {
     public string? DisabledReason { get; init; }
 
     /// <summary>
+    /// Gets the file name of the image to display for this modification.
+    /// </summary>
+    public string? ImageName {get; init; }
+
+    /// <summary>
+    /// When true, indicates this is an experimental feature in the installer.
+    /// </summary>
+    public bool IsExperimental {get; init; }
+
+    /// <summary>
     /// Compatibility Module prevents loading this GameModification if the
     /// associated plugin has the equivalent module enabled.
     /// </summary>

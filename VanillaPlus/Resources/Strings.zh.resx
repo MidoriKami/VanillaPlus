@@ -358,9 +358,6 @@
   <data name="ModuleInfo_DeveloperDisabledLabel" xml:space="preserve">
     <value>开发者已禁用</value>
   </data>
-  <data name="ModuleInfo_WarningLabel" xml:space="preserve">
-    <value>警告</value>
-  </data>
   <data name="Tooltip_ModificationFailedToLoad" xml:space="preserve">
     <value>加载失败，此模块已被禁用</value>
   </data>
