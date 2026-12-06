@@ -43,7 +43,6 @@ public class ModificationBrowserAddon : NativeAddon {
 
         if (System.SystemConfig.PersistSearch) {
             textInputNode?.String = System.SystemConfig.CurrentSearch;
-            OnSearchInputReceived(System.SystemConfig.CurrentSearch);
         }
     }
 
