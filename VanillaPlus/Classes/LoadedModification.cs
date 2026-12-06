@@ -7,5 +7,5 @@ public class LoadedModification(GameModification modification, LoadedState state
     public LoadedState State { get; set; } = state;
     public string ErrorMessage { get; set; } = string.Empty;
 
-    public string Name => Modification.Name;
+    public string ClassName => Modification.ClassName;
 }

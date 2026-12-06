@@ -21,8 +21,11 @@ public abstract class GameModification {
     /// <summary>
     /// Function is called when the config ui is unloaded.
     /// </summary>
+    /// <remarks>
+    /// Use this to set any NodeBuilder built nodes to null so that they
+    /// are populated on the next open via <see cref="BuildConfigUi"/>.
+    /// </remarks>
     public virtual void UnloadConfigUi() { }
 
-    public string Name => LongName.Split(".").Last();
-    private string LongName => GetType().ToString();
+    public string ClassName => GetType().ToString().Split(".").Last();
 }
