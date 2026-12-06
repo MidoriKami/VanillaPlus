@@ -36,6 +36,10 @@ public class ModificationBrowserAddon : NativeAddon {
             .Spacer(5.0f)
             .BuildAction(BuildMainSplit)
         ).AttachNode(this);
+    }
+
+    protected override void OnPostTextSetup() {
+        base.OnPostTextSetup();
 
         if (System.SystemConfig.PersistSearch) {
             textInputNode?.String = System.SystemConfig.CurrentSearch;
