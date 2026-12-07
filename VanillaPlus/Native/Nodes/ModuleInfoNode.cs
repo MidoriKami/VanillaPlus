@@ -1,4 +1,5 @@
 ﻿using System;
+using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Controls.Builders;
 using KamiToolKit.Core.Enums;
@@ -11,7 +12,7 @@ using VanillaPlus.Enums;
 
 namespace VanillaPlus.Native.Nodes;
 
-public unsafe class ModuleInfoNode : ResNode, ILayoutFiller {
+public class ModuleInfoNode : ResNode, ILayoutFiller {
 
     public LayoutFill LayoutFill { get; set; } = LayoutFill.Both;
 

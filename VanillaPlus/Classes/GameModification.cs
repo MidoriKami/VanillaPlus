@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using KamiToolKit.Controls.Builders;
 
@@ -8,7 +9,10 @@ namespace VanillaPlus.Classes;
 public abstract class GameModification {
     public abstract ModificationInfo ModificationInfo { get; }
 
+    public CancellationToken CancellationToken { get; set; }
+
     public abstract Task OnEnableAsync();
+
     public abstract Task OnDisableAsync();
 
     public Action? OpenConfigAction { get; set; } // todo: remove this use NodeBuilderOverload

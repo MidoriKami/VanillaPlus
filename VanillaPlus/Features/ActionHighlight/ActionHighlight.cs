@@ -33,7 +33,7 @@ public class ActionHighlight : GameModification {
 
     private ClassJob? selectedClassJob;
 
-    private IconImageNode? backgroundImageNode;
+    private CenteredIconNode? backgroundImageNode;
     private TextNode? selectOptionTextNode;
     private TabbedContentNode? actionTabsNode;
     private ListNode<Action, ActionConfigListItem>? jobActionListNode;
@@ -82,7 +82,7 @@ public class ActionHighlight : GameModification {
                 ], OnClassJobSelected),
             rightSplit => rightSplit
                 .FittedContent(firstPage => firstPage
-                    .AddNode(backgroundImageNode = new IconImageNode {
+                    .AddNode(backgroundImageNode = new CenteredIconNode {
                         IsVisible = false,
                         Alpha = 0.075f,
                     })

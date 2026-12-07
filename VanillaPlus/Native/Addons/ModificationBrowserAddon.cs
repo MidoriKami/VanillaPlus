@@ -164,9 +164,13 @@ public class ModificationBrowserAddon : NativeAddon {
         var searchText = input.ToString();
         try {
             searchRegex = new Regex(searchText, RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
-            System.SystemConfig.CurrentSearch = searchText;
             listNode?.Options = GetModifications();
             listNode?.ResetScroll();
+
+            if (System.SystemConfig.PersistSearch) {
+                System.SystemConfig.CurrentSearch = searchText;
+                System.SystemConfig.Save();
+            }
         }
         catch (RegexParseException) {
             searchRegex = null;

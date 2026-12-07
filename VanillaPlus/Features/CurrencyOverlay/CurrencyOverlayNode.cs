@@ -4,10 +4,10 @@ using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Core.Enums;
 using KamiToolKit.Services.Timelines;
-using KamiToolKit.UI.Overlays.UiOverlay;
 using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Overlays.UiOverlay;
 
-namespace VanillaPlus.Features.CurrencyOverlay.Nodes;
+namespace VanillaPlus.Features.CurrencyOverlay;
 
 public unsafe class CurrencyOverlayNode : OverlayNode {
     public override OverlayLayer OverlayLayer => OverlayLayer.BehindUserInterface;
@@ -74,6 +74,10 @@ public unsafe class CurrencyOverlayNode : OverlayNode {
             countNode.Size = new Vector2(128.0f, 22.0f);
             countNode.Origin = countNode.Size / 2.0f;
             iconImageNode.Size = new Vector2(36.0f, 36.0f);
+
+            Position = Currency.Position == Vector2.Zero
+                ? (Vector2)AtkStage.Instance()->ScreenSize / 2.0f - Size / 2.0f
+                : Currency.Position;
         }
     }
 
