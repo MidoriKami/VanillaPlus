@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Numerics;
+using System.Threading;
 using System.Threading.Tasks;
+using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Core.Primitives;
 using VanillaPlus.Classes;
@@ -30,13 +32,7 @@ public class AddonConfigAddon : NativeAddon {
         base.OnSetup(addon, atkValueSpan);
 
         SetWindowSize(390.0f, 360.0f);
-
-        keybindAddon = new KeybindConfigAddon {
-            InternalName = "KeybindConfig",
-            Title = Strings.AddonConfig_KeybindWindowTitle,
-            InitialKeybind = AddonConfig.Keybind,
-            OnKeybindChanged = OnKeybindChanged,
-        };
+        keybindModalCancellationSource = new CancellationTokenSource();
 
         var keybindLabelNode = new UnderlinedTextNode {
             Position = ContentStartPosition + new Vector2(0.0f, 10.0f),
@@ -71,7 +67,7 @@ public class AddonConfigAddon : NativeAddon {
             Size = new Vector2(150.0f, 24.0f),
             Position = new Vector2(ContentStartPosition.X + ContentSize.X - 150.0f, keybindTextNode.Bounds.Bottom + 10.0f),
             String = Strings.AddonConfig_ChangeKeybind,
-            OnClick = keybindAddon.Toggle,
+            OnClick = OnEditKeybindClicked,
         };
         editKeybindButtonNode.AttachNode(this);
 
@@ -170,8 +166,12 @@ public class AddonConfigAddon : NativeAddon {
     }
 
     protected override unsafe void OnFinalize(AtkUnitBase* addon) {
-        keybindAddon?.Dispose();
-        keybindAddon = null;
+        keybindModalCancellationSource?.Cancel();
+        keybindModalCancellationSource?.Dispose();
+        keybindModalCancellationSource = null;
+        keybindTextNode = null;
+        keybindEnableButtonNode = null;
+        base.OnFinalize(addon);
     }
 
     private void OnKeybindToggleClicked() {
@@ -185,16 +185,30 @@ public class AddonConfigAddon : NativeAddon {
         OnConfigChanged?.Invoke(AddonConfig);
     }
 
-    private void OnKeybindChanged(Keybind newKeybind) {
-        AddonConfig.Keybind = newKeybind;
-        Task.Run(AddonConfig.Save);
+    private async void OnEditKeybindClicked() {
+        var cancellationToken = keybindModalCancellationSource?.Token ?? CancellationToken.None;
 
-        keybindTextNode?.String = AddonConfig.Keybind.ToString();
-        OnConfigChanged?.Invoke(AddonConfig);
+        try {
+            var newKeybind = await KeybindConfigAddon.ShowAsync(AddonConfig.Keybind, cancellationToken);
+            if (newKeybind is null) return;
+
+            await IFramework.Get().Run(() => {
+                AddonConfig.Keybind = newKeybind;
+                Task.Run(AddonConfig.Save);
+
+                keybindTextNode?.String = newKeybind.ToString();
+                OnConfigChanged?.Invoke(AddonConfig);
+            }, cancellationToken);
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) {
+        }
+        catch (Exception exception) {
+            IPluginLog.Get().Error(exception, "Failed to update the keybind configuration.");
+        }
     }
 
     private TextButtonNode? keybindEnableButtonNode;
     private TextNode? keybindTextNode;
 
-    private KeybindConfigAddon? keybindAddon;
+    private CancellationTokenSource? keybindModalCancellationSource;
 }

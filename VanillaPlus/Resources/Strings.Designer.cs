@@ -157,6 +157,15 @@ namespace Resources {
                 return ResourceManager.GetString("AddonConfig_ChangeKeybind", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Current shortcut: {0}.
+        /// </summary>
+        internal static string AddonConfig_CurrentKeybindFormat {
+            get {
+                return ResourceManager.GetString("AddonConfig_CurrentKeybindFormat", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///     Looks up a localized string similar to Disable Keybind in Combat.
@@ -168,7 +177,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///     Looks up a localized string similar to Keybind.
+        ///     Looks up a localized string similar to Enable Keybind.
         /// </summary>
         internal static string AddonConfig_KeybindLabel {
             get {

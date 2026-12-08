@@ -1,13 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
+using System.Threading;
+using System.Threading.Tasks;
 using Dalamud.Game.ClientState.Keys;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.System.Input;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Core.Primitives;
+using KamiToolKit.Controls.Modal;
 using Lumina.Extensions;
 using Keybind = VanillaPlus.Classes.Keybind;
 using KamiToolKit.UI.Nodes;
@@ -16,7 +19,7 @@ using KamiToolKit.UI.Nodes.Layout;
 
 namespace VanillaPlus.Native.Addons;
 
-public unsafe class KeybindConfigAddon : NativeAddon {
+public unsafe class KeybindConfigAddon : AbstractModalAddon<Keybind> {
     private CategoryTextNode? inputComboLabelNode;
     private HorizontalLineNode? topLineNode;
     private TextNode? currentComboTextNode;
@@ -33,7 +36,17 @@ public unsafe class KeybindConfigAddon : NativeAddon {
     private HashSet<VirtualKey> combo = [ VirtualKey.NO_KEY ];
     private readonly List<InputId> conflicts = [];
 
-    public required Keybind InitialKeybind { get; set; }
+    [SetsRequiredMembers]
+    private KeybindConfigAddon(Keybind initialKeybind) {
+        InternalName = "KeybindConfig";
+        Title = Strings.AddonConfig_KeybindWindowTitle;
+        InitialKeybind = initialKeybind;
+    }
+
+    public required Keybind InitialKeybind { get; init; }
+
+    public static Task<Keybind?> ShowAsync(Keybind initialKeybind, CancellationToken cancellationToken = default)
+        => new KeybindConfigAddon(initialKeybind).ShowModalAsync(cancellationToken);
 
     protected override void OnSetup(AtkUnitBase* addon, Span<AtkValue> atkValueSpan) {
         base.OnSetup(addon, atkValueSpan);
@@ -113,9 +126,7 @@ public unsafe class KeybindConfigAddon : NativeAddon {
                 };
 
                 combo = [VirtualKey.NO_KEY];
-
-                OnKeybindChanged(newKeybind);
-                Close();
+                Complete(newKeybind);
             },
         };
         confirmButtonNode.AttachNode(this);
@@ -131,9 +142,7 @@ public unsafe class KeybindConfigAddon : NativeAddon {
                 };
 
                 combo = [ VirtualKey.NO_KEY ];
-
-                OnKeybindChanged(newKeybind);
-                Close();
+                Complete(newKeybind);
             },
         };
         clearButtonNode.AttachNode(this);
@@ -193,8 +202,8 @@ public unsafe class KeybindConfigAddon : NativeAddon {
         IKeyState.Get().ResetKeyCombo(combo);
     }
 
-    protected override void OnFinalize(AtkUnitBase* addon)
-        => System.KeyListener.OnKeyPressed -= KeyPressed;
-
-    public required Action<Keybind> OnKeybindChanged { get; set; }
+    protected override void OnFinalize(AtkUnitBase* addon) {
+        System.KeyListener.OnKeyPressed -= KeyPressed;
+        base.OnFinalize(addon);
+    }
 }
