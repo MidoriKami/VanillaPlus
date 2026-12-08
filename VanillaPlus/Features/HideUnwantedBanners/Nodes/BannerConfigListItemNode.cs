@@ -22,9 +22,7 @@ public class BannerConfigListItemNode : ListItemNode<BannerConfig>, IListItemNod
         imageContainerNode = new ResNode();
         imageContainerNode.AttachNode(this);
 
-        iconImageNode = new IconImageNode {
-            FitTexture = true,
-        };
+        iconImageNode = new IconImageNode();
         iconImageNode.AttachNode(imageContainerNode);
 
         OnClick = _ => {

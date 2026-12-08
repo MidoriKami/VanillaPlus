@@ -156,7 +156,6 @@ public class TeleportAddon(BetterTeleportWindowConfig config) : NativeAddon {
             Size = new Vector2(24.0f, 24.0f),
             Position = new Vector2(gilCounter.Bounds.Right - 24.0f, 8.0f),
             IconId = 65002, // Gil
-            FitTexture = true,
             TextTooltip = IDataManager.Get().GetAddonText(830), // Gil
         }.AttachNode(this);
 
@@ -172,7 +171,6 @@ public class TeleportAddon(BetterTeleportWindowConfig config) : NativeAddon {
             Size = new Vector2(24.0f, 24.0f),
             Position = new Vector2(ticketCounter.Bounds.Right - 8.0f, 8.0f),
             IconId = 25918, // Aetheryte Ticket.
-            FitTexture = true,
             TextTooltip = IDataManager.Get().GetAddonText(9297),
         }.AttachNode(this);
 

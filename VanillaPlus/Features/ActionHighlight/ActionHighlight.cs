@@ -75,7 +75,7 @@ public class ActionHighlight : GameModification {
                 ratioConfigure.LayoutFill = LayoutFill.Both;
             },
             leftSplit => leftSplit
-                .List<ClassJob, CompactClassJobListItemNode>([
+                .List<ClassJob, ClassJobListItemNode>([
                     .. IDataManager.Get().GetExcelSheet<ClassJob>()
                         .Where(classJob => !classJob.Abbreviation.IsEmpty)
                         .OrderBy(classJob => classJob.UIPriority),

@@ -22,7 +22,6 @@ public class SelectIconConfig : BaseConfigEntry {
         iconImageNode = new IconImageNode {
             Size = new Vector2(50.0f, 50.0f),
             IconId = InitialIcon,
-            FitTexture = true,
         };
         layoutNode.AddNode(iconImageNode);
 

@@ -3,7 +3,7 @@ using System.Linq;
 using Newtonsoft.Json.Linq;
 using VanillaPlus.Classes;
 
-namespace VanillaPlus.Features.GearsetRedirect.Config;
+namespace VanillaPlus.Features.GearsetRedirect;
 
 public class GearsetRedirectConfig : GameModificationConfig<GearsetRedirectConfig> {
     protected override string FileName => "GearsetRedirect";
@@ -29,4 +29,29 @@ public class GearsetRedirectConfig : GameModificationConfig<GearsetRedirectConfi
         TargetGearsetId = kvp.Key,
         Redirections = kvp.Value,
     };
+}
+
+/// <summary>
+/// Configuration definition for use with <see cref="GearsetRedirect"/>.
+/// </summary>
+public class GearsetRedirectionEntry {
+
+    /// <summary>
+    /// Gets or sets the gearset id used for this entry.
+    /// </summary>
+    public int TargetGearsetId { get; set; }
+
+    /// <summary>
+    /// Gets or sets the redirections used for this gearset entry.
+    /// </summary>
+    public List<RedirectionConfig> Redirections { get; set; } = [];
+}
+
+/// <summary>
+/// Data object representing a singular specific redirection target.
+/// Defines which gearset to switch to, if we are currently in <see cref="TerritoryType"/>.
+/// </summary>
+public class RedirectionConfig {
+    public int AlternateGearsetId { get; set; }
+    public uint TerritoryType { get; set; }
 }

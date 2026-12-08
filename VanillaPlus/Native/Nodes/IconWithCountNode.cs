@@ -10,9 +10,7 @@ public class IconWithCountNode : ResNode {
     private readonly TextNode countTextNode;
 
     public IconWithCountNode() {
-        iconNode = new IconImageNode {
-            FitTexture = true,
-        };
+        iconNode = new IconImageNode();
         iconNode.AttachNode(this);
 
         countTextNode = new TextNode {

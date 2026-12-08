@@ -8,7 +8,6 @@ using KamiToolKit.Services.Controllers;
 using KamiToolKit.Core.Enums;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
-using VanillaPlus.Features.GearSetReorderButtons.Nodes;
 
 namespace VanillaPlus.Features.GearSetReorderButtons;
 

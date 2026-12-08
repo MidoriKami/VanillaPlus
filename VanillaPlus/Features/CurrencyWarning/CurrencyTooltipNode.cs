@@ -57,7 +57,6 @@ public class CurrencyTooltipNode : OverlayNode {
                     new IconImageNode {
                         Size = new Vector2(24.0f, 24.0f),
                         IconId = iconId,
-                        FitTexture = true,
                     },
                     new TextNode {
                         String = $"{name} {limitStatus}: {count:N0} {(isHigh ? ">" : "<")} {limit:N0}",

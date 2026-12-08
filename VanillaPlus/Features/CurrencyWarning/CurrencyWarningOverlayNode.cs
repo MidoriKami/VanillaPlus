@@ -38,7 +38,6 @@ public unsafe class CurrencyWarningOverlayNode : OverlayNode {
     public CurrencyWarningOverlayNode() {
         iconNode = new IconImageNode {
             Size = new Vector2(48.0f, 48.0f),
-            FitTexture = true,
             IconId = Config?.LowIcon ?? 60073u,
             Origin = new Vector2(24.0f, 24.0f),
         };

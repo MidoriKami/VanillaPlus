@@ -16,9 +16,7 @@ public unsafe class CurrencyOverlayNode : OverlayNode {
     private readonly CounterNode countNode;
 
     public CurrencyOverlayNode() {
-        iconImageNode = new IconImageNode {
-            FitTexture = true,
-        };
+        iconImageNode = new IconImageNode();
         iconImageNode.AttachNode(this);
 
         countNode = new CounterNode {

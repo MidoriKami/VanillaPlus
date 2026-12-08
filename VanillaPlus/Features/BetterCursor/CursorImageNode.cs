@@ -22,7 +22,6 @@ public unsafe class CursorImageNode : OverlayNode {
     public CursorImageNode() {
         imageNode = new IconImageNode {
             IconId = 60498,
-            FitTexture = true,
         };
         imageNode.AttachNode(this);
 

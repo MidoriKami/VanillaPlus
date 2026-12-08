@@ -116,7 +116,6 @@ public class EnhancedLootWindow : GameModification {
                             Scale = new Vector2(0.80f, 0.80f),
                             Position = new Vector2(12.0f, 13.0f),
                             IconId = 61502,
-                            FitTexture = true,
                         };
 
                         attachedNodes.Add(newCrossNode);

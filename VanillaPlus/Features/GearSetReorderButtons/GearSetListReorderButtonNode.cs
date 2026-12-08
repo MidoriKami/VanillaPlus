@@ -5,7 +5,7 @@ using KamiToolKit.Core.Enums;
 using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Nodes.Components;
 
-namespace VanillaPlus.Features.GearSetReorderButtons.Nodes;
+namespace VanillaPlus.Features.GearSetReorderButtons;
 
 public unsafe class GearSetListReorderButtonNode : ResNode {
     private int GearSetId { get; set; }

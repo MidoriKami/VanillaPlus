@@ -17,9 +17,7 @@ public class QuestListItemNode : ListItemNode<MarkerInfo>, IListItemNode {
     private readonly TextNode distanceTextNode;
 
     public QuestListItemNode() {
-        questIconNode = new IconImageNode {
-            FitTexture = true,
-        };
+        questIconNode = new IconImageNode();
         questIconNode.AttachNode(this);
 
         questNameTextNode = new TextNode {

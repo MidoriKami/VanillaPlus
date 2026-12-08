@@ -33,7 +33,7 @@ public class CurrencyOverlay : GameModification {
     private List<CurrencyOverlayNode>? currencyNodes;
 
     // Controls
-    private ListNode<Item, CompactItemListItemNode>? configList;
+    private ListNode<Item, ItemListItemNode>? configList;
     private TextButtonNode? removeButton;
     private CurrencySetting? selectedConfig;
 

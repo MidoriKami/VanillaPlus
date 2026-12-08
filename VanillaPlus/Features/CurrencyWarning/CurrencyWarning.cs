@@ -35,7 +35,7 @@ public class CurrencyWarning : GameModification {
 
     private OverlayController? overlayController;
 
-    private ListNode<Item, CompactItemListItemNode>? warningSettingsListNode;
+    private ListNode<Item, ItemListItemNode>? warningSettingsListNode;
     private Regex? warningSearchRegex;
     private TextButtonNode? removeButton;
     private CurrencyWarningSetting? selectedSetting;
