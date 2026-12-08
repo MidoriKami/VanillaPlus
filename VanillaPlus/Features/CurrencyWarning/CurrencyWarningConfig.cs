@@ -51,3 +51,9 @@ public class CurrencyWarningConfig : GameModificationConfig<CurrencyWarningConfi
         };
     }
 }
+
+public class CurrencyWarningSetting {
+    public uint ItemId;
+    public WarningMode Mode = WarningMode.Above;
+    public int Limit;
+}
