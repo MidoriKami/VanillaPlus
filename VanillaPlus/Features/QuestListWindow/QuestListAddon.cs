@@ -3,12 +3,11 @@ using System.Linq;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Core.Primitives;
-using Lumina.Text.ReadOnly;
-using VanillaPlus.Features.QuestListWindow.Nodes;
 using KamiToolKit.UI.Nodes.Components;
 using KamiToolKit.UI.Nodes.Layout;
+using Lumina.Text.ReadOnly;
 
-namespace VanillaPlus.Features.QuestListWindow.Addons;
+namespace VanillaPlus.Features.QuestListWindow;
 
 public class QuestListAddon : NativeAddon {
 

@@ -2,10 +2,10 @@
 using System.Numerics;
 using System.Threading.Tasks;
 using FFXIVClientStructs.FFXIV.Component.GUI;
+using KamiToolKit.Controls.Builders;
 using KamiToolKit.Services.Controllers;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
-using VanillaPlus.Native.Addons;
 
 namespace VanillaPlus.Features.QuickPanelAdjustments;
 
@@ -20,27 +20,9 @@ public class CommandPanelAdjustments : GameModification {
 
     private AddonController? quickPanelController;
     private QuickPanelAdjustmentsConfig? config;
-    private ConfigAddon? configAddon;
 
     public override async Task OnEnableAsync() {
         config = await QuickPanelAdjustmentsConfig.Load();
-
-        configAddon = new ConfigAddon {
-            Size = new Vector2(600.0f, 125.0f),
-            InternalName = "CommandPanelAdjustmentsConfig",
-            Title = Strings.QuickPanelAdjustments_ConfigTitle,
-            Config = config,
-        };
-
-        configAddon.AddCategory("")
-            .AddCheckbox(Strings.QuickPanelAdjustments_LabelHideHighlighting, nameof(config.HideHighlighting))
-            .AddCheckbox(Strings.QuickPanelAdjustments_LabelHideFocusBorder, nameof(config.HideFocusBorder))
-            .AddCheckbox(Strings.QuickPanelAdjustments_LabelHidePanelBackground, nameof(config.HidePanelBackground))
-            .AddCheckbox(Strings.QuickPanelAdjustments_LabelHideEmptySlots, nameof(config.HideEmptySlots))
-            .AddCheckbox(Strings.QuickPanelAdjustments_LabelMoveButtons, nameof(config.MoveButtons))
-            .AddColorEdit(Strings.QuickPanelAdjustments_BackgroundColor, nameof(config.BackgroundColor), new Vector4(1.0f, 1.0f, 1.0f, 25.0f / 255.0f));
-
-        OpenConfigAction = configAddon.Toggle;
 
         unsafe {
             quickPanelController = new AddonController {
@@ -57,11 +39,40 @@ public class CommandPanelAdjustments : GameModification {
         await quickPanelController.DisposeAsyncSafe();
         quickPanelController = null;
 
-        await configAddon.DisposeAsyncSafe();
-        configAddon = null;
-
         config = null;
     }
+
+    public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
+        .Spacer(10.0f)
+        .VerticalList(listBuilder => listBuilder
+            .TextCentered(Strings.Settings, 18)
+            .Spacer(2.0f)
+            .Separator()
+            .Spacer(6.0f)
+            .CheckboxRow(Strings.QuickPanelAdjustments_LabelHideHighlighting, config?.HideHighlighting ?? true, newValue => {
+                config?.HideHighlighting = newValue;
+                config?.Save();
+            })
+            .CheckboxRow(Strings.QuickPanelAdjustments_LabelHideFocusBorder, config?.HideFocusBorder ?? true, newValue => {
+                config?.HideFocusBorder = newValue;
+                config?.Save();
+            })
+            .CheckboxRow(Strings.QuickPanelAdjustments_LabelHidePanelBackground, config?.HidePanelBackground ?? false, newValue => {
+                config?.HidePanelBackground = newValue;
+                config?.Save();
+            })
+            .CheckboxRow(Strings.QuickPanelAdjustments_LabelHideEmptySlots, config?.HideEmptySlots ?? false, newValue => {
+                config?.HideEmptySlots = newValue;
+                config?.Save();
+            })
+            .CheckboxRow(Strings.QuickPanelAdjustments_LabelMoveButtons, config?.MoveButtons ?? false, newValue => {
+                config?.MoveButtons = newValue;
+                config?.Save();
+            })
+            .ColorEditRow(Strings.QuickPanelAdjustments_BackgroundColor, config?.BackgroundColor ?? new Vector4(1.0f, 1.0f, 1.0f, 25.0f / 255.0f), new Vector4(1.0f, 1.0f, 1.0f, 25.0f / 255.0f), newValue => {
+                config?.BackgroundColor = newValue;
+                config?.Save();
+            }));
 
     private unsafe void UpdateQuickPanel(AtkUnitBase* addon) {
         if (config is null) return;

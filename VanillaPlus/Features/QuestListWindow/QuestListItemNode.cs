@@ -2,10 +2,10 @@
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Core.Interfaces;
-using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI;
+using KamiToolKit.UI.Nodes;
 
-namespace VanillaPlus.Features.QuestListWindow.Nodes;
+namespace VanillaPlus.Features.QuestListWindow;
 
 public class QuestListItemNode : ListItemNode<MarkerInfo>, IListItemNode {
     public static float ItemHeight => 48.0f;

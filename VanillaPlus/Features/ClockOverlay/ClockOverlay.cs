@@ -67,43 +67,37 @@ public class ClockOverlay : GameModification {
                 config?.IsMoveable = newValue;
                 config?.Save();
             })
-            .Row(Strings.ClockOverlay_TimeSource, comboBuilder => comboBuilder
-                .Combo([.. Enum.GetValues<ClockType>().Distinct()], config?.Type ?? ClockType.Local, newValue => {
-                    config?.Type = newValue;
-                    config?.Save();
-                }, value => value.Description))
+            .ComboRow(Strings.ClockOverlay_TimeSource, [.. Enum.GetValues<ClockType>().Distinct()], config?.Type ?? ClockType.Local, newValue => {
+                config?.Type = newValue;
+                config?.Save();
+            }, value => value.Description)
             .TextCentered(Strings.ClockOverlay_CategoryVisualStyle, 18)
             .Spacer(10.0f)
             .Separator()
             .Spacer(6.0f)
-            .Row(Strings.ClockOverlay_LabelTextColor, colorBuilder => colorBuilder
-                .ColorEdit4(config?.TextColor ?? ColorHelper.GetColor(1), ColorHelper.GetColor(1), newValue => {
-                    config?.TextColor = newValue;
-                    config?.Save();
-                }))
-            .Row(Strings.ClockOverlay_LabelTextOutline, colorBuilder => colorBuilder
-                .ColorEdit4(config?.TextOutlineColor ?? ColorHelper.GetColor(54), ColorHelper.GetColor(54), newValue => {
-                    config?.TextOutlineColor = newValue;
-                    config?.Save();
-                }))
+            .ColorEditRow(Strings.ClockOverlay_LabelTextColor, config?.TextColor ?? ColorHelper.GetColor(1), ColorHelper.GetColor(1), newValue => {
+                config?.TextColor = newValue;
+                config?.Save();
+            })
+            .ColorEditRow(Strings.ClockOverlay_LabelTextOutline, config?.TextOutlineColor ?? ColorHelper.GetColor(54), ColorHelper.GetColor(54), newValue => {
+                config?.TextOutlineColor = newValue;
+                config?.Save();
+            })
             .Row(Strings.ClockOverlay_LabelFontSize, sliderBuilder => sliderBuilder
                 .IntSlider(config?.FontSize ?? 20, 8, 32, newValue => {
                     config?.FontSize = newValue;
                     config?.Save();
                 }))
-            .Row(Strings.ClockOverlay_LabelFont, comboBuilder => comboBuilder
-                .Combo([.. Enum.GetValues<FontType>().Distinct()], config?.FontType ?? FontType.Axis, newValue => {
-                    config?.FontType = newValue;
-                    config?.Save();
-                }, value => value.Description))
-            .Row(Strings.ClockOverlay_LabelAlignment, comboBuilder => comboBuilder
-                .Combo([.. Enum.GetValues<AlignmentType>().Distinct()], config?.AlignmentType ?? AlignmentType.Center, newValue => {
-                    config?.AlignmentType = newValue;
-                    config?.Save();
-                }, value => value.Description))
-            .Row(Strings.ClockOverlay_TextRendering, comboBuilder => comboBuilder
-                .Combo([.. Enum.GetValues<TextFlags>().Distinct()], config?.TextFlags ?? TextFlags.Edge, newValue => {
-                    config?.TextFlags = newValue;
-                    config?.Save();
-                }, value => value.Description)));
+            .ComboRow(Strings.ClockOverlay_LabelFont, [.. Enum.GetValues<FontType>().Distinct()], config?.FontType ?? FontType.Axis, newValue => {
+                config?.FontType = newValue;
+                config?.Save();
+            }, value => value.Description)
+            .ComboRow(Strings.ClockOverlay_LabelAlignment, [.. Enum.GetValues<AlignmentType>().Distinct()], config?.AlignmentType ?? AlignmentType.Center, newValue => {
+                config?.AlignmentType = newValue;
+                config?.Save();
+            }, value => value.Description)
+            .ComboRow(Strings.ClockOverlay_TextRendering, [.. Enum.GetValues<TextFlags>().Distinct()], config?.TextFlags ?? TextFlags.Edge, newValue => {
+                config?.TextFlags = newValue;
+                config?.Save();
+            }, value => value.Description));
 }

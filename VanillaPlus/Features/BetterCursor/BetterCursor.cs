@@ -46,11 +46,10 @@ public class BetterCursor : GameModification {
             .Spacer(2.0f)
             .Separator()
             .Spacer(6.0f)
-            .Row(Strings.Color, colorBuilder => colorBuilder
-                .ColorEdit4(config?.Color ?? Vector4.One, KnownColor.White, newValue => {
-                    config?.Color = newValue;
-                    config?.Save();
-                }))
+            .ColorEditRow(Strings.Color, config?.Color ?? Vector4.One, KnownColor.White, newValue => {
+                config?.Color = newValue;
+                config?.Save();
+            })
             .Row(Strings.BetterCursor_LabelSize, sizeBuilder => sizeBuilder
                 .FloatSlider(config?.Size ?? 96.0f, 16.0f, 512.0f, newValue => {
                     config?.Size = newValue;

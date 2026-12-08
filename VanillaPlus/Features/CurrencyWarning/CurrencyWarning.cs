@@ -124,11 +124,10 @@ public class CurrencyWarning : GameModification {
                 .TextCentered("Warning", 16)
                 .Separator()
                 .Spacer(6.0f)
-                .Row("Mode", rowBuilder => rowBuilder
-                    .Combo([.. Enum.GetValues<WarningMode>()], WarningMode.Above, newValue => {
-                        selectedSetting?.Mode = newValue;
-                        config?.Save();
-                    }, mode => mode.Description, out warningModeDropdown))
+                .ComboRow("Mode", [.. Enum.GetValues<WarningMode>()], WarningMode.Above, newValue => {
+                    selectedSetting?.Mode = newValue;
+                    config?.Save();
+                }, mode => mode.Description, out warningModeDropdown)
                 .Row("Limit", rowBuilder => rowBuilder
                     .InputInt(0, 0, int.MaxValue, newValue => {
                         selectedSetting?.Limit = newValue;

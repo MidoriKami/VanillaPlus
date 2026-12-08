@@ -1,11 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Dalamud.Game.Gui.Dtr;
 using Dalamud.Game.Text;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
+using KamiToolKit.Controls.Builders;
+using KamiToolKit.UI.Nodes.Components;
 using Lumina.Excel.Sheets;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
@@ -42,23 +45,15 @@ public class LocationDisplay : GameModification {
     private static unsafe HousingManager* HousingInfo => HousingManager.Instance();
 
     private LocationDisplayConfig? config;
-    private LocationDisplayConfigAddon? configWindow;
+
+    private TextInputNode? entryInputNode;
+    private TextInputNode? tooltipInputNode;
 
     public override async Task OnEnableAsync() {
         config = await LocationDisplayConfig.Load();
-
-        configWindow = new LocationDisplayConfigAddon {
-            InternalName = "LocationDisplayConfig",
-            Title = Strings.LocationDisplay_ConfigTitle,
-            Config = config,
-        };
-
         config.OnSave += UpdateDtrText;
 
-        OpenConfigAction = configWindow.Toggle;
-
         dtrBarEntry = IDtrBar.Get().Get(Strings.LocationDisplay_DtrEntryName);
-        dtrBarEntry.OnClick = _ => configWindow.Toggle();
 
         locationChanged = true;
 
@@ -66,17 +61,118 @@ public class LocationDisplay : GameModification {
         IClientState.Get().TerritoryChanged += OnZoneChange;
     }
 
-    public override async Task OnDisableAsync() {
+    public override Task OnDisableAsync() {
         IFramework.Get().Update -= OnFrameworkUpdate;
         IClientState.Get().TerritoryChanged -= OnZoneChange;
-
-        await configWindow.DisposeAsyncSafe();
-        configWindow = null;
 
         dtrBarEntry?.Remove();
         dtrBarEntry = null;
 
+        config?.OnSave -= UpdateDtrText;
+
         config = null;
+
+        return Task.CompletedTask;
+    }
+
+    public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
+        .Spacer(4.0f)
+        .VerticalList(listBuilder => listBuilder
+            .TextCentered(Strings.LocationDisplay_ConfigTitle, 16)
+            .Spacer(1.0f)
+            .Separator()
+            .Spacer(4.0f)
+            .TextWrapped(Strings.Label_LocationDisplayInstructions, 8)
+            .Spacer(6.0f)
+            .TextCentered(Strings.LocationDisplay_InfoBarEntryLabel, 16)
+            .Spacer(1.0f)
+            .Separator()
+            .Spacer(4.0f)
+            .RatioSplit([0.72f, 0.28f], configureSplit => {
+                configureSplit.ShowSeparators = false;
+            },
+            inputBuilder => inputBuilder.InputText(
+                newValue => OnFormatStringChanged(newValue.ToString(), isTooltip: false),
+                out entryInputNode,
+                config?.FormatString),
+            buttonBuilder => buttonBuilder.TextButton(
+                Strings.LocationDisplay_ResetButton,
+                () => ResetFormatString(isTooltip: false)))
+            .Spacer(6.0f)
+            .TextCentered(Strings.LocationDisplay_InfoBarTooltipLabel, 16)
+            .Spacer(1.0f)
+            .Separator()
+            .Spacer(4.0f)
+            .RatioSplit([0.72f, 0.28f], configureSplit => {
+                configureSplit.ShowSeparators = false;
+            },
+            inputBuilder => inputBuilder.InputText(
+                newValue => OnFormatStringChanged(newValue.ToString(), isTooltip: true),
+                out tooltipInputNode,
+                config?.TooltipFormatString),
+            buttonBuilder => buttonBuilder.TextButton(
+                Strings.LocationDisplay_ResetButton,
+                () => ResetFormatString(isTooltip: true)))
+            .Spacer(6.0f)
+            .TextCentered(Strings.Settings, 16)
+            .Spacer(1.0f)
+            .Separator()
+            .Spacer(4.0f)
+            .CheckboxRow(Strings.LocationDisplay_ShowInstanceNumber, config?.ShowInstanceNumber ?? false, newValue => {
+                config?.ShowInstanceNumber = newValue;
+                config?.Save();
+            })
+            .Spacer(2.0f)
+            .CheckboxRow(Strings.LocationDisplay_ShowPreciseHousing, config?.UsePreciseHousingLocation ?? false, newValue => {
+                config?.UsePreciseHousingLocation = newValue;
+                config?.Save();
+            }),
+        listNode => listNode.ItemSpacing = 2.0f);
+
+    public override void UnloadConfigUi() {
+        entryInputNode = null;
+        tooltipInputNode = null;
+    }
+
+    private void OnFormatStringChanged(string formatString, bool isTooltip) {
+        var currentConfig = config;
+        if (currentConfig is null) return;
+
+        var inputNode = isTooltip ? tooltipInputNode : entryInputNode;
+        if (BracesMismatched(formatString)) {
+            inputNode?.IsError = true;
+            return;
+        }
+
+        if (isTooltip) {
+            currentConfig.TooltipFormatString = formatString;
+        }
+        else {
+            currentConfig.FormatString = formatString;
+        }
+
+        currentConfig.Save();
+        inputNode?.IsError = false;
+    }
+
+    private void ResetFormatString(bool isTooltip) {
+        var currentConfig = config;
+        if (currentConfig is null) return;
+
+        var inputNode = isTooltip ? tooltipInputNode : entryInputNode;
+        var defaultFormatString = isTooltip ? Strings.LocationDisplay_DefaultTooltipFormat : Strings.LocationDisplay_DefaultEntryFormat;
+
+        inputNode?.IsError = false;
+        inputNode?.SetValueSilent(defaultFormatString);
+
+        if (isTooltip) {
+            currentConfig.TooltipFormatString = defaultFormatString;
+        }
+        else {
+            currentConfig.FormatString = defaultFormatString;
+        }
+
+        currentConfig.Save();
     }
 
     private void OnZoneChange(uint u)
@@ -276,6 +372,9 @@ public class LocationDisplay : GameModification {
 
     private static PlaceName GetPlaceName(uint row)
         => IDataManager.Get().GetExcelSheet<PlaceName>().GetRow(row);
+
+    private static bool BracesMismatched(string formatString)
+        => formatString.Count(character => character is '{') != formatString.Count(character => character is '}');
 
     private static unsafe TerritoryType GetCurrentTerritory() {
         if (HousingInfo is not null && HousingInfo->IsInside()) {

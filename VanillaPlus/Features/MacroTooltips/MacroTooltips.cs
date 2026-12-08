@@ -26,7 +26,11 @@ public class MacroTooltips : GameModification {
 
     public override async Task OnEnableAsync() {
         unsafe {
-            showTooltipHook = IGameInteropProvider.Get().HookFromAddress<AddonActionBarBase.Delegates.ShowTooltip>(AddonActionBarBase.MemberFunctionPointers.ShowTooltip, OnShowMacroTooltip);
+            showTooltipHook = IGameInteropProvider.Get()
+                .HookFromAddress<AddonActionBarBase.Delegates.ShowTooltip>(
+                    AddonActionBarBase.MemberFunctionPointers.ShowTooltip,
+                    OnShowMacroTooltip
+                );
         }
 
         await showTooltipHook.EnableAsync();

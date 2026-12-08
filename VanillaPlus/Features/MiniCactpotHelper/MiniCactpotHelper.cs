@@ -5,11 +5,11 @@ using System.Threading.Tasks;
 using Dalamud.Interface;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.UI;
+using KamiToolKit.Controls.Builders;
 using KamiToolKit.Services.Controllers;
 using KamiToolKit.Core.Enums;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
-using VanillaPlus.Native.Addons;
 using Exception = System.Exception;
 using OperationCanceledException = System.OperationCanceledException;
 using KamiToolKit.UI.Nodes.Components;
@@ -29,7 +29,6 @@ public class MiniCactpotHelper : GameModification {
     private AddonController<AddonLotteryDaily>? lotteryDailyController;
 
     private MiniCactpotHelperConfig? config;
-    private ConfigAddon? configAddon;
     private PerfectCactpot? perfectCactpot;
 
     private int[]? boardState;
@@ -43,26 +42,7 @@ public class MiniCactpotHelper : GameModification {
         perfectCactpot = new PerfectCactpot();
 
         config = await MiniCactpotHelperConfig.Load();
-
-        configAddon = new ConfigAddon {
-            InternalName = "MiniCactpotConfig",
-            Title = Strings.Title_MiniCactpotConfig,
-            Config = config,
-        };
-
-        configAddon.AddCategory(Strings.ConfigCategory_Animations)
-            .AddCheckbox(Strings.ConfigLabel_EnableAnimations, nameof(config.EnableAnimations));
-
-        configAddon.AddCategory(Strings.Icon)
-            .AddMultiSelectIcon(Strings.Icon, nameof(config.IconId), true, 61332, 90452, 234008);
-
-        configAddon.AddCategory(Strings.ConfigCategory_Colors)
-            .AddColorEdit(Strings.ConfigLabel_ButtonColor, nameof(config.ButtonColor), KnownColor.White.Vector() with { W = 0.8f })
-            .AddColorEdit(Strings.ConfigLabel_LaneColor, nameof(config.LaneColor), KnownColor.White.Vector());
-
         config.OnSave += ApplyConfigStyle;
-
-        OpenConfigAction = configAddon.Toggle;
 
         unsafe {
             lotteryDailyController = new AddonController<AddonLotteryDaily> {
@@ -83,11 +63,42 @@ public class MiniCactpotHelper : GameModification {
         await lotteryDailyController.DisposeAsyncSafe();
         lotteryDailyController = null;
 
-        await configAddon.DisposeAsyncSafe();
-        configAddon = null;
-
         config = null;
     }
+
+    public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
+        .Spacer(10.0f)
+        .VerticalList(listBuilder => listBuilder
+            .TextCentered(Strings.ConfigCategory_Animations, 18)
+            .Spacer(2.0f)
+            .Separator()
+            .Spacer(6.0f)
+            .CheckboxRow(Strings.ConfigLabel_EnableAnimations, config?.EnableAnimations ?? true, newValue => {
+                config?.EnableAnimations = newValue;
+                config?.Save();
+            })
+            .Spacer(10.0f)
+            .TextCentered(Strings.Icon, 18)
+            .Spacer(2.0f)
+            .Separator()
+            .Spacer(6.0f)
+            .IconMultiSelect(Strings.Icon, config?.IconId ?? 61332, newValue => {
+                config?.IconId = newValue;
+                config?.Save();
+            }, 61332, 90452, 234008)
+            .Spacer(10.0f)
+            .TextCentered(Strings.ConfigCategory_Colors, 18)
+            .Spacer(2.0f)
+            .Separator()
+            .Spacer(6.0f)
+            .ColorEditRow(Strings.ConfigLabel_ButtonColor, config?.ButtonColor ?? KnownColor.White.Vector() with { W = 0.8f }, KnownColor.White.Vector() with { W = 0.8f }, newValue => {
+                config?.ButtonColor = newValue;
+                config?.Save();
+            })
+            .ColorEditRow(Strings.ConfigLabel_LaneColor, config?.LaneColor ?? KnownColor.White.Vector(), KnownColor.White, newValue => {
+                config?.LaneColor = newValue;
+                config?.Save();
+            }));
 
     private void ApplyConfigStyle() {
         if (config is null) return;
@@ -96,7 +107,6 @@ public class MiniCactpotHelper : GameModification {
 
     private unsafe void SetupLotteryDaily(AddonLotteryDaily* addon) {
         if (config is null) return;
-        if (configAddon is null) return;
         if (addon is null) return;
 
         var buttonContainerNode = addon->GetNodeById(8);
@@ -112,7 +122,7 @@ public class MiniCactpotHelper : GameModification {
             Size = new Vector2(32.0f, 32.0f),
             Icon = CircleButtonIcon.GearCog,
             TextTooltip = Strings.Tooltip_ConfigEzMiniCactpot,
-            OnClick = () => configAddon.Toggle(),
+            OnClick = System.ModificationBrowserAddon.Toggle,
         };
         configButton.AttachNode(buttonContainerNode);
     }

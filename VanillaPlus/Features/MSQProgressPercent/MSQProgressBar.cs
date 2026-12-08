@@ -7,13 +7,13 @@ using System.Threading.Tasks;
 using Dalamud.Interface;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Component.GUI;
+using KamiToolKit.Controls.Builders;
 using KamiToolKit.Services.Controllers;
 using KamiToolKit.Core.Enums;
 using Lumina.Excel.Sheets;
 using Lumina.Extensions;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
-using VanillaPlus.Native.Addons;
 using KamiToolKit.UI.Nodes.Components;
 
 namespace VanillaPlus.Features.MSQProgressPercent;
@@ -32,7 +32,6 @@ public class MSQProgressBar : GameModification {
 
     private Dictionary<ExVersion, Range>? expansionRanges;
     private MSQProgressBarConfig? config;
-    private ConfigAddon? configAddon;
 
     public override async Task OnEnableAsync() {
         config = await MSQProgressBarConfig.Load();
@@ -52,21 +51,6 @@ public class MSQProgressBar : GameModification {
             IPluginLog.Get().Debug($"Range for {expansion.Name}: {min}..{max}", "MSQProgressBar");
         }
 
-        configAddon = new ConfigAddon {
-            Config = config,
-            InternalName = "MSQProgressBarConfig",
-            Title = Strings.MSQProgressBar_ConfigTitle,
-        };
-
-        configAddon.AddCategory(Strings.MSQProgressBar_CategoryGeneral)
-            .AddDropdown(Strings.MSQProgressBar_LabelMode, nameof(config.Mode), new Dictionary<string, object> {
-                [Strings.MSQProgressBar_ModeEntireGame] = MSQProgressBarMode.EntireGame,
-                [Strings.MSQProgressBar_ModeExpansion] = MSQProgressBarMode.Expansion,
-            })
-            .AddColorEdit(Strings.MSQProgressBar_LabelBarColor, nameof(config.BarColor), KnownColor.White.Vector());
-
-        OpenConfigAction = configAddon.Toggle;
-
         unsafe {
             scenarioTreeAddonController = new AddonController {
                 AddonName = "ScenarioTree",
@@ -83,14 +67,31 @@ public class MSQProgressBar : GameModification {
         await scenarioTreeAddonController.DisposeAsyncSafe();
         scenarioTreeAddonController = null;
 
-        await configAddon.DisposeAsyncSafe();
-        configAddon = null;
-
         expansionRanges?.Clear();
         expansionRanges = null;
 
         config = null;
     }
+
+    public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
+        .Spacer(10.0f)
+        .VerticalList(listBuilder => listBuilder
+            .TextCentered(Strings.MSQProgressBar_CategoryGeneral, 18)
+            .Spacer(2.0f)
+            .Separator()
+            .Spacer(6.0f)
+            .ComboRow(Strings.MSQProgressBar_LabelMode, [MSQProgressBarMode.EntireGame, MSQProgressBarMode.Expansion], config?.Mode ?? MSQProgressBarMode.Expansion, newValue => {
+                config?.Mode = newValue;
+                config?.Save();
+            }, value => value switch {
+                MSQProgressBarMode.EntireGame => Strings.MSQProgressBar_ModeEntireGame,
+                MSQProgressBarMode.Expansion => Strings.MSQProgressBar_ModeExpansion,
+                _ => string.Empty,
+            })
+            .ColorEditRow(Strings.MSQProgressBar_LabelBarColor, config?.BarColor ?? KnownColor.White.Vector(), KnownColor.White, newValue => {
+                config?.BarColor = newValue;
+                config?.Save();
+            }));
 
     private unsafe void ScenarioTreeSetup(AtkUnitBase* addon) {
         var targetPositioningNode = addon->GetNodeById<AtkComponentNode>(13);

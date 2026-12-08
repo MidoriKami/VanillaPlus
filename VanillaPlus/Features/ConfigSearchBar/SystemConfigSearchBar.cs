@@ -55,16 +55,14 @@ public class SystemConfigSearchBar : GameModification {
             .Spacer(2.0f)
             .Separator()
             .Spacer(6.0f)
-            .Row(Strings.SystemConfigSearchBar_LabelTabHighlight, colorBuilder => colorBuilder
-                .ColorEdit4(config?.TabColor ?? KnownColor.LimeGreen.Vector(), KnownColor.LimeGreen.Vector(), newValue => {
-                    config?.TabColor = newValue;
-                    config?.Save();
-                }))
-            .Row(Strings.SystemConfigSearchBar_LabelTextHighlight, colorBuilder => colorBuilder
-                .ColorEdit4(config?.HighlightColor ?? KnownColor.MediumVioletRed.Vector(), KnownColor.Red.Vector(), newValue => {
-                    config?.HighlightColor = newValue;
-                    config?.Save();
-                })));
+            .ColorEditRow(Strings.SystemConfigSearchBar_LabelTabHighlight, config?.TabColor ?? KnownColor.LimeGreen.Vector(), KnownColor.LimeGreen, newValue => {
+                config?.TabColor = newValue;
+                config?.Save();
+            })
+            .ColorEditRow(Strings.SystemConfigSearchBar_LabelTextHighlight, config?.HighlightColor ?? KnownColor.MediumVioletRed.Vector(), KnownColor.Red, newValue => {
+                config?.HighlightColor = newValue;
+                config?.Save();
+            }));
 
     private unsafe void SetupConfigSystem(AtkUnitBase* addon) {
         if (config is null) return;
