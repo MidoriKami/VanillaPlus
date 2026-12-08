@@ -110,7 +110,7 @@ public class CurrencyOverlay : GameModification {
 
     private void BuildOptionConfig(NodeBuilder nodeBuilder) => nodeBuilder
         .FittedContent(builder => builder
-            .TextWarningFilled("Select an option on the left.", out warningText)
+            .TextWarningFilled(Strings.SelectionPrompt, out warningText)
             .AddNode(backgroundImage = new CenteredIconNode {
                 Alpha = 0.075f,
                 IsVisible = false,
@@ -122,20 +122,20 @@ public class CurrencyOverlay : GameModification {
                 .TextCentered("Warning", 16)
                 .Separator()
                 .Spacer(6.0f)
-                .CheckboxRow("Warn when below limit", false, newValue => {
+                .CheckboxRow(Strings.CurrencyOverlay_LabelWarnBelowLimit, false, newValue => {
                     selectedConfig?.EnableLowLimit = newValue;
                     config?.Save();
                 }, out enableLowLimit)
-                .Row("Below limit", row => row
+                .Row(Strings.CurrencyWarning_TooltipBelowLimit, row => row
                     .InputInt(0, 0, 9999, newValue => {
                         selectedConfig?.LowLimit = newValue;
                         config?.Save();
                     }, out lowLimitValue))
-                .CheckboxRow("Warn when above limit", false, newValue => {
+                .CheckboxRow(Strings.CurrencyOverlay_LabelWarnAboveLimit, false, newValue => {
                     selectedConfig?.EnableHighLimit = newValue;
                     config?.Save();
                 }, out enableHighLimit)
-                .Row("Above limit", row => row
+                .Row(Strings.CurrencyWarning_TooltipAboveLimit, row => row
                     .InputInt(0, 0, 9999, newValue => {
                         selectedConfig?.HighLimit = newValue;
                         config?.Save();
@@ -144,18 +144,18 @@ public class CurrencyOverlay : GameModification {
                 .TextCentered("Layout", 16)
                 .Separator()
                 .Spacer(6.0f)
-                .CheckboxRow("Reverse icon position", false, newValue => {
+                .CheckboxRow(Strings.CurrencyOverlay_LabelReverseIconPosition, false, newValue => {
                     selectedConfig?.IconReversed = newValue;
                     config?.Save();
                 }, out reverseIcon)
-                .CheckboxRow("Reverse text position", false, newValue => {
+                .CheckboxRow(Strings.CurrencyOverlay_LabelReverseTextPosition, false, newValue => {
                     selectedConfig?.TextReversed = newValue;
                     config?.Save();
                 }, out reverseText)
-                .CheckboxRow("Enable Moving", false, newValue => {
+                .CheckboxRow(Strings.CurrencyOverlay_LabelEnableMoving, false, newValue => {
                     selectedConfig?.IsNodeMoveable = newValue;
                 }, out enableMoving)
-                .Row("Scale", row => row
+                .Row(Strings.CurrencyOverlay_LabelScale, row => row
                     .FloatSlider(0.0f, 0.5f, 5.0f, newValue => {
                         selectedConfig?.Scale = newValue;
                         config?.Save();
@@ -164,11 +164,11 @@ public class CurrencyOverlay : GameModification {
                 .TextCentered("Appearance", 16)
                 .Separator()
                 .Spacer(6.0f)
-                .CheckboxRow("Fade if no warnings", false, newValue => {
+                .CheckboxRow(Strings.CurrencyOverlay_LabelFadeIfNoWarnings, false, newValue => {
                     selectedConfig?.FadeIfNoWarnings = newValue;
                     config?.Save();
                 }, out fadeWhenSatisfied)
-                .Row("Fade percentage", row => row
+                .Row(Strings.CurrencyOverlay_LabelFadePercentage, row => row
                     .FloatSlider(0.0f, 0.0f, 0.9f, newValue => {
                         selectedConfig?.FadePercent = newValue;
                         config?.Save();
