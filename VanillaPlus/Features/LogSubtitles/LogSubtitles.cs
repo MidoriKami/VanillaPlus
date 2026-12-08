@@ -41,15 +41,14 @@ public class LogSubtitles : GameModification {
 
     public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
         .Spacer(10.0f)
-        .VerticalList(listBuilder => listBuilder
-            .TextCentered(Strings.LogSubtitles_CategoryGeneral, 18)
-            .Spacer(2.0f)
-            .Separator()
-            .Spacer(6.0f)
-            .ComboRow(Strings.LogSubtitles_OutputChannel, [.. Enum.GetValues<XivChatType>().Distinct()], config?.Channel ?? XivChatType.NPCDialogueAnnouncements, newValue => {
-                config?.Channel = newValue;
-                config?.Save();
-            }, value => value.Description));
+        .TextCentered(Strings.LogSubtitles_CategoryGeneral, 18)
+        .Spacer(2.0f)
+        .Separator()
+        .Spacer(6.0f)
+        .ComboRow(Strings.LogSubtitles_OutputChannel, [.. Enum.GetValues<XivChatType>().Distinct()], config?.Channel ?? XivChatType.NPCDialogueAnnouncements, newValue => {
+            config?.Channel = newValue;
+            config?.Save();
+        }, value => value.Description);
 
     private unsafe void OnAddonTalkSubtitleEvent(AddonEvent evt, AddonArgs args) {
         var addon = args.GetAddon<AddonTalkSubtitle>();

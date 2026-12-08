@@ -50,19 +50,18 @@ public class SystemConfigSearchBar : GameModification {
 
     public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
         .Spacer(10.0f)
-        .VerticalList(listBuilder => listBuilder
-            .TextCentered(Strings.SystemConfigSearchBar_CategoryGeneral, 18)
-            .Spacer(2.0f)
-            .Separator()
-            .Spacer(6.0f)
-            .ColorEditRow(Strings.SystemConfigSearchBar_LabelTabHighlight, config?.TabColor ?? KnownColor.LimeGreen.Vector(), KnownColor.LimeGreen, newValue => {
-                config?.TabColor = newValue;
-                config?.Save();
-            })
-            .ColorEditRow(Strings.SystemConfigSearchBar_LabelTextHighlight, config?.HighlightColor ?? KnownColor.MediumVioletRed.Vector(), KnownColor.Red, newValue => {
-                config?.HighlightColor = newValue;
-                config?.Save();
-            }));
+        .TextCentered(Strings.SystemConfigSearchBar_CategoryGeneral, 18)
+        .Spacer(2.0f)
+        .Separator()
+        .Spacer(6.0f)
+        .ColorEditRow(Strings.SystemConfigSearchBar_LabelTabHighlight, config?.TabColor ?? KnownColor.LimeGreen.Vector(), KnownColor.LimeGreen, newValue => {
+            config?.TabColor = newValue;
+            config?.Save();
+        })
+        .ColorEditRow(Strings.SystemConfigSearchBar_LabelTextHighlight, config?.HighlightColor ?? KnownColor.MediumVioletRed.Vector(), KnownColor.Red, newValue => {
+            config?.HighlightColor = newValue;
+            config?.Save();
+        });
 
     private unsafe void SetupConfigSystem(AtkUnitBase* addon) {
         if (config is null) return;

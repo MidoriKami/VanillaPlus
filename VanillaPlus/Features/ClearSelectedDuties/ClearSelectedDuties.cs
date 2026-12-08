@@ -38,15 +38,14 @@ public class ClearSelectedDuties : GameModification {
 
     public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
         .Spacer(10.0f)
-        .VerticalList(listBuilder => listBuilder
-            .TextCentered(Strings.Settings, 18)
-            .Spacer(2.0f)
-            .Separator()
-            .Spacer(6.0f)
-            .CheckboxRow(Strings.ClearSelectedDuties_DisableWhenUnrestricted, config?.DisableWhenUnrestricted ?? true, newValue => {
-                config?.DisableWhenUnrestricted = newValue;
-                config?.Save();
-            }));
+        .TextCentered(Strings.Settings, 18)
+        .Spacer(2.0f)
+        .Separator()
+        .Spacer(6.0f)
+        .CheckboxRow(Strings.ClearSelectedDuties_DisableWhenUnrestricted, config?.DisableWhenUnrestricted ?? true, newValue => {
+            config?.DisableWhenUnrestricted = newValue;
+            config?.Save();
+        });
 
     private unsafe void OnContentsFinderSetup(AddonEvent type, AddonArgs args) {
         if (config is null) return;

@@ -1138,7 +1138,7 @@ This game modification fixes it by always triggering the normal mouse click in a
     <value>Dead or Alive Mode</value>
   </data>
   <data name="ResourceBarPercentages_ShowDecimalsBelowHundred" xml:space="preserve">
-    <value>Show Decimals Only While Below 100%</value>
+    <value>Dezimalstellen nur unter 100 % anzeigen</value>
   </data>
   <data name="ResourceBarPercentages_ShowOnParameterWidget" xml:space="preserve">
     <value>Show on Parameter Widget</value>

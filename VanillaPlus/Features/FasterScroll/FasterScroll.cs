@@ -46,15 +46,14 @@ public class FasterScroll : GameModification {
 
     public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
         .Spacer(10.0f)
-        .VerticalList(listBuilder => listBuilder
-            .TextCentered(Strings.Settings, 18)
-            .Spacer(2.0f)
-            .Separator()
-            .Spacer(6.0f)
-            .FloatSliderRow(Strings.FasterScroll_LabelSpeedMultiplier, config?.SpeedMultiplier ?? 3.0f, 0.5f, 4.0f, newValue => {
-                config?.SpeedMultiplier = newValue;
-                config?.Save();
-            }, configureSlider: slider => slider.Step = 0.1f));
+        .TextCentered(Strings.Settings, 18)
+        .Spacer(2.0f)
+        .Separator()
+        .Spacer(6.0f)
+        .FloatSliderRow(Strings.FasterScroll_LabelSpeedMultiplier, config?.SpeedMultiplier ?? 3.0f, 0.5f, 4.0f, newValue => {
+            config?.SpeedMultiplier = newValue;
+            config?.Save();
+        }, configureSlider: slider => slider.Step = 0.1f);
 
     private unsafe void AtkComponentScrollBarReceiveEvent(AtkComponentScrollBar* thisPtr, AtkEventType type, int param, AtkEvent* eventPointer, AtkEventData* dataPointer) {
         try {

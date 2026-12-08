@@ -1138,7 +1138,7 @@ Cette modification corrige cela en déclenchant toujours le clic normal en plus 
     <value>Mode Mort ou Vif</value>
   </data>
   <data name="ResourceBarPercentages_ShowDecimalsBelowHundred" xml:space="preserve">
-    <value>Afficher les Décimales Seulement en Dessous de 100%</value>
+    <value>Afficher les décimales uniquement sous 100 %</value>
   </data>
   <data name="ResourceBarPercentages_ShowOnParameterWidget" xml:space="preserve">
     <value>Afficher sur le Widget de Paramètres</value>

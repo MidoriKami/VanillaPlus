@@ -47,17 +47,16 @@ public class BiggerConfigWindows : GameModification {
 
     public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
         .Spacer(10.0f)
-        .VerticalList(listBuilder => listBuilder
-            .TextCentered(Strings.BiggerConfigWindows_CategoryGeneral, 18)
-            .Spacer(2.0f)
-            .Separator()
-            .Spacer(6.0f)
-            .InputIntRow(Strings.BiggerConfigWindows_SystemConfigAdditionalSize, (int)(config?.SystemConfigAdditionalHeight ?? 350.0f), 0, 4000, newValue => {
-                config?.SystemConfigAdditionalHeight = newValue;
-                config?.Save();
-            }, configureInput: input => input.Step = 5)
-            .InputIntRow(Strings.BiggerConfigWindows_CharacterConfigAdditionalSize, (int)(config?.CharacterConfigAdditionalHeight ?? 350.0f), 0, 4000, newValue => {
-                config?.CharacterConfigAdditionalHeight = newValue;
-                config?.Save();
-            }, configureInput: input => input.Step = 5));
+        .TextCentered(Strings.BiggerConfigWindows_CategoryGeneral, 18)
+        .Spacer(2.0f)
+        .Separator()
+        .Spacer(6.0f)
+        .InputIntRow(Strings.BiggerConfigWindows_SystemConfigAdditionalSize, (int)(config?.SystemConfigAdditionalHeight ?? 350.0f), 0, 4000, newValue => {
+            config?.SystemConfigAdditionalHeight = newValue;
+            config?.Save();
+        }, configureInput: input => input.Step = 5)
+        .InputIntRow(Strings.BiggerConfigWindows_CharacterConfigAdditionalSize, (int)(config?.CharacterConfigAdditionalHeight ?? 350.0f), 0, 4000, newValue => {
+            config?.CharacterConfigAdditionalHeight = newValue;
+            config?.Save();
+        }, configureInput: input => input.Step = 5);
 }

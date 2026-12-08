@@ -43,15 +43,14 @@ public class FadeLootButton : GameModification {
 
     public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
         .Spacer(10.0f)
-        .VerticalList(listBuilder => listBuilder
-            .TextCentered(Strings.FadeLootButton_CategoryStyleSettings, 18)
-            .Spacer(2.0f)
-            .Separator()
-            .Spacer(6.0f)
-            .FloatSliderRow(Strings.FadeLootButton_LabelFadePercentage, config?.FadePercent ?? 0.5f, 0.0f, 1.0f, newValue => {
-                config?.FadePercent = newValue;
-                config?.Save();
-            }, configureSlider: slider => slider.Step = 0.05f));
+        .TextCentered(Strings.FadeLootButton_CategoryStyleSettings, 18)
+        .Spacer(2.0f)
+        .Separator()
+        .Spacer(6.0f)
+        .FloatSliderRow(Strings.FadeLootButton_LabelFadePercentage, config?.FadePercent ?? 0.5f, 0.0f, 1.0f, newValue => {
+            config?.FadePercent = newValue;
+            config?.Save();
+        }, configureSlider: slider => slider.Step = 0.05f);
 
     private unsafe void UpdateNotificationLoot(AtkUnitBase* addon) {
         if (config is null) return;

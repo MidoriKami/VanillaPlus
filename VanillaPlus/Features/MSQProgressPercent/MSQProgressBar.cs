@@ -75,23 +75,22 @@ public class MSQProgressBar : GameModification {
 
     public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
         .Spacer(10.0f)
-        .VerticalList(listBuilder => listBuilder
-            .TextCentered(Strings.MSQProgressBar_CategoryGeneral, 18)
-            .Spacer(2.0f)
-            .Separator()
-            .Spacer(6.0f)
-            .ComboRow(Strings.MSQProgressBar_LabelMode, [MSQProgressBarMode.EntireGame, MSQProgressBarMode.Expansion], config?.Mode ?? MSQProgressBarMode.Expansion, newValue => {
-                config?.Mode = newValue;
-                config?.Save();
-            }, value => value switch {
-                MSQProgressBarMode.EntireGame => Strings.MSQProgressBar_ModeEntireGame,
-                MSQProgressBarMode.Expansion => Strings.MSQProgressBar_ModeExpansion,
-                _ => string.Empty,
-            })
-            .ColorEditRow(Strings.MSQProgressBar_LabelBarColor, config?.BarColor ?? KnownColor.White.Vector(), KnownColor.White, newValue => {
-                config?.BarColor = newValue;
-                config?.Save();
-            }));
+        .TextCentered(Strings.MSQProgressBar_CategoryGeneral, 18)
+        .Spacer(2.0f)
+        .Separator()
+        .Spacer(6.0f)
+        .ComboRow(Strings.MSQProgressBar_LabelMode, [MSQProgressBarMode.EntireGame, MSQProgressBarMode.Expansion], config?.Mode ?? MSQProgressBarMode.Expansion, newValue => {
+            config?.Mode = newValue;
+            config?.Save();
+        }, value => value switch {
+            MSQProgressBarMode.EntireGame => Strings.MSQProgressBar_ModeEntireGame,
+            MSQProgressBarMode.Expansion => Strings.MSQProgressBar_ModeExpansion,
+            _ => string.Empty,
+        })
+        .ColorEditRow(Strings.MSQProgressBar_LabelBarColor, config?.BarColor ?? KnownColor.White.Vector(), KnownColor.White, newValue => {
+            config?.BarColor = newValue;
+            config?.Save();
+        });
 
     private unsafe void ScenarioTreeSetup(AtkUnitBase* addon) {
         var targetPositioningNode = addon->GetNodeById<AtkComponentNode>(13);

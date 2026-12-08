@@ -4718,7 +4718,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///     Looks up a localized string similar to Show Decimals Only While Below 100%.
+        ///     Looks up a localized string similar to Show Decimals Only Below 100%.
         /// </summary>
         internal static string ResourceBarPercentages_ShowDecimalsBelowHundred {
             get {

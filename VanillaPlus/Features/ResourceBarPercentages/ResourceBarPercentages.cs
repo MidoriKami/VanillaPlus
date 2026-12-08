@@ -1,15 +1,15 @@
 using System.Globalization;
-using System.Numerics;
 using System.Threading.Tasks;
 using Dalamud.Game.Addon.Lifecycle;
 using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
 using Dalamud.Game.ClientState.Objects.SubKinds;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.UI;
+using KamiToolKit.Controls.Builders;
+using KamiToolKit.Core.Enums;
 using Lumina.Excel.Sheets;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
-using VanillaPlus.Native.Addons;
 
 namespace VanillaPlus.Features.ResourceBarPercentages;
 
@@ -24,51 +24,14 @@ public class ResourceBarPercentages : GameModification {
     };
 
     private ResourceBarPercentagesConfig? config;
-    private ConfigAddon? configWindow;
 
     private const short MpDisabledXOffset = -17;
     private const short MpEnabledXOffset = 4;
+    private static readonly float[] ConfigRowRatios = [0.66f, 0.34f];
 
     public override async Task OnEnableAsync() {
         config = await ResourceBarPercentagesConfig.Load();
         config.OnSave += OnConfigChanged;
-
-        configWindow = new ConfigAddon {
-            Size = new Vector2(400.0f, 300.0f),
-            InternalName = "ResourcePercentageConfig",
-            Title = Strings.ResourceBarPercentages_ConfigTitle,
-            Config = config,
-        };
-
-        configWindow.AddCategory(Strings.ResourceBarPercentages_CategoryPartyList)
-            .AddCheckbox(Strings.ResourceBarPercentages_ShowOnPartyList, nameof(config.PartyListEnabled))
-            .AddIndent()
-            .AddCheckbox(Strings.ResourceBarPercentages_ApplyToPlayer, nameof(config.PartyListSelf))
-            .AddCheckbox(Strings.ResourceBarPercentages_ApplyToPartyMembers, nameof(config.PartyListMembers))
-            .AddCheckbox(Strings.ResourceBarPercentages_ChangeHp, nameof(config.PartyListHpEnabled))
-            .AddCheckbox(Strings.ResourceBarPercentages_ChangeMp, nameof(config.PartyListMpEnabled))
-            .AddCheckbox(Strings.ResourceBarPercentages_ChangeGp, nameof(config.PartyListGpEnabled))
-            .AddCheckbox(Strings.ResourceBarPercentages_ChangeCp, nameof(config.PartyListCpEnabled));
-
-        configWindow.AddCategory(Strings.ResourceBarPercentages_CategoryParameterWidget)
-            .AddCheckbox(Strings.ResourceBarPercentages_ShowOnParameterWidget, nameof(config.ParameterWidgetEnabled))
-            .AddIndent()
-            .AddCheckbox(Strings.ResourceBarPercentages_ChangeHp, nameof(config.ParameterHpEnabled))
-            .AddCheckbox(Strings.ResourceBarPercentages_ChangeMp, nameof(config.ParameterMpEnabled))
-            .AddCheckbox(Strings.ResourceBarPercentages_ChangeGp, nameof(config.ParameterGpEnabled))
-            .AddCheckbox(Strings.ResourceBarPercentages_ChangeCp, nameof(config.ParameterCpEnabled));
-
-        configWindow.AddCategory(Strings.ResourceBarPercentages_CategoryExtra)
-            .AddCheckbox(Strings.ResourceBarPercentages_DeadOrAliveMode, nameof(config.DeadOrAliveModeEnabled));
-
-        configWindow.AddCategory(Strings.ResourceBarPercentages_CategoryPercentageSign)
-            .AddCheckbox(Strings.ResourceBarPercentages_ShowPercentageSign, nameof(config.PercentageSignEnabled));
-
-        configWindow.AddCategory(Strings.ResourceBarPercentages_CategoryPercentageFormat)
-            .AddIntSlider(Strings.ResourceBarPercentages_DecimalPlaces, 0, 2, nameof(config.DecimalPlaces))
-            .AddCheckbox(Strings.ResourceBarPercentages_ShowDecimalsBelowHundred, nameof(config.ShowDecimalsBelowHundredOnly));
-
-        OpenConfigAction = configWindow.Toggle;
 
         IAddonLifecycle.Get().RegisterListener(AddonEvent.PostDraw, "_ParameterWidget", OnParameterDraw);
         IAddonLifecycle.Get().RegisterListener(AddonEvent.PostRequestedUpdate, "_ParameterWidget", OnParameterDraw);
@@ -85,11 +48,105 @@ public class ResourceBarPercentages : GameModification {
             OnPartyListDisable();
         });
 
-        await configWindow.DisposeAsyncSafe();
-        configWindow = null;
-
         config = null;
     }
+
+    public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
+        .Spacer(10.0f)
+        .RatioSplit([0.45f, 0.55f], configure => configure.LayoutFill = LayoutFill.Both,
+            leftSplit => leftSplit.VerticalList(BuildLeftSection),
+            rightSplit => rightSplit.VerticalList(BuildRightSection));
+
+    private void BuildLeftSection(NodeBuilder listBuilder) => listBuilder
+        .TextCentered(Strings.ResourceBarPercentages_CategoryPartyList, 18)
+        .Spacer(2.0f)
+        .Separator()
+        .Spacer(6.0f)
+        .CheckboxRow(Strings.ResourceBarPercentages_ShowOnPartyList, config?.PartyListEnabled ?? true, newValue => {
+            config?.PartyListEnabled = newValue;
+            config?.Save();
+        }, ratios: ConfigRowRatios)
+        .CheckboxRow(Strings.ResourceBarPercentages_ApplyToPlayer, config?.PartyListSelf ?? true, newValue => {
+            config?.PartyListSelf = newValue;
+            config?.Save();
+        }, ratios: ConfigRowRatios)
+        .CheckboxRow(Strings.ResourceBarPercentages_ApplyToPartyMembers, config?.PartyListMembers ?? true, newValue => {
+            config?.PartyListMembers = newValue;
+            config?.Save();
+        }, ratios: ConfigRowRatios)
+        .CheckboxRow(Strings.ResourceBarPercentages_ChangeHp, config?.PartyListHpEnabled ?? true, newValue => {
+            config?.PartyListHpEnabled = newValue;
+            config?.Save();
+        }, ratios: ConfigRowRatios)
+        .CheckboxRow(Strings.ResourceBarPercentages_ChangeMp, config?.PartyListMpEnabled ?? true, newValue => {
+            config?.PartyListMpEnabled = newValue;
+            config?.Save();
+        }, ratios: ConfigRowRatios)
+        .CheckboxRow(Strings.ResourceBarPercentages_ChangeGp, config?.PartyListGpEnabled ?? true, newValue => {
+            config?.PartyListGpEnabled = newValue;
+            config?.Save();
+        }, ratios: ConfigRowRatios)
+        .CheckboxRow(Strings.ResourceBarPercentages_ChangeCp, config?.PartyListCpEnabled ?? true, newValue => {
+            config?.PartyListCpEnabled = newValue;
+            config?.Save();
+        }, ratios: ConfigRowRatios)
+        .Spacer(10.0f)
+        .TextCentered(Strings.ResourceBarPercentages_CategoryExtra, 18)
+        .Spacer(2.0f)
+        .Separator()
+        .Spacer(6.0f)
+        .CheckboxRow(Strings.ResourceBarPercentages_DeadOrAliveMode, config?.DeadOrAliveModeEnabled ?? false, newValue => {
+            config?.DeadOrAliveModeEnabled = newValue;
+            config?.Save();
+        }, ratios: ConfigRowRatios);
+
+    private void BuildRightSection(NodeBuilder listBuilder) => listBuilder
+        .TextCentered(Strings.ResourceBarPercentages_CategoryParameterWidget, 18)
+        .Spacer(2.0f)
+        .Separator()
+        .Spacer(6.0f)
+        .CheckboxRow(Strings.ResourceBarPercentages_ShowOnParameterWidget, config?.ParameterWidgetEnabled ?? true, newValue => {
+            config?.ParameterWidgetEnabled = newValue;
+            config?.Save();
+        }, ratios: ConfigRowRatios)
+        .CheckboxRow(Strings.ResourceBarPercentages_ChangeHp, config?.ParameterHpEnabled ?? true, newValue => {
+            config?.ParameterHpEnabled = newValue;
+            config?.Save();
+        }, ratios: ConfigRowRatios)
+        .CheckboxRow(Strings.ResourceBarPercentages_ChangeMp, config?.ParameterMpEnabled ?? true, newValue => {
+            config?.ParameterMpEnabled = newValue;
+            config?.Save();
+        }, ratios: ConfigRowRatios)
+        .CheckboxRow(Strings.ResourceBarPercentages_ChangeGp, config?.ParameterGpEnabled ?? true, newValue => {
+            config?.ParameterGpEnabled = newValue;
+            config?.Save();
+        }, ratios: ConfigRowRatios)
+        .CheckboxRow(Strings.ResourceBarPercentages_ChangeCp, config?.ParameterCpEnabled ?? true, newValue => {
+            config?.ParameterCpEnabled = newValue;
+            config?.Save();
+        }, ratios: ConfigRowRatios)
+        .Spacer(10.0f)
+        .TextCentered(Strings.ResourceBarPercentages_CategoryPercentageSign, 18)
+        .Spacer(2.0f)
+        .Separator()
+        .Spacer(6.0f)
+        .CheckboxRow(Strings.ResourceBarPercentages_ShowPercentageSign, config?.PercentageSignEnabled ?? true, newValue => {
+            config?.PercentageSignEnabled = newValue;
+            config?.Save();
+        }, ratios: ConfigRowRatios)
+        .Spacer(10.0f)
+        .TextCentered(Strings.ResourceBarPercentages_CategoryPercentageFormat, 18)
+        .Spacer(2.0f)
+        .Separator()
+        .Spacer(6.0f)
+        .IntSliderRow(Strings.ResourceBarPercentages_DecimalPlaces, config?.DecimalPlaces ?? 0, 0, 2, newValue => {
+            config?.DecimalPlaces = newValue;
+            config?.Save();
+        }, ratios: ConfigRowRatios)
+        .CheckboxRow(Strings.ResourceBarPercentages_ShowDecimalsBelowHundred, config?.ShowDecimalsBelowHundredOnly ?? false, newValue => {
+            config?.ShowDecimalsBelowHundredOnly = newValue;
+            config?.Save();
+        }, ratios: ConfigRowRatios);
 
     private void OnConfigChanged() {
         if (config is null) return;

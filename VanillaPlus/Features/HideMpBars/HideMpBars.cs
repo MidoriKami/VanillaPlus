@@ -67,21 +67,20 @@ public class HideMpBars : GameModification {
 
     public override unsafe void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
         .Spacer(10.0f)
-        .VerticalList(listBuilder => listBuilder
-            .TextCentered(Strings.Settings, 18)
-            .Spacer(2.0f)
-            .Separator()
-            .Spacer(6.0f)
-            .CheckboxRow(Strings.HideMpBars_LabelHidePartyList, config?.HidePartyList ?? true, newValue => {
-                config?.HidePartyList = newValue;
-                config?.Save();
-                ResetPartyList();
-            })
-            .CheckboxRow(Strings.HideMpBars_LabelHideParameterWidget, config?.HideParamWidget ?? false, newValue => {
-                config?.HideParamWidget = newValue;
-                config?.Save();
-                ResetParamWidget();
-            }));
+        .TextCentered(Strings.Settings, 18)
+        .Spacer(2.0f)
+        .Separator()
+        .Spacer(6.0f)
+        .CheckboxRow(Strings.HideMpBars_LabelHidePartyList, config?.HidePartyList ?? true, newValue => {
+            config?.HidePartyList = newValue;
+            config?.Save();
+            ResetPartyList();
+        })
+        .CheckboxRow(Strings.HideMpBars_LabelHideParameterWidget, config?.HideParamWidget ?? false, newValue => {
+            config?.HideParamWidget = newValue;
+            config?.Save();
+            ResetParamWidget();
+        });
 
     private unsafe void UpdatePartyList(AddonPartyList* addon) {
         if (IClientState.Get().IsPvP) return;

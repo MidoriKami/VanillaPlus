@@ -57,19 +57,18 @@ public class EnhancedLootWindow : GameModification {
 
     public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
         .Spacer(10.0f)
-        .VerticalList(listBuilder => listBuilder
-            .TextCentered(Strings.Settings, 18)
-            .Spacer(2.0f)
-            .Separator()
-            .Spacer(6.0f)
-            .CheckboxRow(Strings.EnhancedLootWindow_LabelMarkUnobtainable, config?.MarkUnobtainableItems ?? true, newValue => {
-                config?.MarkUnobtainableItems = newValue;
-                config?.Save();
-            })
-            .CheckboxRow(Strings.EnhancedLootWindow_LabelMarkAlreadyObtained, config?.MarkAlreadyObtainedItems ?? true, newValue => {
-                config?.MarkAlreadyObtainedItems = newValue;
-                config?.Save();
-            }));
+        .TextCentered(Strings.Settings, 18)
+        .Spacer(2.0f)
+        .Separator()
+        .Spacer(6.0f)
+        .CheckboxRow(Strings.EnhancedLootWindow_LabelMarkUnobtainable, config?.MarkUnobtainableItems ?? true, newValue => {
+            config?.MarkUnobtainableItems = newValue;
+            config?.Save();
+        })
+        .CheckboxRow(Strings.EnhancedLootWindow_LabelMarkAlreadyObtained, config?.MarkAlreadyObtainedItems ?? true, newValue => {
+            config?.MarkAlreadyObtainedItems = newValue;
+            config?.Save();
+        });
 
     private unsafe void RefreshNeedGreed(AddonNeedGreed* addon) {
         foreach (var attachedNode in attachedNodes ?? []) {
