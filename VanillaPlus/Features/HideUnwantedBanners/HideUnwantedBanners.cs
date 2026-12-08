@@ -1,14 +1,14 @@
 ﻿using System;
 using System.Linq;
-using System.Numerics;
 using System.Threading.Tasks;
 using Dalamud.Hooking;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
+using KamiToolKit.Controls.Builders;
+using KamiToolKit.UI.Nodes.Layout;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
-using VanillaPlus.Features.HideUnwantedBanners.Addons;
 
 namespace VanillaPlus.Features.HideUnwantedBanners;
 
@@ -24,18 +24,10 @@ public class HideUnwantedBanners : GameModification {
     private Hook<AddonImage.Delegates.SetImage>? setImageTextureHook;
 
     private HideUnwantedBannersConfig? config;
-    private HideUnwantedBannersAddon? configWindow;
+    private ListNode<BannerConfig, BannerConfigListItemNode>? bannerListNode;
 
     public override async Task OnEnableAsync() {
         config = await HideUnwantedBannersConfig.Load();
-
-        configWindow = new HideUnwantedBannersAddon(config) {
-            InternalName = "BannersConfig",
-            Title = Strings.HideUnwantedBanners_ConfigTitle,
-            Size = new Vector2(550.0f, 650.0f),
-        };
-
-        OpenConfigAction = configWindow.Toggle;
 
         unsafe {
             setImageTextureHook = IGameInteropProvider.Get().HookFromAddress<AddonImage.Delegates.SetImage>(AddonImage.Addresses.SetImage.Value, OnSetImageTexture);
@@ -45,14 +37,21 @@ public class HideUnwantedBanners : GameModification {
     }
 
     public override async Task OnDisableAsync() {
-        await configWindow.DisposeAsyncSafe();
-        configWindow = null;
-
         await setImageTextureHook.DisposeAsync();
         setImageTextureHook = null;
 
+        config?.Save();
         config = null;
     }
+
+    public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
+        .Spacer(10.0f)
+        .List(config?.BannerSettings ?? [], out bannerListNode, node => {
+            node.NodeReferenceData = config;
+        });
+
+    public override void UpdateConfigUi()
+        => bannerListNode?.Update();
 
     private unsafe void OnSetImageTexture(AddonImage* addon, int bannerId, IconSubFolder language, int soundEffectId) {
         try {

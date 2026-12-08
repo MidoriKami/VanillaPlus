@@ -4,7 +4,6 @@ using Dalamud.Game.Command;
 using Dalamud.Plugin.Services;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
-using VanillaPlus.Features.ListInventory.Addons;
 using VanillaPlus.Native.Addons;
 
 namespace VanillaPlus.Features.ListInventory;

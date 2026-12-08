@@ -38,6 +38,12 @@ public class ModificationBrowserAddon : NativeAddon {
         ).AttachNode(this);
     }
 
+    protected override unsafe void OnUpdate(AtkUnitBase* addon) {
+        base.OnUpdate(addon);
+
+        moduleInfoNode?.UpdateConfigUi();
+    }
+
     protected override void OnPostTextSetup() {
         base.OnPostTextSetup();
 

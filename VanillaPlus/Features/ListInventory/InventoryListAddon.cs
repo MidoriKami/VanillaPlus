@@ -4,14 +4,13 @@ using Dalamud.Game.Gui;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Core.Primitives;
-using Lumina.Text.ReadOnly;
-using VanillaPlus.Classes;
-using VanillaPlus.Features.ListInventory.Nodes;
-using VanillaPlus.Utilities;
 using KamiToolKit.UI.Nodes.Components;
 using KamiToolKit.UI.Nodes.Layout;
+using Lumina.Text.ReadOnly;
+using VanillaPlus.Classes;
+using VanillaPlus.Utilities;
 
-namespace VanillaPlus.Features.ListInventory.Addons;
+namespace VanillaPlus.Features.ListInventory;
 
 public class InventoryListAddon : NativeAddon {
 

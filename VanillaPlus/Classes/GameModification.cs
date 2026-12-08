@@ -23,6 +23,11 @@ public abstract class GameModification {
     public virtual void BuildConfigUi(NodeBuilder nodeBuilder) { }
 
     /// <summary>
+    /// Overridable function called each frame while the modification browser is open.
+    /// </summary>
+    public virtual void UpdateConfigUi() { }
+
+    /// <summary>
     /// Function is called when the config ui is unloaded.
     /// </summary>
     /// <remarks>

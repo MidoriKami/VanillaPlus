@@ -47,11 +47,11 @@ public class InstancedWaymarks : GameModification {
             AutoSelectAll = true,
         };
 
-        await IFramework.Get().Run(() => {
-            IClientState.Get().TerritoryChanged += OnTerritoryChanged;
-            IContextMenu.Get().OnMenuOpened += OnMenuOpened;
-            IAddonLifecycle.Get().RegisterListener(AddonEvent.PreDraw, "FieldMarker", OnFieldMarkerDraw);
+        IClientState.Get().TerritoryChanged += OnTerritoryChanged;
+        IContextMenu.Get().OnMenuOpened += OnMenuOpened;
+        IAddonLifecycle.Get().RegisterListener(AddonEvent.PreDraw, "FieldMarker", OnFieldMarkerDraw);
 
+        await IFramework.Get().Run(() => {
             SaveWaymarks(0);
 
             unsafe {
@@ -65,10 +65,11 @@ public class InstancedWaymarks : GameModification {
     }
 
     public override async Task OnDisableAsync() {
+        IAddonLifecycle.Get().UnregisterListener(OnFieldMarkerDraw);
+        IClientState.Get().TerritoryChanged -= OnTerritoryChanged;
+        IContextMenu.Get().OnMenuOpened -= OnMenuOpened;
+
         await IFramework.Get().Run(() => {
-            IAddonLifecycle.Get().UnregisterListener(OnFieldMarkerDraw);
-            IClientState.Get().TerritoryChanged -= OnTerritoryChanged;
-            IContextMenu.Get().OnMenuOpened -= OnMenuOpened;
             LoadWaymarks(0);
         });
 

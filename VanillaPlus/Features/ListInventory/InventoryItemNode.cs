@@ -2,14 +2,14 @@
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Data;
 using KamiToolKit.Core.Interfaces;
+using KamiToolKit.Data;
+using KamiToolKit.UI.Nodes;
 using Lumina.Excel.Sheets;
 using VanillaPlus.Classes;
 using VanillaPlus.Native.Nodes;
-using KamiToolKit.UI.Nodes;
 
-namespace VanillaPlus.Features.ListInventory.Nodes;
+namespace VanillaPlus.Features.ListInventory;
 
 public class InventoryItemNode : ListItemNode<ItemStack>, IListItemNode {
     public static float ItemHeight => 32.0f;

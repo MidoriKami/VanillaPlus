@@ -3,7 +3,7 @@ using KamiToolKit.Core.Interfaces;
 using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Nodes.Components;
 
-namespace VanillaPlus.Features.HideUnwantedBanners.Nodes;
+namespace VanillaPlus.Features.HideUnwantedBanners;
 
 public class BannerConfigListItemNode : ListItemNode<BannerConfig>, IListItemNode {
 
@@ -15,7 +15,10 @@ public class BannerConfigListItemNode : ListItemNode<BannerConfig>, IListItemNod
 
     public BannerConfigListItemNode() {
         checkboxNode = new CheckboxNode {
-            OnChecked = newValue => ItemData?.IsSuppressed = newValue,
+            OnChecked = newValue => {
+                ItemData?.IsSuppressed = newValue;
+                SaveConfig();
+            },
         };
         checkboxNode.AttachNode(this);
 
@@ -29,7 +32,8 @@ public class BannerConfigListItemNode : ListItemNode<BannerConfig>, IListItemNod
             if (ItemData is null) return;
 
             ItemData.IsSuppressed = !ItemData.IsSuppressed;
-            checkboxNode.IsChecked = ItemData.IsSuppressed;
+            checkboxNode.SetValueSilent(ItemData.IsSuppressed);
+            SaveConfig();
 
             IsSelected = false;
             IsHovered = true;
@@ -78,4 +82,7 @@ public class BannerConfigListItemNode : ListItemNode<BannerConfig>, IListItemNod
             textureResized = true;
         }
     }
+
+    private void SaveConfig()
+        => (ReferenceData as HideUnwantedBannersConfig)?.Save();
 }

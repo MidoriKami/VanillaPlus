@@ -86,6 +86,9 @@ public class ModuleInfoNode : ResNode, ILayoutFiller {
         moduleInformationNode?.UpdateModificationState(modification);
     }
 
+    public void UpdateConfigUi()
+        => modification?.Modification.UpdateConfigUi();
+
     private void BuildTabs(TabbedContentBuilder tabBar) {
         if (modification is null) return;
 
