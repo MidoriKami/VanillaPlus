@@ -83,11 +83,10 @@ public class ClockOverlay : GameModification {
                 config?.TextOutlineColor = newValue;
                 config?.Save();
             })
-            .Row(Strings.ClockOverlay_LabelFontSize, sliderBuilder => sliderBuilder
-                .IntSlider(config?.FontSize ?? 20, 8, 32, newValue => {
-                    config?.FontSize = newValue;
-                    config?.Save();
-                }))
+            .IntSliderRow(Strings.ClockOverlay_LabelFontSize, config?.FontSize ?? 20, 8, 32, newValue => {
+                config?.FontSize = newValue;
+                config?.Save();
+            })
             .ComboRow(Strings.ClockOverlay_LabelFont, [.. Enum.GetValues<FontType>().Distinct()], config?.FontType ?? FontType.Axis, newValue => {
                 config?.FontType = newValue;
                 config?.Save();

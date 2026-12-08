@@ -128,11 +128,10 @@ public class CurrencyWarning : GameModification {
                     selectedSetting?.Mode = newValue;
                     config?.Save();
                 }, mode => mode.Description, out warningModeDropdown)
-                .Row("Limit", rowBuilder => rowBuilder
-                    .InputInt(0, 0, int.MaxValue, newValue => {
-                        selectedSetting?.Limit = newValue;
-                        config?.Save();
-                    }, out limitInput)),
+                .InputIntRow("Limit", 0, 0, int.MaxValue, newValue => {
+                    selectedSetting?.Limit = newValue;
+                    config?.Save();
+                }, out limitInput),
             out selectedItemConfig, configure => configure.IsVisible = false));
 
     private void BuildListSection(NodeBuilder leftSplit) => leftSplit
@@ -192,10 +191,10 @@ public class CurrencyWarning : GameModification {
             config?.HideInDuties = newValue;
             config?.Save();
         })
-        .Row(Strings.CurrencyWarning_IconScale, rowBuilder => rowBuilder.FloatSlider(config?.Scale ?? 1.0f, 0.25f, 4.0f, newValue => {
+        .FloatSliderRow(Strings.CurrencyWarning_IconScale, config?.Scale ?? 1.0f, 0.25f, 4.0f, newValue => {
             config?.Scale = newValue;
             config?.Save();
-        })));
+        }));
 
     private void OnItemSelected(Item item) {
         selectedSetting = config?.WarningSettings.FirstOrDefault(setting => setting.ItemId == item.RowId);

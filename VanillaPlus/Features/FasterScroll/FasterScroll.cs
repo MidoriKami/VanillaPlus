@@ -51,11 +51,10 @@ public class FasterScroll : GameModification {
             .Spacer(2.0f)
             .Separator()
             .Spacer(6.0f)
-            .Row(Strings.FasterScroll_LabelSpeedMultiplier, sliderBuilder => sliderBuilder
-                .FloatSlider(config?.SpeedMultiplier ?? 3.0f, 0.5f, 4.0f, newValue => {
-                    config?.SpeedMultiplier = newValue;
-                    config?.Save();
-                }, slider => slider.Step = 0.1f)));
+            .FloatSliderRow(Strings.FasterScroll_LabelSpeedMultiplier, config?.SpeedMultiplier ?? 3.0f, 0.5f, 4.0f, newValue => {
+                config?.SpeedMultiplier = newValue;
+                config?.Save();
+            }, configureSlider: slider => slider.Step = 0.1f));
 
     private unsafe void AtkComponentScrollBarReceiveEvent(AtkComponentScrollBar* thisPtr, AtkEventType type, int param, AtkEvent* eventPointer, AtkEventData* dataPointer) {
         try {

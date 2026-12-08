@@ -126,20 +126,18 @@ public class CurrencyOverlay : GameModification {
                     selectedConfig?.EnableLowLimit = newValue;
                     config?.Save();
                 }, out enableLowLimit)
-                .Row(Strings.CurrencyWarning_TooltipBelowLimit, row => row
-                    .InputInt(0, 0, 9999, newValue => {
-                        selectedConfig?.LowLimit = newValue;
-                        config?.Save();
-                    }, out lowLimitValue))
+                .InputIntRow(Strings.CurrencyWarning_TooltipBelowLimit, 0, 0, 9999, newValue => {
+                    selectedConfig?.LowLimit = newValue;
+                    config?.Save();
+                }, out lowLimitValue)
                 .CheckboxRow(Strings.CurrencyOverlay_LabelWarnAboveLimit, false, newValue => {
                     selectedConfig?.EnableHighLimit = newValue;
                     config?.Save();
                 }, out enableHighLimit)
-                .Row(Strings.CurrencyWarning_TooltipAboveLimit, row => row
-                    .InputInt(0, 0, 9999, newValue => {
-                        selectedConfig?.HighLimit = newValue;
-                        config?.Save();
-                    }, out highLimitValue))
+                .InputIntRow(Strings.CurrencyWarning_TooltipAboveLimit, 0, 0, 9999, newValue => {
+                    selectedConfig?.HighLimit = newValue;
+                    config?.Save();
+                }, out highLimitValue)
                 .Spacer(10.0f)
                 .TextCentered("Layout", 16)
                 .Separator()
@@ -155,11 +153,10 @@ public class CurrencyOverlay : GameModification {
                 .CheckboxRow(Strings.CurrencyOverlay_LabelEnableMoving, false, newValue => {
                     selectedConfig?.IsNodeMoveable = newValue;
                 }, out enableMoving)
-                .Row(Strings.CurrencyOverlay_LabelScale, row => row
-                    .FloatSlider(0.0f, 0.5f, 5.0f, newValue => {
-                        selectedConfig?.Scale = newValue;
-                        config?.Save();
-                    }, out scaleSlider))
+                .FloatSliderRow(Strings.CurrencyOverlay_LabelScale, 0.0f, 0.5f, 5.0f, newValue => {
+                    selectedConfig?.Scale = newValue;
+                    config?.Save();
+                }, out scaleSlider)
                 .Spacer(10.0f)
                 .TextCentered("Appearance", 16)
                 .Separator()
@@ -168,11 +165,10 @@ public class CurrencyOverlay : GameModification {
                     selectedConfig?.FadeIfNoWarnings = newValue;
                     config?.Save();
                 }, out fadeWhenSatisfied)
-                .Row(Strings.CurrencyOverlay_LabelFadePercentage, row => row
-                    .FloatSlider(0.0f, 0.0f, 0.9f, newValue => {
-                        selectedConfig?.FadePercent = newValue;
-                        config?.Save();
-                    }, out fadePercent)), out configContainer, configure => configure.IsVisible = false
+                .FloatSliderRow(Strings.CurrencyOverlay_LabelFadePercentage, 0.0f, 0.0f, 0.9f, newValue => {
+                    selectedConfig?.FadePercent = newValue;
+                    config?.Save();
+                }, out fadePercent), out configContainer, configure => configure.IsVisible = false
                 ));
 
     public override void UnloadConfigUi() {

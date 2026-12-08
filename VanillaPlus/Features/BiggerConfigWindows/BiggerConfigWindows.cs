@@ -52,14 +52,12 @@ public class BiggerConfigWindows : GameModification {
             .Spacer(2.0f)
             .Separator()
             .Spacer(6.0f)
-            .Row(Strings.BiggerConfigWindows_SystemConfigAdditionalSize, inputBuilder => inputBuilder
-                .InputInt((int)(config?.SystemConfigAdditionalHeight ?? 350.0f), 0, 4000, newValue => {
-                    config?.SystemConfigAdditionalHeight = newValue;
-                    config?.Save();
-                }, input => input.Step = 5))
-            .Row(Strings.BiggerConfigWindows_CharacterConfigAdditionalSize, inputBuilder => inputBuilder
-                .InputInt((int)(config?.CharacterConfigAdditionalHeight ?? 350.0f), 0, 4000, newValue => {
-                    config?.CharacterConfigAdditionalHeight = newValue;
-                    config?.Save();
-                }, input => input.Step = 5)));
+            .InputIntRow(Strings.BiggerConfigWindows_SystemConfigAdditionalSize, (int)(config?.SystemConfigAdditionalHeight ?? 350.0f), 0, 4000, newValue => {
+                config?.SystemConfigAdditionalHeight = newValue;
+                config?.Save();
+            }, configureInput: input => input.Step = 5)
+            .InputIntRow(Strings.BiggerConfigWindows_CharacterConfigAdditionalSize, (int)(config?.CharacterConfigAdditionalHeight ?? 350.0f), 0, 4000, newValue => {
+                config?.CharacterConfigAdditionalHeight = newValue;
+                config?.Save();
+            }, configureInput: input => input.Step = 5));
 }

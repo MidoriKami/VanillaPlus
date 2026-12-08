@@ -61,16 +61,14 @@ public class FadeUnavailableActions : GameModification {
             .Spacer(2.0f)
             .Separator()
             .Spacer(6.0f)
-            .Row(Strings.FadeUnavailableActions_LabelFadePercentage, sliderBuilder => sliderBuilder
-                .IntSlider(config?.FadePercentage ?? 70, 0, 90, newValue => {
-                    config?.FadePercentage = newValue;
-                    config?.Save();
-                }))
-            .Row(Strings.FadeUnavailableActions_LabelReddenPercentage, sliderBuilder => sliderBuilder
-                .IntSlider(config?.ReddenPercentage ?? 50, 5, 100, newValue => {
-                    config?.ReddenPercentage = newValue;
-                    config?.Save();
-                }))
+            .IntSliderRow(Strings.FadeUnavailableActions_LabelFadePercentage, config?.FadePercentage ?? 70, 0, 90, newValue => {
+                config?.FadePercentage = newValue;
+                config?.Save();
+            })
+            .IntSliderRow(Strings.FadeUnavailableActions_LabelReddenPercentage, config?.ReddenPercentage ?? 50, 5, 100, newValue => {
+                config?.ReddenPercentage = newValue;
+                config?.Save();
+            })
             .TextCentered(Strings.FadeUnavailableActions_CategoryFeatureToggles, 18)
             .Spacer(10.0f)
             .Separator()

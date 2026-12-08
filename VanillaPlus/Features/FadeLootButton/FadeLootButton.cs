@@ -48,11 +48,10 @@ public class FadeLootButton : GameModification {
             .Spacer(2.0f)
             .Separator()
             .Spacer(6.0f)
-            .Row(Strings.FadeLootButton_LabelFadePercentage, sliderBuilder => sliderBuilder
-                .FloatSlider(config?.FadePercent ?? 0.5f, 0.0f, 1.0f, newValue => {
-                    config?.FadePercent = newValue;
-                    config?.Save();
-                }, slider => slider.Step = 0.05f)));
+            .FloatSliderRow(Strings.FadeLootButton_LabelFadePercentage, config?.FadePercent ?? 0.5f, 0.0f, 1.0f, newValue => {
+                config?.FadePercent = newValue;
+                config?.Save();
+            }, configureSlider: slider => slider.Step = 0.05f));
 
     private unsafe void UpdateNotificationLoot(AtkUnitBase* addon) {
         if (config is null) return;
