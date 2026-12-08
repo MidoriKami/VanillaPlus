@@ -15,16 +15,15 @@ public class DisableAethernetCentering : GameModification {
         Authors = ["MidoriKami"],
     };
 
-    private unsafe delegate void SetPositionDelegate(Atk2DAreaMap* thisPtr, float x, float y);
-    private Hook<SetPositionDelegate>? setPositionHook;
+    private Hook<Atk2DAreaMap.Delegates.SetPosition>? setPositionHook;
 
     public override async Task OnEnableAsync() {
         unsafe {
-            // Pending being added to ClientStructs as Atk2DAreaMap->SetPosition(float, float);
-            setPositionHook = IGameInteropProvider.Get().HookFromSignature<SetPositionDelegate>(
-                "8B 41 ?? 89 41 ?? 8B 41 ?? 89 41 ?? F3 0F 11 49",
-                (_, _, _) => { }
-            );
+            setPositionHook = IGameInteropProvider.Get()
+                .HookFromAddress<Atk2DAreaMap.Delegates.SetPosition>(
+                    Atk2DAreaMap.MemberFunctionPointers.SetPosition,
+                    (_, _, _) => { }
+                );
         }
 
         await setPositionHook.EnableAsync();
