@@ -231,7 +231,7 @@ public class CurrencyOverlay : GameModification {
             if (currencyNodes is null) return;
             if (overlayController is null) return;
 
-            var searchResult = await CurrencySearchAddon.ShowAsync<CurrencySearchAddon>(CancellationToken);
+            var searchResult = await CurrencySearchAddon.ShowAsync(CancellationToken);
             if (searchResult is null) return;
             if (searchResult.Count is 0) return;
 

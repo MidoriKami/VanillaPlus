@@ -7,18 +7,26 @@ using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Core.Enums;
 using KamiToolKit.Services.Timelines;
+using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Overlays.UiOverlay;
 using VanillaPlus.Enums;
-using KamiToolKit.UI.Nodes;
+using VanillaPlus.Features.CurrencyWarning.Nodes;
 
-namespace VanillaPlus.Features.CurrencyWarning.Nodes;
+namespace VanillaPlus.Features.CurrencyWarning;
 
 public record WarningInfo(uint IconId, string Name, long Count, bool IsHigh, int Limit);
 
 public unsafe class CurrencyWarningOverlayNode : OverlayNode {
     public override OverlayLayer OverlayLayer => OverlayLayer.BehindUserInterface;
     private readonly IconImageNode iconNode;
-    public required CurrencyWarningConfig Config { get; init; }
+
+    public required CurrencyWarningConfig Config {
+        get;
+        init {
+            field = value;
+            Position = value.Position != Vector2.Zero ? value.Position : (Vector2)AtkStage.Instance()->ScreenSize / 2.0f;
+        }
+    }
 
     public bool IsHovered { get; private set; }
     public List<WarningInfo> ActiveWarnings { get; } = [];
