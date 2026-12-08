@@ -4,9 +4,9 @@ using Dalamud.Hooking;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game.Event;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
+using KamiToolKit.Controls.Builders;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
-using VanillaPlus.Native.Addons;
 using Task = System.Threading.Tasks.Task;
 
 namespace VanillaPlus.Features.ForcedCutsceneSounds;
@@ -33,42 +33,21 @@ public class ForcedCutsceneSounds : GameModification {
     private Dictionary<string, bool>? wasMuted;
 
     private ForcedCutsceneSoundsConfig? config;
-    private ConfigAddon? configWindow;
     private bool isRestoringSound;
 
     private Hook<EventSceneModuleTaskManager.Delegates.AddTask>? addTaskHook;
 
     public override async Task OnEnableAsync() {
-        unsafe {
-            addTaskHook = IGameInteropProvider.Get().HookFromAddress<EventSceneModuleTaskManager.Delegates.AddTask>(EventSceneModuleTaskManager.Addresses.AddTask.Value, OnTaskAdded);
-        }
-
         wasMuted = [];
-
         config = await ForcedCutsceneSoundsConfig.Load();
 
-        configWindow = new ConfigAddon {
-            InternalName = "ForcedCutsceneConfig",
-            Title = Strings.ForcedCutsceneSounds_ConfigTitle,
-            Config = config,
-        };
-
-        configWindow.AddCategory(Strings.ForcedCutsceneSounds_CategoryGeneral)
-            .AddCheckbox(Strings.ForcedCutsceneSounds_RestoreMuteState, nameof(config.Restore));
-
-        configWindow.AddCategory(Strings.Toggles)
-            .AddCheckbox(Strings.ForcedCutsceneSounds_UnmuteMaster, nameof(config.HandleMaster))
-            .AddCheckbox(Strings.ForcedCutsceneSounds_UnmuteBgm, nameof(config.HandleBgm))
-            .AddCheckbox(Strings.ForcedCutsceneSounds_UnmuteSe, nameof(config.HandleSe))
-            .AddCheckbox(Strings.ForcedCutsceneSounds_UnmuteVoice, nameof(config.HandleVoice))
-            .AddCheckbox(Strings.ForcedCutsceneSounds_UnmuteEnv, nameof(config.HandleEnv))
-            .AddCheckbox(Strings.ForcedCutsceneSounds_UnmuteSystem, nameof(config.HandleSystem))
-            .AddCheckbox(Strings.ForcedCutsceneSounds_UnmutePerform, nameof(config.HandlePerform));
-
-        configWindow.AddCategory(Strings.ForcedCutsceneSounds_CategorySpecial)
-            .AddCheckbox(Strings.ForcedCutsceneSounds_DisableMsq, nameof(config.DisableInMsqRoulette));
-
-        OpenConfigAction = configWindow.Toggle;
+        unsafe {
+            addTaskHook = IGameInteropProvider.Get()
+                .HookFromAddress<EventSceneModuleTaskManager.Delegates.AddTask>(
+                    EventSceneModuleTaskManager.Addresses.AddTask.Value,
+                    OnTaskAdded
+                );
+        }
 
         await addTaskHook.EnableAsync();
     }
@@ -77,12 +56,63 @@ public class ForcedCutsceneSounds : GameModification {
         await addTaskHook.DisposeAsync();
         addTaskHook = null;
 
-        await configWindow.DisposeAsyncSafe();
-        configWindow = null;
-
         config = null;
         wasMuted = null;
     }
+
+    public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
+        .Spacer(10.0f)
+        .VerticalList(listBuilder => listBuilder
+            .TextCentered(Strings.ForcedCutsceneSounds_CategoryGeneral, 18)
+            .Spacer(2.0f)
+            .Separator()
+            .Spacer(6.0f)
+            .CheckboxRow(Strings.ForcedCutsceneSounds_RestoreMuteState, config?.Restore ?? true, newValue => {
+                config?.Restore = newValue;
+                config?.Save();
+            })
+            .Spacer(10.0f)
+            .TextCentered(Strings.Toggles, 18)
+            .Spacer(2.0f)
+            .Separator()
+            .Spacer(6.0f)
+            .CheckboxRow(Strings.ForcedCutsceneSounds_UnmuteMaster, config?.HandleMaster ?? true, newValue => {
+                config?.HandleMaster = newValue;
+                config?.Save();
+            })
+            .CheckboxRow(Strings.ForcedCutsceneSounds_UnmuteBgm, config?.HandleBgm ?? true, newValue => {
+                config?.HandleBgm = newValue;
+                config?.Save();
+            })
+            .CheckboxRow(Strings.ForcedCutsceneSounds_UnmuteSe, config?.HandleSe ?? true, newValue => {
+                config?.HandleSe = newValue;
+                config?.Save();
+            })
+            .CheckboxRow(Strings.ForcedCutsceneSounds_UnmuteVoice, config?.HandleVoice ?? true, newValue => {
+                config?.HandleVoice = newValue;
+                config?.Save();
+            })
+            .CheckboxRow(Strings.ForcedCutsceneSounds_UnmuteEnv, config?.HandleEnv ?? true, newValue => {
+                config?.HandleEnv = newValue;
+                config?.Save();
+            })
+            .CheckboxRow(Strings.ForcedCutsceneSounds_UnmuteSystem, config?.HandleSystem ?? false, newValue => {
+                config?.HandleSystem = newValue;
+                config?.Save();
+            })
+            .CheckboxRow(Strings.ForcedCutsceneSounds_UnmutePerform, config?.HandlePerform ?? false, newValue => {
+                config?.HandlePerform = newValue;
+                config?.Save();
+            })
+            .Spacer(10.0f)
+            .TextCentered(Strings.ForcedCutsceneSounds_CategorySpecial, 18)
+            .Spacer(2.0f)
+            .Separator()
+            .Spacer(6.0f)
+            .CheckboxRow(Strings.ForcedCutsceneSounds_DisableMsq, config?.DisableInMsqRoulette ?? true, newValue => {
+                config?.DisableInMsqRoulette = newValue;
+                config?.Save();
+            }));
 
     private unsafe void OnTaskAdded(EventSceneModuleTaskManager* thisPtr, EventSceneTaskInterface* task) {
         try

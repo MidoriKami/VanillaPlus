@@ -1,12 +1,11 @@
 ﻿using System;
-using System.Numerics;
 using System.Threading.Tasks;
 using Dalamud.Hooking;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Component.GUI;
+using KamiToolKit.Controls.Builders;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
-using VanillaPlus.Native.Addons;
 
 namespace VanillaPlus.Features.FasterScroll;
 
@@ -21,27 +20,18 @@ public class FasterScroll : GameModification {
     private Hook<AtkComponentScrollBar.Delegates.ReceiveEvent>? scrollBarReceiveEventHook;
 
     private FasterScrollConfig? config;
-    private ConfigAddon? configWindow;
 
     public override async Task OnEnableAsync() {
         config = await FasterScrollConfig.Load();
 
         config.SpeedMultiplier = MathF.Round(config.SpeedMultiplier, 1);
 
-        configWindow = new ConfigAddon {
-            Size = new Vector2(400.0f, 125.0f),
-            InternalName = "FasterScrollConfig",
-            Title = Strings.FasterScroll_ConfigTitle,
-            Config = config,
-        };
-
-        configWindow.AddCategory(Strings.Settings)
-            .AddFloatSlider(Strings.FasterScroll_LabelSpeedMultiplier, 0.5f, 4.0f, 0.1f, nameof(config.SpeedMultiplier));
-
-        OpenConfigAction = configWindow.Toggle;
-
         unsafe {
-            scrollBarReceiveEventHook = IGameInteropProvider.Get().HookFromAddress<AtkComponentScrollBar.Delegates.ReceiveEvent>(AtkComponentScrollBar.StaticVirtualTablePointer->ReceiveEvent, AtkComponentScrollBarReceiveEvent);
+            scrollBarReceiveEventHook = IGameInteropProvider.Get()
+                .HookFromAddress<AtkComponentScrollBar.Delegates.ReceiveEvent>(
+                    AtkComponentScrollBar.StaticVirtualTablePointer->ReceiveEvent,
+                    AtkComponentScrollBarReceiveEvent
+                );
         }
 
         await scrollBarReceiveEventHook.EnableAsync();
@@ -51,11 +41,21 @@ public class FasterScroll : GameModification {
         await scrollBarReceiveEventHook.DisposeAsync();
         scrollBarReceiveEventHook = null;
 
-        await configWindow.DisposeAsyncSafe();
-        configWindow = null;
-
         config = null;
     }
+
+    public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
+        .Spacer(10.0f)
+        .VerticalList(listBuilder => listBuilder
+            .TextCentered(Strings.Settings, 18)
+            .Spacer(2.0f)
+            .Separator()
+            .Spacer(6.0f)
+            .Row(Strings.FasterScroll_LabelSpeedMultiplier, sliderBuilder => sliderBuilder
+                .FloatSlider(config?.SpeedMultiplier ?? 3.0f, 0.5f, 4.0f, newValue => {
+                    config?.SpeedMultiplier = newValue;
+                    config?.Save();
+                }, slider => slider.Step = 0.1f)));
 
     private unsafe void AtkComponentScrollBarReceiveEvent(AtkComponentScrollBar* thisPtr, AtkEventType type, int param, AtkEvent* eventPointer, AtkEventData* dataPointer) {
         try {

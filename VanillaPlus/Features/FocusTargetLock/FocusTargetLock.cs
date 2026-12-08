@@ -42,12 +42,14 @@ public class FocusTargetLock : GameModification {
 
         // BaseId works well for reacquiring bosses, but doesn't work for other players.
         if (targetBaseId is not 0) {
-            targetObject = IObjectTable.Get().CharacterManagerObjects.FirstOrDefault(obj => obj.BaseId == targetBaseId);
+            targetObject = IObjectTable.Get().CharacterManagerObjects
+                .FirstOrDefault(obj => obj.BaseId == targetBaseId);
         }
 
         // Player EntityId's never change once in an instance, but enemies do, so this works to reacquire players.
         else {
-            targetObject = IObjectTable.Get().CharacterManagerObjects.FirstOrDefault(obj => obj.EntityId == targetEntityId);
+            targetObject = IObjectTable.Get().CharacterManagerObjects
+                .FirstOrDefault(obj => obj.EntityId == targetEntityId);
         }
 
         ITargetManager.Get().FocusTarget = targetObject;

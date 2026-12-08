@@ -1,11 +1,10 @@
-﻿using System.Numerics;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
+using KamiToolKit.Controls.Builders;
 using KamiToolKit.Services.Controllers;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
-using VanillaPlus.Native.Addons;
 
 namespace VanillaPlus.Features.FadeLootButton;
 
@@ -20,22 +19,9 @@ public class FadeLootButton : GameModification {
 
     private AddonController? notificationLootController;
     private FadeLootButtonConfig? config;
-    private ConfigAddon? configWindow;
 
     public override async Task OnEnableAsync() {
         config = await FadeLootButtonConfig.Load();
-
-        configWindow = new ConfigAddon {
-            Size = new Vector2(400.0f, 125.0f),
-            InternalName = "FadeLootConfig",
-            Title = Strings.FadeLootButton_ConfigTitle,
-            Config = config,
-        };
-
-        configWindow.AddCategory(Strings.FadeLootButton_CategoryStyleSettings)
-            .AddFloatSlider(Strings.FadeLootButton_LabelFadePercentage, 0.0f, 1.0f, 0.05f, nameof(config.FadePercent));
-
-        OpenConfigAction = configWindow.Toggle;
 
         unsafe {
             notificationLootController = new AddonController {
@@ -52,11 +38,21 @@ public class FadeLootButton : GameModification {
         await notificationLootController.DisposeAsyncSafe();
         notificationLootController = null;
 
-        await configWindow.DisposeAsyncSafe();
-        configWindow = null;
-
         config = null;
     }
+
+    public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
+        .Spacer(10.0f)
+        .VerticalList(listBuilder => listBuilder
+            .TextCentered(Strings.FadeLootButton_CategoryStyleSettings, 18)
+            .Spacer(2.0f)
+            .Separator()
+            .Spacer(6.0f)
+            .Row(Strings.FadeLootButton_LabelFadePercentage, sliderBuilder => sliderBuilder
+                .FloatSlider(config?.FadePercent ?? 0.5f, 0.0f, 1.0f, newValue => {
+                    config?.FadePercent = newValue;
+                    config?.Save();
+                }, slider => slider.Step = 0.05f)));
 
     private unsafe void UpdateNotificationLoot(AtkUnitBase* addon) {
         if (config is null) return;

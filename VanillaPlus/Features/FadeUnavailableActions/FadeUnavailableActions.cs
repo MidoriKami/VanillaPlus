@@ -8,9 +8,9 @@ using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Arrays.Common;
 using FFXIVClientStructs.FFXIV.Component.GUI;
+using KamiToolKit.Controls.Builders;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
-using VanillaPlus.Native.Addons;
 using static FFXIVClientStructs.FFXIV.Client.UI.Misc.RaptureHotbarModule.HotbarUIIntermediate;
 using Action = Lumina.Excel.Sheets.Action;
 
@@ -31,30 +31,11 @@ public class FadeUnavailableActions : GameModification {
     private Dictionary<uint, Action?>? actionCache;
 
     private FadeUnavailableActionsConfig? config;
-    private ConfigAddon? configWindow;
 
     public override async Task OnEnableAsync() {
         actionCache = [];
 
         config = await FadeUnavailableActionsConfig.Load();
-
-        configWindow = new ConfigAddon {
-            Size = new Vector2(400.0f, 250.0f),
-            InternalName = "FadeUnavailableConfig",
-            Title = Strings.FadeUnavailableActions_ConfigTitle,
-            Config = config,
-        };
-
-        configWindow.AddCategory(Strings.FadeUnavailableActions_CategoryStyleSettings)
-            .AddIntSlider(Strings.FadeUnavailableActions_LabelFadePercentage, 0, 90, nameof(config.FadePercentage))
-            .AddIntSlider(Strings.FadeUnavailableActions_LabelReddenPercentage, 5, 100, nameof(config.ReddenPercentage));
-
-        configWindow.AddCategory(Strings.FadeUnavailableActions_CategoryFeatureToggles)
-            .AddCheckbox(Strings.FadeUnavailableActions_LabelApplyToFrame, nameof(config.ApplyToFrame))
-            .AddCheckbox(Strings.FadeUnavailableActions_LabelApplyToSync, nameof(config.ApplyToSyncActions))
-            .AddCheckbox(Strings.FadeUnavailableActions_LabelReddenOutOfRange, nameof(config.ReddenOutOfRange));
-
-        OpenConfigAction = configWindow.Toggle;
 
         unsafe {
             onHotBarSlotUpdateHook = IGameInteropProvider.Get().HookFromAddress<AddonActionBarBase.Delegates.UpdateHotbarSlot>(AddonActionBarBase.MemberFunctionPointers.UpdateHotbarSlot, OnHotBarSlotUpdate);
@@ -67,13 +48,45 @@ public class FadeUnavailableActions : GameModification {
         await onHotBarSlotUpdateHook.DisposeAsync();
         onHotBarSlotUpdateHook = null;
 
-        await configWindow.DisposeAsyncSafe();
-        configWindow = null;
-
         actionCache = null;
+        config = null;
 
         await IFramework.Get().Run(ResetAllHotbars);
     }
+
+    public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
+        .Spacer(10.0f)
+        .VerticalList(listBuilder => listBuilder
+            .TextCentered(Strings.FadeUnavailableActions_CategoryStyleSettings, 18)
+            .Spacer(2.0f)
+            .Separator()
+            .Spacer(6.0f)
+            .Row(Strings.FadeUnavailableActions_LabelFadePercentage, sliderBuilder => sliderBuilder
+                .IntSlider(config?.FadePercentage ?? 70, 0, 90, newValue => {
+                    config?.FadePercentage = newValue;
+                    config?.Save();
+                }))
+            .Row(Strings.FadeUnavailableActions_LabelReddenPercentage, sliderBuilder => sliderBuilder
+                .IntSlider(config?.ReddenPercentage ?? 50, 5, 100, newValue => {
+                    config?.ReddenPercentage = newValue;
+                    config?.Save();
+                }))
+            .TextCentered(Strings.FadeUnavailableActions_CategoryFeatureToggles, 18)
+            .Spacer(10.0f)
+            .Separator()
+            .Spacer(6.0f)
+            .CheckboxRow(Strings.FadeUnavailableActions_LabelApplyToFrame, config?.ApplyToFrame ?? true, newValue => {
+                config?.ApplyToFrame = newValue;
+                config?.Save();
+            })
+            .CheckboxRow(Strings.FadeUnavailableActions_LabelApplyToSync, config?.ApplyToSyncActions ?? false, newValue => {
+                config?.ApplyToSyncActions = newValue;
+                config?.Save();
+            })
+            .CheckboxRow(Strings.FadeUnavailableActions_LabelReddenOutOfRange, config?.ReddenOutOfRange ?? true, newValue => {
+                config?.ReddenOutOfRange = newValue;
+                config?.Save();
+            }));
 
     private unsafe void OnHotBarSlotUpdate(AddonActionBarBase* addon, ActionBarSlot* hotBarSlotData, NumberArrayData* numberArray, StringArrayData* stringArray, int numberArrayIndex, int stringArrayIndex) {
         try {
