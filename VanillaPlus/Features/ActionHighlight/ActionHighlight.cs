@@ -71,7 +71,7 @@ public class ActionHighlight : GameModification {
     private void BuildOptionsTab(NodeBuilder builder) => builder
         .Spacer(10.0f)
         .RatioSplit([0.3f, 0.7f],
-            ratioConfigure => {
+            configure: ratioConfigure => {
                 ratioConfigure.LayoutFill = LayoutFill.Both;
             },
             leftSplit => leftSplit
