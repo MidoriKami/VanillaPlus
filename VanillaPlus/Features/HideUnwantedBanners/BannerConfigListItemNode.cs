@@ -27,17 +27,6 @@ public class BannerConfigListItemNode : ListItemNode<BannerConfig>, IListItemNod
 
         iconImageNode = new IconImageNode();
         iconImageNode.AttachNode(imageContainerNode);
-
-        OnClick = _ => {
-            if (ItemData is null) return;
-
-            ItemData.IsSuppressed = !ItemData.IsSuppressed;
-            checkboxNode.SetValueSilent(ItemData.IsSuppressed);
-            SaveConfig();
-
-            IsSelected = false;
-            IsHovered = true;
-        };
     }
 
     protected override void OnSizeChanged() {

@@ -46,12 +46,20 @@ public class HideUnwantedBanners : GameModification {
 
     public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
         .Spacer(10.0f)
-        .List(config?.BannerSettings ?? [], out bannerListNode, node => {
+        .List(config?.BannerSettings ?? [], OnListItemSelected, out bannerListNode, node => {
             node.NodeReferenceData = config;
         });
 
     public override void UpdateConfigUi()
         => bannerListNode?.Update();
+
+    private void OnListItemSelected(BannerConfig item) {
+        item.IsSuppressed = !item.IsSuppressed;
+        config?.Save();
+
+        bannerListNode?.OptionNodes.FirstOrDefault(node => node.ItemData == item)?.IsHovered = true;
+        bannerListNode?.ClearSelection();
+    }
 
     private unsafe void OnSetImageTexture(AddonImage* addon, int bannerId, IconSubFolder language, int soundEffectId) {
         try {
