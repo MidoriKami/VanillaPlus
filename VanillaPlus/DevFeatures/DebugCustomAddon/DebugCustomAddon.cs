@@ -1,4 +1,4 @@
-using System.Numerics;
+﻿using System.Numerics;
 using System.Threading.Tasks;
 using Dalamud.Plugin.Services;
 using KamiToolKit.Core.Primitives;
@@ -27,8 +27,6 @@ public class DebugCustomAddon : GameModification {
             Title = Strings.DebugCustomAddon_Title,
             Size = new Vector2(500.0f, 500.0f),
         };
-
-        OpenConfigAction = debugAddon.Toggle;
 
         await IFramework.Get().Run(debugAddon.Open);
     }

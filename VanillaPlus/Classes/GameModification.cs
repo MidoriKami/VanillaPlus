@@ -1,5 +1,4 @@
-using System;
-using System.Linq;
+﻿using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using KamiToolKit.Controls.Builders;
@@ -14,8 +13,6 @@ public abstract class GameModification {
     public abstract Task OnEnableAsync();
 
     public abstract Task OnDisableAsync();
-
-    public Action? OpenConfigAction { get; set; } // todo: remove this use NodeBuilderOverload
 
     /// <summary>
     /// Overridable function that when overriden allows you to build a custom config tab.

@@ -170,7 +170,6 @@ public class ModificationManager : IAsyncDisposable {
             await modification.CancellationTokenSource.CancelAsync();
             await modification.Modification.OnDisableAsync();
 
-            modification.Modification.OpenConfigAction = null;
             modification.State = LoadedState.Disabled;
             modification.ErrorMessage = string.Empty;
 

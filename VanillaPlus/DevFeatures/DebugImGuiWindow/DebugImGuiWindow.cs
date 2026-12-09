@@ -1,4 +1,4 @@
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using Dalamud.Interface.Windowing;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
@@ -27,8 +27,6 @@ public class DebugImGuiWindow : GameModification {
         };
 
         windowSystem.AddWindow(debugWindow);
-
-        OpenConfigAction = debugWindow.Toggle;
 
         VanillaPlus.PluginInterface.UiBuilder.Draw += DrawImGui;
 
