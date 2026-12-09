@@ -67,7 +67,7 @@ public class RecentlyLootedWindow : GameModification {
         nodeBuilder
             .Spacer(10.0f)
             .VerticalList(listBuilder => listBuilder
-                .TextCentered(Strings.Settings, 18)
+                .TextCentered(Strings.Common_Settings, 18)
                 .Spacer(2.0f)
                 .Separator()
                 .Spacer(6.0f)

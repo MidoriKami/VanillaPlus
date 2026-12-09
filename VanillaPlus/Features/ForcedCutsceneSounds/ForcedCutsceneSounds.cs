@@ -72,7 +72,7 @@ public class ForcedCutsceneSounds : GameModification {
                 config?.Save();
             })
             .Spacer(10.0f)
-            .TextCentered(Strings.Toggles, 18)
+            .TextCentered(Strings.Common_Toggles, 18)
             .Spacer(2.0f)
             .Separator()
             .Spacer(6.0f)

@@ -458,27 +458,27 @@ namespace Resources {
         /// <summary>
         ///     Looks up a localized string similar to Vanilla Plus Changelog Browser.
         /// </summary>
-        internal static string ChangelogBrowserTitle {
+        internal static string Changelog_BrowserTitle {
             get {
-                return ResourceManager.GetString("ChangelogBrowserTitle", resourceCulture);
+                return ResourceManager.GetString("Changelog_BrowserTitle", resourceCulture);
             }
         }
         
         /// <summary>
         ///     Looks up a localized string similar to Changelog.
         /// </summary>
-        internal static string ChangelogButtonLabel {
+        internal static string Changelog_ButtonLabel {
             get {
-                return ResourceManager.GetString("ChangelogButtonLabel", resourceCulture);
+                return ResourceManager.GetString("Changelog_ButtonLabel", resourceCulture);
             }
         }
         
         /// <summary>
         ///     Looks up a localized string similar to {0} Changelog.
         /// </summary>
-        internal static string ChangelogTitleFormat {
+        internal static string Changelog_TitleFormat {
             get {
-                return ResourceManager.GetString("ChangelogTitleFormat", resourceCulture);
+                return ResourceManager.GetString("Changelog_TitleFormat", resourceCulture);
             }
         }
         
@@ -719,9 +719,9 @@ namespace Resources {
         /// <summary>
         ///     Looks up a localized string similar to Color.
         /// </summary>
-        internal static string Color {
+        internal static string Common_Color {
             get {
-                return ResourceManager.GetString("Color", resourceCulture);
+                return ResourceManager.GetString("Common_Color", resourceCulture);
             }
         }
         
@@ -737,9 +737,9 @@ namespace Resources {
         /// <summary>
         ///     Looks up a localized string similar to Open Game Modification Browser.
         /// </summary>
-        internal static string CommandHelpOpenBrowser {
+        internal static string CommandHelp_OpenBrowser {
             get {
-                return ResourceManager.GetString("CommandHelpOpenBrowser", resourceCulture);
+                return ResourceManager.GetString("CommandHelp_OpenBrowser", resourceCulture);
             }
         }
         
@@ -1220,109 +1220,6 @@ namespace Resources {
         }
         
         /// <summary>
-        ///     Looks up a localized string similar to All Items.
-        /// </summary>
-        internal static string DutyLoot_Filter_All {
-            get {
-                return ResourceManager.GetString("DutyLoot_Filter_All", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///     Looks up a localized string similar to Equipment.
-        /// </summary>
-        internal static string DutyLoot_Filter_Equipment {
-            get {
-                return ResourceManager.GetString("DutyLoot_Filter_Equipment", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///     Looks up a localized string similar to Favorites.
-        /// </summary>
-        internal static string DutyLoot_Filter_Favorites {
-            get {
-                return ResourceManager.GetString("DutyLoot_Filter_Favorites", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///     Looks up a localized string similar to Miscellaneous.
-        /// </summary>
-        internal static string DutyLoot_Filter_Misc {
-            get {
-                return ResourceManager.GetString("DutyLoot_Filter_Misc", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///     Looks up a localized string similar to Loading loot data....
-        /// </summary>
-        internal static string DutyLoot_LoadingMessage {
-            get {
-                return ResourceManager.GetString("DutyLoot_LoadingMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///     Looks up a localized string similar to No loot data found for this duty.
-        ///
-        ///Data is provided by a external source and may be incomplete.
-        ///
-        ///Data will be updated as it becomes available, do not request data updates..
-        /// </summary>
-        internal static string DutyLoot_NoItemsMessage {
-            get {
-                return ResourceManager.GetString("DutyLoot_NoItemsMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///     Looks up a localized string similar to No results.
-        /// </summary>
-        internal static string DutyLoot_NoResultsMessage {
-            get {
-                return ResourceManager.GetString("DutyLoot_NoResultsMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///     Looks up a localized string similar to [VanillaPlus] Open Duty Loot Preview Window.
-        /// </summary>
-        internal static string DutyLoot_Tooltip_InDutyButton {
-            get {
-                return ResourceManager.GetString("DutyLoot_Tooltip_InDutyButton", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///     Looks up a localized string similar to View Loot that can be earned in this duty..
-        /// </summary>
-        internal static string DutyLoot_Tooltip_JournalButton {
-            get {
-                return ResourceManager.GetString("DutyLoot_Tooltip_JournalButton", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///     Looks up a localized string similar to Dungeon Chest.
-        /// </summary>
-        internal static string DutyLootPreview_SourceDungeonChest {
-            get {
-                return ResourceManager.GetString("DutyLootPreview_SourceDungeonChest", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///     Looks up a localized string similar to Pending Removal in Patch 7.56.
-        /// </summary>
-        internal static string DutyLootPreview_WarningPendingRemoval {
-            get {
-                return ResourceManager.GetString("DutyLootPreview_WarningPendingRemoval", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///     Looks up a localized string similar to Duty Completed in: {0}.
         /// </summary>
         internal static string DutyTimer_CompletedMessage {
@@ -1427,33 +1324,6 @@ namespace Resources {
         internal static string FadeLootButton_LabelFadePercentage {
             get {
                 return ResourceManager.GetString("FadeLootButton_LabelFadePercentage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///     Looks up a localized string similar to Style Settings.
-        /// </summary>
-        internal static string FadeStrategyBoard_CategoryStyleSettings {
-            get {
-                return ResourceManager.GetString("FadeStrategyBoard_CategoryStyleSettings", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///     Looks up a localized string similar to Fade Strategy Board Config.
-        /// </summary>
-        internal static string FadeStrategyBoard_ConfigTitle {
-            get {
-                return ResourceManager.GetString("FadeStrategyBoard_ConfigTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///     Looks up a localized string similar to Fade Percentage.
-        /// </summary>
-        internal static string FadeStrategyBoard_LabelFadePercentage {
-            get {
-                return ResourceManager.GetString("FadeStrategyBoard_LabelFadePercentage", resourceCulture);
             }
         }
         
@@ -2091,9 +1961,9 @@ namespace Resources {
         /// <summary>
         ///     Looks up a localized string similar to Icon.
         /// </summary>
-        internal static string Icon {
+        internal static string Common_Icon {
             get {
-                return ResourceManager.GetString("Icon", resourceCulture);
+                return ResourceManager.GetString("Common_Icon", resourceCulture);
             }
         }
         
@@ -2585,9 +2455,9 @@ namespace Resources {
         /// <summary>
         ///     Looks up a localized string similar to Vanilla Plus Modification Browser.
         /// </summary>
-        internal static string ModificationBrowserTitle {
+        internal static string ModificationBrowser_Title {
             get {
-                return ResourceManager.GetString("ModificationBrowserTitle", resourceCulture);
+                return ResourceManager.GetString("ModificationBrowser_Title", resourceCulture);
             }
         }
         
@@ -2615,15 +2485,6 @@ namespace Resources {
         internal static string ModificationDescription_BetterCursor {
             get {
                 return ResourceManager.GetString("ModificationDescription_BetterCursor", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///     Looks up a localized string similar to Improves the Emote window layout and previews targeted and untargeted emote text..
-        /// </summary>
-        internal static string ModificationDescription_BetterEmoteWindow {
-            get {
-                return ResourceManager.GetString("ModificationDescription_BetterEmoteWindow", resourceCulture);
             }
         }
         
@@ -2711,15 +2572,6 @@ namespace Resources {
         }
         
         /// <summary>
-        ///     Looks up a localized string similar to Allows you to clear the text in a text input, by right clicking the text input..
-        /// </summary>
-        internal static string ModificationDescription_ClearTextInputs {
-            get {
-                return ResourceManager.GetString("ModificationDescription_ClearTextInputs", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///     Looks up a localized string similar to A floating window that shows the Cosmic Exploration dataset progress for your current DoH/DoL job.
         /// </summary>
         internal static string ModificationDescription_CosmicExplorationProgressWindow {
@@ -2740,24 +2592,6 @@ namespace Resources {
         }
         
         /// <summary>
-        ///     Looks up a localized string similar to A module for playing around and testing VanillaPlus features.
-        /// </summary>
-        internal static string ModificationDescription_DebugCustomAddon {
-            get {
-                return ResourceManager.GetString("ModificationDescription_DebugCustomAddon", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///     Looks up a localized string similar to A module for playing around and testing VanillaPlus features.
-        /// </summary>
-        internal static string ModificationDescription_DebugGameModification {
-            get {
-                return ResourceManager.GetString("ModificationDescription_DebugGameModification", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///     Looks up a localized string similar to Prevents the title screen from playing the introduction movie..
         /// </summary>
         internal static string ModificationDescription_DisableTitleScreenMovie {
@@ -2772,15 +2606,6 @@ namespace Resources {
         internal static string ModificationDescription_DraggableWindowDeadSpace {
             get {
                 return ResourceManager.GetString("ModificationDescription_DraggableWindowDeadSpace", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///     Looks up a localized string similar to Adds a duty loot viewer to the duty window..
-        /// </summary>
-        internal static string ModificationDescription_DutyLootPreview {
-            get {
-                return ResourceManager.GetString("ModificationDescription_DutyLootPreview", resourceCulture);
             }
         }
         
@@ -2817,15 +2642,6 @@ namespace Resources {
         internal static string ModificationDescription_FadeLootButton {
             get {
                 return ResourceManager.GetString("ModificationDescription_FadeLootButton", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///     Looks up a localized string similar to Fades the strategy board button..
-        /// </summary>
-        internal static string ModificationDescription_FadeStrategyBoard {
-            get {
-                return ResourceManager.GetString("ModificationDescription_FadeStrategyBoard", resourceCulture);
             }
         }
         
@@ -3104,15 +2920,6 @@ namespace Resources {
         internal static string ModificationDescription_OpenGlamourDresserToCurrentJob {
             get {
                 return ResourceManager.GetString("ModificationDescription_OpenGlamourDresserToCurrentJob", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///     Looks up a localized string similar to Allows you to save and use presets for the Party Finder Recruitment window..
-        /// </summary>
-        internal static string ModificationDescription_PartyFinderPresets {
-            get {
-                return ResourceManager.GetString("ModificationDescription_PartyFinderPresets", resourceCulture);
             }
         }
         
@@ -3404,15 +3211,6 @@ namespace Resources {
         }
         
         /// <summary>
-        ///     Looks up a localized string similar to Better Emote Window.
-        /// </summary>
-        internal static string ModificationDisplay_BetterEmoteWindow {
-            get {
-                return ResourceManager.GetString("ModificationDisplay_BetterEmoteWindow", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///     Looks up a localized string similar to Better Interruptable Castbars.
         /// </summary>
         internal static string ModificationDisplay_BetterInterruptableCastBars {
@@ -3494,15 +3292,6 @@ namespace Resources {
         }
         
         /// <summary>
-        ///     Looks up a localized string similar to Clear Text Inputs.
-        /// </summary>
-        internal static string ModificationDisplay_ClearTextInputs {
-            get {
-                return ResourceManager.GetString("ModificationDisplay_ClearTextInputs", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///     Looks up a localized string similar to Cosmic Exploration Dataset Progress.
         /// </summary>
         internal static string ModificationDisplay_CosmicExplorationProgressWindow {
@@ -3521,24 +3310,6 @@ namespace Resources {
         }
         
         /// <summary>
-        ///     Looks up a localized string similar to Debug CustomAddon.
-        /// </summary>
-        internal static string ModificationDisplay_DebugCustomAddon {
-            get {
-                return ResourceManager.GetString("ModificationDisplay_DebugCustomAddon", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///     Looks up a localized string similar to Debug GameModification.
-        /// </summary>
-        internal static string ModificationDisplay_DebugGameModification {
-            get {
-                return ResourceManager.GetString("ModificationDisplay_DebugGameModification", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///     Looks up a localized string similar to Disable Title Screen Movie.
         /// </summary>
         internal static string ModificationDisplay_DisableTitleScreenMovie {
@@ -3553,15 +3324,6 @@ namespace Resources {
         internal static string ModificationDisplay_DraggableWindowDeadSpace {
             get {
                 return ResourceManager.GetString("ModificationDisplay_DraggableWindowDeadSpace", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///     Looks up a localized string similar to Duty Loot Preview.
-        /// </summary>
-        internal static string ModificationDisplay_DutyLootPreview {
-            get {
-                return ResourceManager.GetString("ModificationDisplay_DutyLootPreview", resourceCulture);
             }
         }
         
@@ -3598,15 +3360,6 @@ namespace Resources {
         internal static string ModificationDisplay_FadeLootButton {
             get {
                 return ResourceManager.GetString("ModificationDisplay_FadeLootButton", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///     Looks up a localized string similar to Fade Strategy Board.
-        /// </summary>
-        internal static string ModificationDisplay_FadeStrategyBoard {
-            get {
-                return ResourceManager.GetString("ModificationDisplay_FadeStrategyBoard", resourceCulture);
             }
         }
         
@@ -3877,15 +3630,6 @@ namespace Resources {
         internal static string ModificationDisplay_OpenGlamourDresserToCurrentJob {
             get {
                 return ResourceManager.GetString("ModificationDisplay_OpenGlamourDresserToCurrentJob", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///     Looks up a localized string similar to Party Finder Presets.
-        /// </summary>
-        internal static string ModificationDisplay_PartyFinderPresets {
-            get {
-                return ResourceManager.GetString("ModificationDisplay_PartyFinderPresets", resourceCulture);
             }
         }
         
@@ -4792,9 +4536,9 @@ namespace Resources {
         /// <summary>
         ///     Looks up a localized string similar to Search . . ..
         /// </summary>
-        internal static string SearchPlaceholder {
+        internal static string Common_SearchPlaceholder {
             get {
-                return ResourceManager.GetString("SearchPlaceholder", resourceCulture);
+                return ResourceManager.GetString("Common_SearchPlaceholder", resourceCulture);
             }
         }
         
@@ -4856,18 +4600,18 @@ namespace Resources {
         /// <summary>
         ///     Looks up a localized string similar to Please select an option on the left.
         /// </summary>
-        internal static string SelectionPrompt {
+        internal static string Common_SelectionPrompt {
             get {
-                return ResourceManager.GetString("SelectionPrompt", resourceCulture);
+                return ResourceManager.GetString("Common_SelectionPrompt", resourceCulture);
             }
         }
         
         /// <summary>
         ///     Looks up a localized string similar to Settings.
         /// </summary>
-        internal static string Settings {
+        internal static string Common_Settings {
             get {
-                return ResourceManager.GetString("Settings", resourceCulture);
+                return ResourceManager.GetString("Common_Settings", resourceCulture);
             }
         }
         
@@ -4901,9 +4645,9 @@ namespace Resources {
         /// <summary>
         ///     Looks up a localized string similar to Alphabetical.
         /// </summary>
-        internal static string SortOptionAlphabetical {
+        internal static string Common_SortOptionAlphabetical {
             get {
-                return ResourceManager.GetString("SortOptionAlphabetical", resourceCulture);
+                return ResourceManager.GetString("Common_SortOptionAlphabetical", resourceCulture);
             }
         }
         
@@ -5087,14 +4831,6 @@ namespace Resources {
             }
         }
         
-        /// <summary>
-        ///     Looks up a localized string similar to Duty Loot Preview.
-        /// </summary>
-        internal static string Title_DutyLootPreview {
-            get {
-                return ResourceManager.GetString("Title_DutyLootPreview", resourceCulture);
-            }
-        }
         
         /// <summary>
         ///     Looks up a localized string similar to Mini Cactpot Helper Config.
@@ -5126,9 +4862,9 @@ namespace Resources {
         /// <summary>
         ///     Looks up a localized string similar to Toggles.
         /// </summary>
-        internal static string Toggles {
+        internal static string Common_Toggles {
             get {
-                return ResourceManager.GetString("Toggles", resourceCulture);
+                return ResourceManager.GetString("Common_Toggles", resourceCulture);
             }
         }
         
@@ -5227,18 +4963,18 @@ namespace Resources {
         /// <summary>
         ///     Looks up a localized string similar to Version {0}.
         /// </summary>
-        internal static string VersionLabelFormat {
+        internal static string Common_VersionLabelFormat {
             get {
-                return ResourceManager.GetString("VersionLabelFormat", resourceCulture);
+                return ResourceManager.GetString("Common_VersionLabelFormat", resourceCulture);
             }
         }
         
         /// <summary>
         ///     Looks up a localized string similar to Visibility.
         /// </summary>
-        internal static string Visibility {
+        internal static string Common_Visibility {
             get {
-                return ResourceManager.GetString("Visibility", resourceCulture);
+                return ResourceManager.GetString("Common_Visibility", resourceCulture);
             }
         }
         

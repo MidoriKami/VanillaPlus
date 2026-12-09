@@ -46,7 +46,7 @@ public class TargetCastBarCountdown : GameModification {
     public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
         .Scrolling(scrollBuilder => scrollBuilder
             .Spacer(10.0f)
-            .TextCentered(Strings.Toggles, 18)
+            .TextCentered(Strings.Common_Toggles, 18)
             .Spacer(2.0f)
             .Separator()
             .Spacer(6.0f)

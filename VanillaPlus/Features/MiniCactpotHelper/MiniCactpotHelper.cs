@@ -78,11 +78,11 @@ public class MiniCactpotHelper : GameModification {
                 config?.Save();
             })
             .Spacer(10.0f)
-            .TextCentered(Strings.Icon, 18)
+            .TextCentered(Strings.Common_Icon, 18)
             .Spacer(2.0f)
             .Separator()
             .Spacer(6.0f)
-            .IconMultiSelect(Strings.Icon, config?.IconId ?? 61332, newValue => {
+            .IconMultiSelect(Strings.Common_Icon, config?.IconId ?? 61332, newValue => {
                 config?.IconId = newValue;
                 config?.Save();
             }, 61332, 90452, 234008)

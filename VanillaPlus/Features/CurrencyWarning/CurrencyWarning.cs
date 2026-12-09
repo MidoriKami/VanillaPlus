@@ -111,7 +111,7 @@ public class CurrencyWarning : GameModification {
             BuildConfigSection);
 
     private void BuildConfigSection(NodeBuilder rightSplit) => rightSplit
-        .FittedContent(contentBuilder => contentBuilder.TextWarningFilled(Strings.SelectionPrompt, out selectionPrompt)
+        .FittedContent(contentBuilder => contentBuilder.TextWarningFilled(Strings.Common_SelectionPrompt, out selectionPrompt)
             .AddNode(selectedItemBackground = new CenteredIconNode {
                 Alpha = 0.075f,
                 IsVisible = false,

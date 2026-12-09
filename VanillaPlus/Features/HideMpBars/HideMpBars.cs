@@ -67,7 +67,7 @@ public class HideMpBars : GameModification {
 
     public override unsafe void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
         .Spacer(10.0f)
-        .TextCentered(Strings.Settings, 18)
+        .TextCentered(Strings.Common_Settings, 18)
         .Spacer(2.0f)
         .Separator()
         .Spacer(6.0f)

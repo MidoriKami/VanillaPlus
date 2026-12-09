@@ -117,37 +117,37 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Icon" xml:space="preserve">
+  <data name="Common_Icon" xml:space="preserve">
     <value>图标</value>
   </data>
-  <data name="SortOptionAlphabetical" xml:space="preserve">
+  <data name="Common_SortOptionAlphabetical" xml:space="preserve">
     <value>按字母顺序</value>
   </data>
-  <data name="Visibility" xml:space="preserve">
+  <data name="Common_Visibility" xml:space="preserve">
     <value>可见性</value>
   </data>
-  <data name="Color" xml:space="preserve">
+  <data name="Common_Color" xml:space="preserve">
     <value>颜色</value>
   </data>
-  <data name="Toggles" xml:space="preserve">
+  <data name="Common_Toggles" xml:space="preserve">
     <value>开关</value>
   </data>
-  <data name="Settings" xml:space="preserve">
+  <data name="Common_Settings" xml:space="preserve">
     <value>设置</value>
   </data>
   <data name="Button_SavePreset" xml:space="preserve">
     <value>保存预设</value>
   </data>
-  <data name="ChangelogBrowserTitle" xml:space="preserve">
+  <data name="Changelog_BrowserTitle" xml:space="preserve">
     <value>Vanilla Plus 更新日志浏览器</value>
   </data>
-  <data name="ChangelogButtonLabel" xml:space="preserve">
+  <data name="Changelog_ButtonLabel" xml:space="preserve">
     <value>更新日志</value>
   </data>
-  <data name="ChangelogTitleFormat" xml:space="preserve">
+  <data name="Changelog_TitleFormat" xml:space="preserve">
     <value>{0}更新日志</value>
   </data>
-  <data name="CommandHelpOpenBrowser" xml:space="preserve">
+  <data name="CommandHelp_OpenBrowser" xml:space="preserve">
     <value>打开改造功能浏览器</value>
   </data>
   <data name="ConfigCategory_Animations" xml:space="preserve">
@@ -203,15 +203,6 @@
   </data>
   <data name="CurrencyOverlay_LabelFadePercentage" xml:space="preserve">
     <value>按ID</value>
-  </data>
-  <data name="FadeStrategyBoard_ConfigTitle" xml:space="preserve">
-    <value>战术板淡化配置</value>
-  </data>
-  <data name="FadeStrategyBoard_CategoryStyleSettings" xml:space="preserve">
-    <value>样式设置</value>
-  </data>
-  <data name="FadeStrategyBoard_LabelFadePercentage" xml:space="preserve">
-    <value>淡化比例</value>
   </data>
   <data name="WindowBackground_ConfigTitle" xml:space="preserve">
     <value>窗口背景配置</value>
@@ -270,7 +261,7 @@
   <data name="Label_ModAuthorBy" xml:space="preserve">
     <value>作者：{0}</value>
   </data>
-  <data name="ModificationBrowserTitle" xml:space="preserve">
+  <data name="ModificationBrowser_Title" xml:space="preserve">
     <value>Vanilla Plus 浏览器</value>
   </data>
   <data name="ModificationType_Debug" xml:space="preserve">
@@ -291,23 +282,14 @@
   <data name="ModificationDescription_DisableTitleScreenMovie" xml:space="preserve">
     <value>阻止标题界面闲置一段时间后播放PV动画。</value>
   </data>
-  <data name="ModificationDescription_FadeStrategyBoard" xml:space="preserve">
-    <value>淡化战术板按钮。</value>
-  </data>
   <data name="ModificationDescription_HideDeadEnemyNamePlates" xml:space="preserve">
     <value>隐藏所有已死亡敌人的名牌。</value>
   </data>
   <data name="ModificationDescription_MiniCactpotHelper" xml:space="preserve">
     <value>提示下一格仙人微彩应揭示的位置。</value>
   </data>
-  <data name="ModificationDescription_PartyFinderPresets" xml:space="preserve">
-    <value>允许在组队招募窗口保存并使用预设。</value>
-  </data>
   <data name="ModificationDisplay_DisableTitleScreenMovie" xml:space="preserve">
     <value>禁用标题界面播片</value>
-  </data>
-  <data name="ModificationDisplay_FadeStrategyBoard" xml:space="preserve">
-    <value>淡化战术板</value>
   </data>
   <data name="ModificationDisplay_HideDeadEnemyNamePlates" xml:space="preserve">
     <value>隐藏死亡敌人名牌</value>
@@ -315,19 +297,16 @@
   <data name="ModificationDisplay_MiniCactpotHelper" xml:space="preserve">
     <value>仙人微彩助手</value>
   </data>
-  <data name="ModificationDisplay_PartyFinderPresets" xml:space="preserve">
-    <value>组队招募预设</value>
-  </data>
   <data name="Preset_DefaultOption" xml:space="preserve">
     <value>尚未保存预设</value>
   </data>
   <data name="Preset_DontUseOption" xml:space="preserve">
     <value>不使用预设</value>
   </data>
-  <data name="SearchPlaceholder" xml:space="preserve">
+  <data name="Common_SearchPlaceholder" xml:space="preserve">
     <value>搜索...</value>
   </data>
-  <data name="SelectionPrompt" xml:space="preserve">
+  <data name="Common_SelectionPrompt" xml:space="preserve">
     <value>请在左侧选择一个选项</value>
   </data>
   <data name="Title_MiniCactpotConfig" xml:space="preserve">
@@ -395,37 +374,6 @@
   </data>
   <data name="DutyTimer_CompletedMessage" xml:space="preserve">
     <value>任务完成耗时：{0}</value>
-  </data>
-  <data name="DutyLoot_Filter_All" xml:space="preserve">
-    <value>全部物品</value>
-  </data>
-  <data name="DutyLoot_Filter_Equipment" xml:space="preserve">
-    <value>装备</value>
-  </data>
-  <data name="DutyLoot_Filter_Favorites" xml:space="preserve">
-    <value>收藏</value>
-  </data>
-  <data name="DutyLoot_Filter_Misc" xml:space="preserve">
-    <value>杂项</value>
-  </data>
-  <data name="DutyLoot_LoadingMessage" xml:space="preserve">
-    <value>正在载入战利品数据...</value>
-  </data>
-  <data name="DutyLoot_NoItemsMessage" xml:space="preserve">
-    <value>未找到此任务的战利品数据。
-
-数据由第三方提供，可能不完整。
-
-数据将在可用时自动更新，请勿请求数据更新。</value>
-  </data>
-  <data name="DutyLoot_NoResultsMessage" xml:space="preserve">
-    <value>没有结果</value>
-  </data>
-  <data name="DutyLoot_Tooltip_InDutyButton" xml:space="preserve">
-    <value>[VanillaPlus] 打开任务战利品预览窗口</value>
-  </data>
-  <data name="DutyLoot_Tooltip_JournalButton" xml:space="preserve">
-    <value>查看该任务可获得的战利品。</value>
   </data>
   <data name="FateEntry_LevelRangeFormat" xml:space="preserve">
     <value>等级 {0}-{1}</value>
@@ -552,9 +500,6 @@
   <data name="ModificationDescription_ClearSelectedDuties" xml:space="preserve">
     <value>打开任务搜寻器时，自动取消所有已选任务。</value>
   </data>
-  <data name="ModificationDescription_ClearTextInputs" xml:space="preserve">
-    <value>允许右键点击文本输入框以清除内容。</value>
-  </data>
   <data name="ModificationDescription_WondrousTailsProbabilities" xml:space="preserve">
     <value>在奇谈书中显示当前连线概率以及平均重掷概率。</value>
   </data>
@@ -640,12 +585,6 @@
   <data name="ModificationDescription_MacroTooltips" xml:space="preserve">
     <value>宏中使用 "/macroicon" 并引用动作时，鼠标悬停显示该动作的提示。</value>
   </data>
-  <data name="ModificationDescription_DebugCustomAddon" xml:space="preserve">
-    <value>用于试验与测试 VanillaPlus 功能的模块</value>
-  </data>
-  <data name="ModificationDescription_DebugGameModification" xml:space="preserve">
-    <value>用于试验与测试 VanillaPlus 功能的模块</value>
-  </data>
   <data name="ModificationDescription_SampleGameModification" xml:space="preserve">
     <value>示例说明</value>
   </data>
@@ -673,9 +612,6 @@
   </data>
   <data name="ModificationDescription_DutyTimer" xml:space="preserve">
     <value>完成任务时，将耗时发送到聊天框。</value>
-  </data>
-  <data name="ModificationDescription_DutyLootPreview" xml:space="preserve">
-    <value>在任务窗口中加入战利品查看器。</value>
   </data>
   <data name="ModificationDescription_EnhancedLootWindow" xml:space="preserve">
     <value>在战利品窗口显示该物品是否已解锁或可获得。</value>
@@ -725,9 +661,6 @@
   </data>
   <data name="ModificationDisplay_ClearSelectedDuties" xml:space="preserve">
     <value>清除已选任务</value>
-  </data>
-  <data name="ModificationDisplay_ClearTextInputs" xml:space="preserve">
-    <value>清空文本输入</value>
   </data>
   <data name="ModificationDisplay_WondrousTailsProbabilities" xml:space="preserve">
     <value>奇谈书概率</value>
@@ -906,12 +839,6 @@
   <data name="ModificationDisplay_MacroTooltips" xml:space="preserve">
     <value>宏提示</value>
   </data>
-  <data name="ModificationDisplay_DebugCustomAddon" xml:space="preserve">
-    <value>调试 CustomAddon</value>
-  </data>
-  <data name="ModificationDisplay_DebugGameModification" xml:space="preserve">
-    <value>调试 GameModification</value>
-  </data>
   <data name="ModificationDisplay_SampleGameModification" xml:space="preserve">
     <value>示例名称</value>
   </data>
@@ -935,9 +862,6 @@
   </data>
   <data name="ModificationDisplay_DutyTimer" xml:space="preserve">
     <value>任务计时器</value>
-  </data>
-  <data name="ModificationDisplay_DutyLootPreview" xml:space="preserve">
-    <value>任务战利品预览</value>
   </data>
   <data name="ModificationDisplay_EnhancedLootWindow" xml:space="preserve">
     <value>强化战利品窗口</value>
@@ -1203,10 +1127,7 @@
   <data name="ShowAetherCurrents_Tooltip" xml:space="preserve">
     <value>风脉泉</value>
   </data>
-  <data name="Title_DutyLootPreview" xml:space="preserve">
-    <value>任务战利品预览</value>
-  </data>
-  <data name="VersionLabelFormat" xml:space="preserve">
+  <data name="Common_VersionLabelFormat" xml:space="preserve">
     <value>版本 {0}</value>
   </data>
   <data name="ForcedCutsceneSounds_CategoryToggles" xml:space="preserve">
@@ -1796,9 +1717,6 @@
   <data name="CurrencyWarning_LabelTooltipTextColor" xml:space="preserve">
     <value>提示文本颜色</value>
   </data>
-  <data name="DutyLootPreview_WarningPendingRemoval" xml:space="preserve">
-    <value>预计在7.56更新中移除</value>
-  </data>
   <data name="Error_CriticalUnloadFailed" xml:space="preserve">
     <value>严重错误：模块加载失败，且在卸载过程中再次报错。</value>
   </data>
@@ -1864,15 +1782,6 @@
     <value>允许通过在地图上点击鼠标右键向上导航一层。
 
 向上导航时，必须在点击鼠标右键的同时按住 Shift 键。</value>
-  </data>
-  <data name="DutyLootPreview_SourceDungeonChest" xml:space="preserve">
-    <value>副本宝箱</value>
-  </data>
-  <data name="ModificationDisplay_BetterEmoteWindow" xml:space="preserve">
-    <value>更好的情感动作窗口</value>
-  </data>
-  <data name="ModificationDescription_BetterEmoteWindow" xml:space="preserve">
-    <value>优化情感动作窗口布局，并预览有目标与无目标时的情感动作文本。</value>
   </data>
   <data name="ModificationDisplay_LogSubtitles" xml:space="preserve">
       <value>字幕记录</value>

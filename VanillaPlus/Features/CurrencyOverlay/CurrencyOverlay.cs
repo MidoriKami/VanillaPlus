@@ -110,7 +110,7 @@ public class CurrencyOverlay : GameModification {
 
     private void BuildOptionConfig(NodeBuilder nodeBuilder) => nodeBuilder
         .FittedContent(builder => builder
-            .TextWarningFilled(Strings.SelectionPrompt, out warningText)
+            .TextWarningFilled(Strings.Common_SelectionPrompt, out warningText)
             .AddNode(backgroundImage = new CenteredIconNode {
                 Alpha = 0.075f,
                 IsVisible = false,

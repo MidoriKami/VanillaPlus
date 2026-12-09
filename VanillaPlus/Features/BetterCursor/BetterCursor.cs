@@ -46,7 +46,7 @@ public class BetterCursor : GameModification {
             .Spacer(2.0f)
             .Separator()
             .Spacer(6.0f)
-            .ColorEditRow(Strings.Color, config?.Color ?? Vector4.One, KnownColor.White, newValue => {
+            .ColorEditRow(Strings.Common_Color, config?.Color ?? Vector4.One, KnownColor.White, newValue => {
                 config?.Color = newValue;
                 config?.Save();
             })
@@ -68,7 +68,7 @@ public class BetterCursor : GameModification {
                 config?.Save();
             })
             .Spacer(10.0f)
-            .TextCentered(Strings.Visibility, 18)
+            .TextCentered(Strings.Common_Visibility, 18)
             .Spacer(2.0f)
             .Separator()
             .Spacer(6.0f)
@@ -85,7 +85,7 @@ public class BetterCursor : GameModification {
             .Spacer(2.0f)
             .Separator()
             .Spacer(6.0f)
-            .IconSelect(Strings.Icon, config?.IconId ?? 60498, newValue => {
+            .IconSelect(Strings.Common_Icon, config?.IconId ?? 60498, newValue => {
                 config?.IconId = newValue;
                 config?.Save();
             }));

@@ -1,5 +1,4 @@
 using System;
-using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using System.Threading;
 using System.Threading.Tasks;
@@ -15,7 +14,6 @@ public sealed class RenameAddon : AbstractModalAddon<string> {
     private TextButtonNode? confirmButton;
     private TextButtonNode? cancelButton;
 
-    [SetsRequiredMembers]
     private RenameAddon(string defaultString, string placeholderString) {
         Title = "Rename";
         InternalName = "CustomRename";

@@ -114,7 +114,7 @@ public class WindowBackground : GameModification {
 
     private void BuildSettingsSection(NodeBuilder rightSplit) => rightSplit
         .FittedContent(contentBuilder => contentBuilder
-            .TextWarningFilled(Strings.SelectionPrompt, out selectionPromptNode)
+            .TextWarningFilled(Strings.Common_SelectionPrompt, out selectionPromptNode)
             .VerticalList(BuildSelectedSettingConfig, out selectedSettingConfigNode, configure => configure.IsVisible = false));
 
     private void BuildSelectedSettingConfig(NodeBuilder settingsBuilder) {
@@ -127,7 +127,7 @@ public class WindowBackground : GameModification {
             .TextCentered(Strings.WindowBackground_CategoryBackgroundColor, 16)
             .Separator()
             .Spacer(6.0f)
-            .ColorEditRow(Strings.Color, defaultColor, defaultColor, newValue => {
+            .ColorEditRow(Strings.Common_Color, defaultColor, defaultColor, newValue => {
                 selectedSetting?.Color = newValue;
                 config?.Save();
             }, out colorEditNode)

@@ -99,7 +99,7 @@ public class GearsetRedirect : GameModification {
     private void BuildGearsetConfigSection(NodeBuilder rightSplit) => rightSplit
         .Spacer(10.0f)
         .FittedContent(configBuilder => configBuilder
-            .TextWarningFilled(Strings.SelectionPrompt, out selectionPromptNode)
+            .TextWarningFilled(Strings.Common_SelectionPrompt, out selectionPromptNode)
             .AddNode(backgroundImageNode = new CenteredIconNode {
                 Alpha = 0.1f,
                 IsVisible = false,

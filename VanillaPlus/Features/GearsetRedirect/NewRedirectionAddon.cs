@@ -1,5 +1,4 @@
 using System;
-using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using System.Threading;
 using System.Threading.Tasks;
@@ -18,7 +17,6 @@ namespace VanillaPlus.Features.GearsetRedirect;
 /// </summary>
 public class NewRedirectionAddon : AbstractModalAddon<RedirectionConfig> {
 
-    [SetsRequiredMembers]
     public NewRedirectionAddon() {
         InternalName = "CreateGearsetRedirection";
         Title = Strings.GearsetRedirect_AddRedirectionTitle;

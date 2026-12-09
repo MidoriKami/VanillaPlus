@@ -114,7 +114,7 @@ public class LocationDisplay : GameModification {
                 Strings.LocationDisplay_ResetButton,
                 () => ResetFormatString(isTooltip: true)))
             .Spacer(6.0f)
-            .TextCentered(Strings.Settings, 16)
+            .TextCentered(Strings.Common_Settings, 16)
             .Spacer(1.0f)
             .Separator()
             .Spacer(4.0f)
