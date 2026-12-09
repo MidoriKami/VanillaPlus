@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Numerics;
 using System.Threading.Tasks;
 using Dalamud.Hooking;
 using Dalamud.Plugin.Services;
@@ -14,7 +13,6 @@ using KamiToolKit.Data.ListItemNodes;
 using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Nodes.Components;
 using KamiToolKit.UI.Nodes.Layout;
-using Lumina.Data.Parsing.Uld;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 
@@ -90,19 +88,8 @@ public class GearsetRedirect : GameModification {
             .Spacer(2.0f)
             .Separator()
             .Spacer(6.0f)
-            .AddNode(new TextButtonNode {
-                Size = new Vector2(100.0f, 24.0f),
-                TextId = 302,
-                SheetType = NodeData.SheetType.Addon,
-                OnClick = OnAddClicked,
-            })
-            .AddNode(removeButtonNode = new TextButtonNode {
-                Size = new Vector2(100.0f, 24.0f),
-                TextId = 85,
-                SheetType = NodeData.SheetType.Addon,
-                OnClick = OnRemoveClicked,
-                IsEnabled = false,
-            })
+            .TextButton("Add", OnAddClicked)
+            .TextButton("Remove", OnRemoveClicked, out removeButtonNode, configure => configure.IsEnabled = false)
             .Spacer(6.0f)
             .List(GetGearsetEntries(), gearsetId => OnGearsetSelected(gearsetId), out gearsetListNode, listConfigure => {
                 listConfigure.ItemSpacing = 2.0f;
@@ -132,14 +119,8 @@ public class GearsetRedirect : GameModification {
                 })
                 .RatioSplit([0.5f, 0.5f],
                     ratioConfigure => ratioConfigure.ShowSeparators = false,
-                    left => left.TextButton(string.Empty, OnAddRedirectionClicked, configure => {
-                        configure.TextId = 302;
-                        configure.SheetType = NodeData.SheetType.Addon;
-                    }),
-                    right => right.TextButton(string.Empty, OnRemoveRedirectionClicked, configure => {
-                    configure.TextId = 85;
-                    configure.SheetType = NodeData.SheetType.Addon;
-                })),
+                    left => left.TextButton("Add", OnAddRedirectionClicked),
+                    right => right.TextButton("Remove", OnRemoveRedirectionClicked)),
             out gearsetConfigContainerNode, layoutConfigure => {
                 layoutConfigure.FirstItemSpacing = 8.0f;
                 layoutConfigure.ItemSpacing = 4.0f;
