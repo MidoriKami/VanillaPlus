@@ -1,4 +1,4 @@
-﻿using System.Threading.Tasks;
+using System.Threading.Tasks;
 using KamiToolKit.Controls.Builders;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;

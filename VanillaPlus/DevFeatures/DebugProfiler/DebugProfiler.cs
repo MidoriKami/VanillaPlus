@@ -1,4 +1,4 @@
-﻿// ReSharper disable RedundantUnsafeContext
+// ReSharper disable RedundantUnsafeContext
 
 using System;
 using System.Collections.Generic;

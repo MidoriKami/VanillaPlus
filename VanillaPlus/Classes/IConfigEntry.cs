@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using KamiToolKit.Core.Primitives;
 
 namespace VanillaPlus.Classes;

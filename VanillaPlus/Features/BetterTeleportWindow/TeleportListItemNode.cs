@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Numerics;
 using System.Threading;
 using Dalamud.Game.ClientState.Aetherytes;

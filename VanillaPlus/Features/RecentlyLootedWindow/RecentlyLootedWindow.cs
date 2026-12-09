@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using System;
 using System.Threading.Tasks;
 using Dalamud.Game.Command;

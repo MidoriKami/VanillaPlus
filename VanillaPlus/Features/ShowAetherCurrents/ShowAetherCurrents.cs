@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using Dalamud.Plugin.Services;
 using KamiToolKit.UI.Overlays.MapOverlay;

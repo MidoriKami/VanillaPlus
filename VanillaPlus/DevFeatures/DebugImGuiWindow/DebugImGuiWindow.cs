@@ -1,4 +1,4 @@
-﻿using System.Threading.Tasks;
+using System.Threading.Tasks;
 using Dalamud.Interface.Windowing;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;

@@ -1,4 +1,4 @@
-﻿namespace VanillaPlus.Features.ClockOverlay;
+namespace VanillaPlus.Features.ClockOverlay;
 
 public enum ClockType {
     Local,

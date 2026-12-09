@@ -1,4 +1,4 @@
-﻿using System.Threading.Tasks;
+using System.Threading.Tasks;
 using Dalamud.Plugin.Services;
 using Dalamud.Utility.Signatures;
 using VanillaPlus.Classes;

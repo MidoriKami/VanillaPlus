@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using KamiToolKit.UI.Nodes.Components;
 
 namespace VanillaPlus.Features.LockChatButton;

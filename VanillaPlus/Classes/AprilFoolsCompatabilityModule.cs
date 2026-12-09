@@ -1,4 +1,4 @@
-﻿namespace VanillaPlus.Classes;
+namespace VanillaPlus.Classes;
 
 public class AprilFoolsCompatabilityModule : CompatibilityModule {
 

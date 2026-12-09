@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using System.Threading.Tasks;
 using KamiToolKit.Services.Controllers;
 using VanillaPlus.Classes;

@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using KamiToolKit.Core.Interfaces;
 using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Nodes.Layout;
