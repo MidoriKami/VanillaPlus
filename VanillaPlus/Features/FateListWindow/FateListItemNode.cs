@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Numerics;
 using Dalamud.Game.ClientState.Fates;
 using Dalamud.Game.Text;
@@ -38,13 +38,10 @@ public class FateListItemNode : ListItemNode<IFate>, IListItemNode {
         };
         activeBackgroundNode.AttachNode(this);
 
-        iconNode = new IconImageNode {
-            FitTexture = true,
-        };
+        iconNode = new IconImageNode();
         iconNode.AttachNode(this);
 
         expBonusIconNode = new IconImageNode {
-            FitTexture = true,
             IconId = 60934,
         };
         expBonusIconNode.AttachNode(this);

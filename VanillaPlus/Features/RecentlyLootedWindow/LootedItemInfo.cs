@@ -1,4 +1,4 @@
-﻿using Lumina.Text.ReadOnly;
+using Lumina.Text.ReadOnly;
 
 namespace VanillaPlus.Features.RecentlyLootedWindow;
 

@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
 using Dalamud.Plugin.Services;
@@ -19,6 +19,7 @@ public class MissingJobStoneLockout : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_MissingJobStoneLockout,
         Description = Strings.ModificationDescription_MissingJobStoneLockout,
+        ImageName = "MissingJobStone.png",
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami", "KazWolfe"],
         Tags = ["Duty Finder"],
@@ -29,8 +30,6 @@ public class MissingJobStoneLockout : GameModification {
     private TextNode? warningTextNode;
     private bool suppressed;
     private int clickCount;
-
-    public override string ImageName => "MissingJobStone.png";
 
     public override async Task OnEnableAsync() {
         unsafe {

@@ -1,4 +1,4 @@
-﻿using VanillaPlus.Classes;
+using VanillaPlus.Classes;
 
 namespace VanillaPlus.Features.ClearSelectedDuties;
 

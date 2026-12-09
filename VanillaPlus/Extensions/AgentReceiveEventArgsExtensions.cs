@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Dalamud.Game.Agent.AgentArgTypes;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 

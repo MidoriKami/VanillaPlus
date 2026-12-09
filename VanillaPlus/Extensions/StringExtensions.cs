@@ -1,4 +1,4 @@
-﻿namespace VanillaPlus.Extensions;
+namespace VanillaPlus.Extensions;
 
 public static class StringExtensions {
     extension(string text) {

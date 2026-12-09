@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using KamiToolKit.Services.Controllers;
 

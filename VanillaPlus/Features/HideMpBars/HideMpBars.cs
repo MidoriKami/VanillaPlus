@@ -1,13 +1,13 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game.Group;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
+using KamiToolKit.Controls.Builders;
 using KamiToolKit.Services.Controllers;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
-using VanillaPlus.Native.Addons;
 
 namespace VanillaPlus.Features.HideMpBars;
 
@@ -15,6 +15,7 @@ public class HideMpBars : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_HideMpBars,
         Description = Strings.ModificationDescription_HideMpBars,
+        ImageName = "HideMpBars.png",
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami"],
         Tags = ["Party List"],
@@ -22,32 +23,15 @@ public class HideMpBars : GameModification {
 
     private List<uint>? manaUsingClassJobs;
 
-    public override string ImageName => "HideMpBars.png";
-
     private AddonController<AddonPartyList>? partyListController;
     private AddonController<AddonParameterWidget>? paramController;
 
     private HideMpBarsConfig? config;
-    private ConfigAddon? configAddon;
 
     public override async Task OnEnableAsync() {
         manaUsingClassJobs = [.. IDataManager.Get().GetManaUsingClassJobs()];
 
         config = await HideMpBarsConfig.Load();
-
-        configAddon = new ConfigAddon {
-            Config = config,
-            InternalName = "HideMpBarsConfig",
-            Title = Strings.HideMpBars_ConfigTitle,
-        };
-
-        unsafe {
-            configAddon.AddCategory(Strings.CurrencyWarning_CategoryGeneral)
-                .AddCheckbox(Strings.HideMpBars_LabelHidePartyList, nameof(config.HidePartyList), _ => ResetPartyList())
-                .AddCheckbox(Strings.HideMpBars_LabelHideParameterWidget, nameof(config.HideParamWidget), _ => ResetParamWidget());
-        }
-
-        OpenConfigAction = configAddon.Toggle;
 
         unsafe {
             partyListController = new AddonController<AddonPartyList> {
@@ -77,12 +61,26 @@ public class HideMpBars : GameModification {
         await paramController.DisposeAsyncSafe();
         paramController = null;
 
-        await configAddon.DisposeAsyncSafe();
-        configAddon = null;
-
         manaUsingClassJobs = null;
         config = null;
     }
+
+    public override unsafe void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
+        .Spacer(10.0f)
+        .TextCentered(Strings.Common_Settings, 18)
+        .Spacer(2.0f)
+        .Separator()
+        .Spacer(6.0f)
+        .CheckboxRow(Strings.HideMpBars_LabelHidePartyList, config?.HidePartyList ?? true, newValue => {
+            config?.HidePartyList = newValue;
+            config?.Save();
+            ResetPartyList();
+        })
+        .CheckboxRow(Strings.HideMpBars_LabelHideParameterWidget, config?.HideParamWidget ?? false, newValue => {
+            config?.HideParamWidget = newValue;
+            config?.Save();
+            ResetParamWidget();
+        });
 
     private unsafe void UpdatePartyList(AddonPartyList* addon) {
         if (IClientState.Get().IsPvP) return;

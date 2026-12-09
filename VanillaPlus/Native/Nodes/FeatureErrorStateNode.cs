@@ -19,7 +19,6 @@ public class FeatureErrorStateNode : ResNode {
     public FeatureErrorStateNode() {
         errorImageNode = new IconImageNode {
             IconId = 61502,
-            FitTexture = true,
         };
         errorImageNode.AttachNode(this);
 

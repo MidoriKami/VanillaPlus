@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using Dalamud.Game.ClientState.Aetherytes;
 using Dalamud.Game.Text;
 using Dalamud.Plugin.Services;

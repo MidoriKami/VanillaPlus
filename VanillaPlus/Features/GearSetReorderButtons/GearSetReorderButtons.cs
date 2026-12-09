@@ -8,7 +8,6 @@ using KamiToolKit.Services.Controllers;
 using KamiToolKit.Core.Enums;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
-using VanillaPlus.Features.GearSetReorderButtons.Nodes;
 
 namespace VanillaPlus.Features.GearSetReorderButtons;
 
@@ -16,11 +15,10 @@ public class GearSetReorderButtons : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_GearSetReorderButtons,
         Description = Strings.ModificationDescription_GearSetReorderButtons,
+        ImageName = "GearSetReorderButtons.png",
         Type = ModificationType.UserInterface,
         Authors = ["zajrik"],
     };
-
-    public override string ImageName => "GearSetReorderButtons.png";
 
     private AddonController<AddonGearSetList>? gearSetsAddonController;
     private NativeListController<AddonGearSetList, GearSetListListItem>? gearSetsListController;

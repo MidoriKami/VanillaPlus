@@ -1,6 +1,7 @@
 using LuminaSupplemental.Excel.Model;
+using VanillaPlus.Features.FauxHollowsHelper.Solver.Enums;
 
-namespace VanillaPlus.Features.FauxHollowsHelper.Solver;
+namespace VanillaPlus.Features.FauxHollowsHelper.Solver.DataStructs;
 
 public sealed class ProcessedPattern {
     public required FauxHollowsPattern Pattern { get; init; }

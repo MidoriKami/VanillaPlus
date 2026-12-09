@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Numerics;
 using System.Threading.Tasks;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
@@ -14,11 +14,10 @@ public class EnhancedWardNavigation : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.EnhancedWardNavigation_DisplayName,
         Description = Strings.EnhancedWardNavigation_Description,
+        ImageName = "EnhancedWardNavigation.png",
         Type = ModificationType.UserInterface,
         Authors = ["Zeffuro"],
     };
-
-    public override string ImageName => "EnhancedWardNavigation.png";
 
     private AddonController? housingAddonController;
     private TextButtonNode? previousWardButtonNode;

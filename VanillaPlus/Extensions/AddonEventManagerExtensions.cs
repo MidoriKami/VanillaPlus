@@ -1,4 +1,4 @@
-﻿using Dalamud.Game.Addon.Events;
+using Dalamud.Game.Addon.Events;
 using Dalamud.Plugin.Services;
 
 namespace VanillaPlus.Extensions;

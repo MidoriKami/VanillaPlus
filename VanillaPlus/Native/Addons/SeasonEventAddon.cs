@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Numerics;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Core.Primitives;
@@ -31,7 +31,6 @@ public class SeasonEventAddon : NativeAddon {
         new IconImageNode {
             Size = iconSize,
             Origin = iconSize / 2.0f,
-            FitTexture = true,
             IconId = 230317,
             Position = new Vector2(ContentSize.X - iconSize.X, ContentStartPosition.Y - 64.0f),
             Alpha = 0.10f,
@@ -40,7 +39,6 @@ public class SeasonEventAddon : NativeAddon {
         new IconImageNode {
             Size = iconSize,
             Origin = iconSize / 2.0f,
-            FitTexture = true,
             IconId = 230317,
             Position = new Vector2(-64.0f, ContentStartPosition.Y),
             RotationDegrees = -45.0f,

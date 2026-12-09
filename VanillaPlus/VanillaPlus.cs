@@ -31,7 +31,7 @@ public sealed class VanillaPlus : IAsyncDalamudPlugin {
 
         System.ModificationBrowserAddon = new ModificationBrowserAddon {
             InternalName = "VanillaPlusConfig",
-            Title = Strings.ModificationBrowserTitle,
+            Title = Strings.ModificationBrowser_Title,
             Size = new Vector2(950.0f, 650.0f),
         };
 
@@ -44,13 +44,13 @@ public sealed class VanillaPlus : IAsyncDalamudPlugin {
         ICommandManager.Get().AddHandler("/vanillaplus", new CommandInfo(CommandHandler) {
             DisplayOrder = 1,
             ShowInHelp = true,
-            HelpMessage = Strings.CommandHelpOpenBrowser,
+            HelpMessage = Strings.CommandHelp_OpenBrowser,
         });
 
         ICommandManager.Get().AddHandler("/plus", new CommandInfo(CommandHandler) {
             DisplayOrder = 2,
             ShowInHelp = true,
-            HelpMessage = Strings.CommandHelpOpenBrowser,
+            HelpMessage = Strings.CommandHelp_OpenBrowser,
         });
 
         PluginInterface.UiBuilder.OpenConfigUi += System.ModificationBrowserAddon.Open;
@@ -80,8 +80,11 @@ public sealed class VanillaPlus : IAsyncDalamudPlugin {
         PluginInterface.LanguageChanged -= SetCultureInfo;
 
         await System.ModificationBrowserAddon.DisposeAsync();
+
         await System.SeasonEventAddon.DisposeAsync();
+
         await System.ModificationManager.DisposeAsync();
+
         await KamiToolKitLibrary.DisposeAsync();
     }
 

@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using System.Threading.Tasks;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game.Character;
@@ -12,13 +12,12 @@ public class ShowEnemies : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_ShowEnemies,
         Description = Strings.ModificationDescription_ShowEnemies,
+        ImageName = "ShowEnemies.png",
         Type = ModificationType.UserInterface,
         SubType = ModificationSubType.Map,
         Authors = ["MidoriKami"],
         CompatibilityModule = new QuestAwayCompatabilityModule(),
     };
-
-    public override string ImageName => "ShowEnemies.png";
 
     private MapOverlayController? mapOverlayController;
 

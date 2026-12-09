@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading.Tasks;
 using Dalamud.Game.Addon.Lifecycle;
 using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
@@ -16,6 +16,7 @@ public class CastBarAetheryteNames : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_CastBarAetheryteNames,
         Description = Strings.ModificationDescription_CastBarAetheryteNames,
+        ImageName = "CastBarAetheryteNames.png",
         Authors = ["Haselnussbomber"],
         Type = ModificationType.GameBehavior,
         CompatibilityModule = new HaselTweaksCompatibilityModule("CastBarAetheryteNames"),
@@ -23,8 +24,6 @@ public class CastBarAetheryteNames : GameModification {
 
     private Hook<Telepo.Delegates.Teleport>? teleportHook;
     private TeleportInfo? teleportInfo;
-
-    public override string ImageName => "CastBarAetheryteNames.png";
 
     public override async Task OnEnableAsync() {
         unsafe {

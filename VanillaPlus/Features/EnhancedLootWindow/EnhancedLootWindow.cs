@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
@@ -7,6 +7,7 @@ using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.Exd;
+using KamiToolKit.Controls.Builders;
 using KamiToolKit.Core.Primitives;
 using KamiToolKit.Services.Controllers;
 using KamiToolKit.Core.Enums;
@@ -14,7 +15,6 @@ using KamiToolKit.UI.Nodes.Simplified;
 using Lumina.Excel.Sheets;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
-using VanillaPlus.Native.Addons;
 using KamiToolKit.UI.Nodes;
 
 namespace VanillaPlus.Features.EnhancedLootWindow;
@@ -23,33 +23,19 @@ public class EnhancedLootWindow : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_EnhancedLootWindow,
         Description = Strings.ModificationDescription_EnhancedLootWindow,
+        ImageName = "EnhancedLootWindow.png",
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami"],
         CompatibilityModule = new SimpleTweaksCompatibilityModule("UiAdjustments@LootWindowDuplicateUniqueItemIndicator"),
     };
 
-    private ConfigAddon? configWindow;
     private EnhancedLootWindowConfig? config;
     private AddonController<AddonNeedGreed>? needGreedController;
 
     private List<NodeBase>? attachedNodes;
 
-    public override string ImageName => "EnhancedLootWindow.png";
-
     public override async Task OnEnableAsync() {
         config = await EnhancedLootWindowConfig.Load();
-
-        configWindow = new ConfigAddon {
-            InternalName = "EnhancedLootWindowConfig",
-            Title = Strings.EnhancedLootWindow_ConfigTitle,
-            Config = config,
-        };
-
-        configWindow.AddCategory(Strings.Settings)
-            .AddCheckbox(Strings.EnhancedLootWindow_LabelMarkUnobtainable, nameof(config.MarkUnobtainableItems))
-            .AddCheckbox(Strings.EnhancedLootWindow_LabelMarkAlreadyObtained, nameof(config.MarkAlreadyObtainedItems));
-
-        OpenConfigAction = configWindow.Toggle;
 
         unsafe {
             needGreedController = new AddonController<AddonNeedGreed> {
@@ -66,11 +52,23 @@ public class EnhancedLootWindow : GameModification {
         await needGreedController.DisposeAsyncSafe();
         needGreedController = null;
 
-        await configWindow.DisposeAsyncSafe();
-        configWindow = null;
-
         config = null;
     }
+
+    public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
+        .Spacer(10.0f)
+        .TextCentered(Strings.Common_Settings, 18)
+        .Spacer(2.0f)
+        .Separator()
+        .Spacer(6.0f)
+        .CheckboxRow(Strings.EnhancedLootWindow_LabelMarkUnobtainable, config?.MarkUnobtainableItems ?? true, newValue => {
+            config?.MarkUnobtainableItems = newValue;
+            config?.Save();
+        })
+        .CheckboxRow(Strings.EnhancedLootWindow_LabelMarkAlreadyObtained, config?.MarkAlreadyObtainedItems ?? true, newValue => {
+            config?.MarkAlreadyObtainedItems = newValue;
+            config?.Save();
+        });
 
     private unsafe void RefreshNeedGreed(AddonNeedGreed* addon) {
         foreach (var attachedNode in attachedNodes ?? []) {
@@ -117,7 +115,6 @@ public class EnhancedLootWindow : GameModification {
                             Scale = new Vector2(0.80f, 0.80f),
                             Position = new Vector2(12.0f, 13.0f),
                             IconId = 61502,
-                            FitTexture = true,
                         };
 
                         attachedNodes.Add(newCrossNode);

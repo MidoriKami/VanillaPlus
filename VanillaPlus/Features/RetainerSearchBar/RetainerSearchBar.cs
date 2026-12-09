@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Numerics;
 using System.Threading.Tasks;
 using Dalamud.Game.ClientState.Keys;
@@ -20,13 +20,12 @@ public class RetainerSearchBar : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_RetainerSearchBar,
         Description = Strings.ModificationDescription_RetainerSearchBar,
+        ImageName = "RetainerSearchBar.png",
         Type = ModificationType.UserInterface,
         SubType = ModificationSubType.Inventory,
         Authors = ["MidoriKami"],
         CompatibilityModule = new PluginCompatibilityModule("InventorySearchBar"),
     };
-
-    public override string ImageName => "RetainerSearchBar.png";
 
     private AddonController? inventoryController;
     private KeybindListener? keybindListener;

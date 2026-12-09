@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Numerics;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.UI.Nodes;
@@ -16,7 +16,7 @@ public class TextInputWithHintNode : ResNode {
 
     public TextInputWithHintNode() {
         textInputNode = new TextInputNode {
-            PlaceholderString = Strings.SearchPlaceholder,
+            PlaceholderString = Strings.Common_SearchPlaceholder,
         };
         textInputNode.AttachNode(this);
 
