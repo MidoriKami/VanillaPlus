@@ -3,12 +3,12 @@ using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game.Character;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Core.Enums;
+using KamiToolKit.UI;
+using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Overlays.UiOverlay;
 using VanillaPlus.Utilities;
-using KamiToolKit.UI.Nodes;
-using KamiToolKit.UI;
 
-namespace VanillaPlus.Features.ZoneTransitionLabels.Nodes;
+namespace VanillaPlus.Features.ZoneTransitionLabels;
 
 public class ZoneLabelNode : OverlayNode {
 
