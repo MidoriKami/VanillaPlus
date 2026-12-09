@@ -1,4 +1,6 @@
-﻿using System.Numerics;
+﻿using System;
+using System.Numerics;
+using System.Threading;
 using Dalamud.Game.ClientState.Aetherytes;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
@@ -12,7 +14,7 @@ using KamiToolKit.UI;
 
 namespace VanillaPlus.Features.BetterTeleportWindow;
 
-public unsafe class TeleportListItemNode : ListItemNode<IAetheryteEntry>, IListItemNode {
+public class TeleportListItemNode : ListItemNode<IAetheryteEntry>, IListItemNode {
     public static float ItemHeight => 32.0f;
 
     private readonly TextNode aetheryteName;
@@ -21,9 +23,9 @@ public unsafe class TeleportListItemNode : ListItemNode<IAetheryteEntry>, IListI
 
     private readonly ContextMenu contextMenu;
 
-    private RenameAddon? renameAddon;
+    private readonly CancellationTokenSource renameCancellationSource;
 
-    public TeleportListItemNode() {
+    public unsafe TeleportListItemNode() {
         contextMenu = new ContextMenu();
 
         aetheryteName = new TextNode {
@@ -43,13 +45,14 @@ public unsafe class TeleportListItemNode : ListItemNode<IAetheryteEntry>, IListI
 
         AddEvent(AtkEventType.MouseOver, OnMouseOver);
         AddEvent(AtkEventType.MouseClick, OnClicked);
+
+        renameCancellationSource = new CancellationTokenSource();
     }
 
     protected override void Dispose(bool isNativeDestructor) {
         if (IsDisposed) return;
 
-        renameAddon?.Dispose();
-        renameAddon = null;
+        renameCancellationSource.Cancel();
 
         base.Dispose(isNativeDestructor);
     }
@@ -76,7 +79,7 @@ public unsafe class TeleportListItemNode : ListItemNode<IAetheryteEntry>, IListI
         regionName.String = itemData.PlaceName;
     }
 
-    private void OnClicked(AtkEventListener* thisPtr, AtkEventType eventType, int eventParam, AtkEvent* atkEvent, AtkEventData* atkEventData) {
+    private unsafe void OnClicked(AtkEventListener* thisPtr, AtkEventType eventType, int eventParam, AtkEvent* atkEvent, AtkEventData* atkEventData) {
         if (BetterTeleportWindow.Config is not {} config) return;
         if (ItemData is null) return;
 
@@ -115,35 +118,31 @@ public unsafe class TeleportListItemNode : ListItemNode<IAetheryteEntry>, IListI
 
             contextMenu.AddItem(new ContextMenuItem {
                 Name = IDataManager.Get().GetAddonText(14511), // Rename
-                OnClick = () => {
-                    renameAddon?.Dispose();
-                    renameAddon = new RenameAddon {
-                        Title = Strings.BetterTeleportWindow_RenameTitle,
-                        InternalName = "RenameTeleport",
-                        AutoSelectAll = true,
-                        DefaultString = GetCustomName(ItemData),
-                        OnRenameComplete = newName => {
-                            if (newName.ToString() is "") {
-                                config.CustomNames.Remove(ItemData.AetheryteId);
-                            }
-                            else {
-                                if (!config.CustomNames.TryAdd(ItemData.AetheryteId, newName.ToString())) {
-                                    config.CustomNames[ItemData.AetheryteId] = newName.ToString();
-                                }
-                            }
-
-                            config.Save();
-
-                            renameAddon?.Dispose();
-                            renameAddon = null;
-                        },
-                    };
-
-                    renameAddon.Open();
-                },
+                OnClick = () => RenameAetheryte(config, ItemData),
             });
 
             contextMenu.Open();
+        }
+    }
+
+    private async void RenameAetheryte(BetterTeleportWindowConfig config, IAetheryteEntry itemData) {
+        try {
+            var newName = await RenameAddon.ShowAsync(renameCancellationSource.Token, GetCustomName(itemData));
+            if (newName is null) return;
+
+            if (newName is "") {
+                config.CustomNames.Remove(itemData.AetheryteId);
+            }
+            else {
+                config.CustomNames[itemData.AetheryteId] = newName;
+            }
+
+            await config.Save();
+
+            aetheryteName.String = GetDisplayName(itemData);
+        }
+        catch (Exception exception) {
+            IPluginLog.Get().Error(exception, "Failed to rename a teleport destination.");
         }
     }
 

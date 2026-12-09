@@ -1,23 +1,38 @@
 ﻿using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
+using System.Threading;
+using System.Threading.Tasks;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Core.Primitives;
+using KamiToolKit.Controls.Modal;
 using Lumina.Text.ReadOnly;
 using KamiToolKit.UI.Nodes.Components;
 
 namespace VanillaPlus.Native.Addons;
 
-public class RenameAddon : NativeAddon {
+public sealed class RenameAddon : AbstractModalAddon<string> {
     private TextInputNode? inputNode;
     private TextButtonNode? confirmButton;
     private TextButtonNode? cancelButton;
 
-    public Action<ReadOnlySeString>? OnRenameComplete { get; set; }
+    [SetsRequiredMembers]
+    private RenameAddon(string defaultString, string placeholderString) {
+        Title = "Rename";
+        InternalName = "CustomRename";
+        DefaultString = defaultString;
+        PlaceholderString = placeholderString;
+        AutoSelectAll = true;
+        Size = new Vector2(325.0f, 135.0f);
+        DepthLayer = 6;
+    }
+
+    public static Task<string?> ShowAsync( CancellationToken cancellationToken = default, string defaultString = "", string placeholderString = "")
+        => new RenameAddon(defaultString, placeholderString).ShowModalAsync(cancellationToken);
 
     protected override unsafe void OnSetup(AtkUnitBase* addon, Span<AtkValue> atkValueSpan) {
         base.OnSetup(addon, atkValueSpan);
 
-        SetWindowSize(325.0f, 135.0f);
+        SetWindowSize(Size);
 
         inputNode = new TextInputNode {
             Position = ContentStartPosition + new Vector2(0.0f, ContentPadding.Y),
@@ -59,12 +74,11 @@ public class RenameAddon : NativeAddon {
     private void OnConfirm() {
         if (inputNode is null) return;
 
-        OnRenameComplete?.Invoke(inputNode.String);
-        Close();
+        Complete(inputNode.String.ToString());
     }
 
-    public string PlaceholderString { get; set; } = string.Empty;
-    public string DefaultString { get; set; } = string.Empty;
+    public string PlaceholderString { get; set; }
+    public string DefaultString { get; set; }
     public bool AutoSelectAll { get; set; }
     public Func<ReadOnlySeString, bool>? IsInputValid { get; set; }
 }
