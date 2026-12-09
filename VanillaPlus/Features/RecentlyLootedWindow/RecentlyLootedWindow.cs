@@ -7,7 +7,6 @@ using KamiToolKit.Controls.Builders;
 using KamiToolKit.UI.Nodes;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
-using VanillaPlus.Features.RecentlyLootedWindow.Addons;
 using VanillaPlus.Native.Addons;
 
 namespace VanillaPlus.Features.RecentlyLootedWindow;

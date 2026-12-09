@@ -18,7 +18,6 @@ using KamiToolKit.UI.Overlays.UiOverlay;
 using Lumina.Excel.Sheets;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
-using VanillaPlus.Features.CurrencyWarning.Nodes;
 
 namespace VanillaPlus.Features.CurrencyWarning;
 

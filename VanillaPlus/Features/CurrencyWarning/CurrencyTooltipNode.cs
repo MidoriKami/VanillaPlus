@@ -5,12 +5,12 @@ using System.Numerics;
 using Dalamud.Interface;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Core.Enums;
-using KamiToolKit.UI.Nodes.Simplified;
-using KamiToolKit.UI.Overlays.UiOverlay;
 using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Nodes.Layout;
+using KamiToolKit.UI.Nodes.Simplified;
+using KamiToolKit.UI.Overlays.UiOverlay;
 
-namespace VanillaPlus.Features.CurrencyWarning.Nodes;
+namespace VanillaPlus.Features.CurrencyWarning;
 
 public class CurrencyTooltipNode : OverlayNode {
     public override OverlayLayer OverlayLayer => OverlayLayer.AboveUserInterface;

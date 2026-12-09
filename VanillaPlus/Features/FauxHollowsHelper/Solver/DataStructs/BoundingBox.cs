@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
 using LuminaSupplemental.Excel.Model;
+using VanillaPlus.Features.FauxHollowsHelper.Solver.Enums;
 
-namespace VanillaPlus.Features.FauxHollowsHelper.Solver;
+namespace VanillaPlus.Features.FauxHollowsHelper.Solver.DataStructs;
 
 public sealed class BoundingBox(int x, int y, int width, int height) {
     public const int BoardWidth = 6;

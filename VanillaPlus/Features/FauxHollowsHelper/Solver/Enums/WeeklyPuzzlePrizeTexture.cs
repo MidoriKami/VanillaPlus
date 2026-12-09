@@ -1,4 +1,4 @@
-namespace VanillaPlus.Features.FauxHollowsHelper.Solver;
+namespace VanillaPlus.Features.FauxHollowsHelper.Solver.Enums;
 
 // Icon node PartIds.
 public enum WeeklyPuzzlePrizeTexture {

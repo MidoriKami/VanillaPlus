@@ -10,7 +10,6 @@ using KamiToolKit.Services.Timelines;
 using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Overlays.UiOverlay;
 using VanillaPlus.Enums;
-using VanillaPlus.Features.CurrencyWarning.Nodes;
 
 namespace VanillaPlus.Features.CurrencyWarning;
 

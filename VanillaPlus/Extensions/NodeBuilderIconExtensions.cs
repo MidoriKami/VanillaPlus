@@ -8,7 +8,6 @@ using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Nodes.Components;
 using KamiToolKit.UI.Nodes.Layout;
 using Lumina.Text.ReadOnly;
-using VanillaPlus;
 
 namespace VanillaPlus.Extensions;
 

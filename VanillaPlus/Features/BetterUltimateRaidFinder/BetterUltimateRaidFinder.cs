@@ -1,6 +1,4 @@
 ﻿using System.Threading.Tasks;
-using Dalamud.Plugin.Services;
-using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Services.Controllers;
 using VanillaPlus.Classes;

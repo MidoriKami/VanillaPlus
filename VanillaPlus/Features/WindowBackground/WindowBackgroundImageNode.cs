@@ -2,10 +2,10 @@
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Core.Enums;
-using KamiToolKit.UI.Overlays.UiOverlay;
 using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Overlays.UiOverlay;
 
-namespace VanillaPlus.Features.WindowBackground.Nodes;
+namespace VanillaPlus.Features.WindowBackground;
 
 public unsafe class WindowBackgroundImageNode : OverlayNode {
 

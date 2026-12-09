@@ -1,4 +1,4 @@
-namespace VanillaPlus.Features.FauxHollowsHelper.Solver;
+namespace VanillaPlus.Features.FauxHollowsHelper.Solver.DataStructs;
 
 public struct TileSuggestion {
     public int Present;

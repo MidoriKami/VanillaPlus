@@ -3,7 +3,7 @@ using KamiToolKit.Core.Interfaces;
 using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Nodes.Layout;
 
-namespace VanillaPlus.Features.WindowBackground.Nodes;
+namespace VanillaPlus.Features.WindowBackground;
 
 /// <summary>
 /// Represents a <see cref="WindowBackgroundSetting"/>'s data for display in a <see cref="ListNode{T,TU}"/>.

@@ -20,7 +20,6 @@ using KamiToolKit.UI.Nodes.Layout;
 using KamiToolKit.UI.Overlays.UiOverlay;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
-using VanillaPlus.Features.WindowBackground.Nodes;
 
 namespace VanillaPlus.Features.WindowBackground;
 

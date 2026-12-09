@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Linq;
-using System.Numerics;
 using System.Threading.Tasks;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Controls.Builders;
+using KamiToolKit.UI;
 using Lumina.Text.ReadOnly;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
@@ -84,11 +84,11 @@ public class TargetCastBarCountdown : GameModification {
                     style.Position = style.Position with { Y = newValue };
                     SaveStyle(style);
                 })))
-            .ColorEditRow(Strings.TextNodeConfig_TextColor, style.TextColor, (Vector4?)null, newValue => {
+            .ColorEditRow(Strings.TextNodeConfig_TextColor, style.TextColor, ColorHelper.GetColor(1), newValue => {
                 style.TextColor = newValue;
                 SaveStyle(style);
             })
-            .ColorEditRow(Strings.TextNodeConfig_TextOutline, style.TextOutlineColor, (Vector4?)null, newValue => {
+            .ColorEditRow(Strings.TextNodeConfig_TextOutline, style.TextOutlineColor, ColorHelper.GetColor(23), newValue => {
                 style.TextOutlineColor = newValue;
                 SaveStyle(style);
             })

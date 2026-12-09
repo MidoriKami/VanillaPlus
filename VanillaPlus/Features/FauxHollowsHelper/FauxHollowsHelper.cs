@@ -10,6 +10,8 @@ using KamiToolKit.Services.Controllers;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 using VanillaPlus.Features.FauxHollowsHelper.Solver;
+using VanillaPlus.Features.FauxHollowsHelper.Solver.DataStructs;
+using VanillaPlus.Features.FauxHollowsHelper.Solver.Enums;
 
 namespace VanillaPlus.Features.FauxHollowsHelper;
 
