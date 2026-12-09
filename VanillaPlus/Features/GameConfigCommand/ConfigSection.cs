@@ -1,4 +1,4 @@
-﻿namespace VanillaPlus.Features.GameConfigCommand;
+namespace VanillaPlus.Features.GameConfigCommand;
 
 /// <summary>
 /// Enumeration used to differentiate different sections of IGameConfig

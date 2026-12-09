@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
@@ -14,11 +14,10 @@ public class MacroLineNumbers : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_MacroLineNumbers,
         Description = Strings.ModificationDescription_MacroLineNumbers,
+        ImageName = "MacroLineNumbers.png",
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami"],
     };
-
-    public override string ImageName => "MacroLineNumbers.png";
 
     private AddonController? macroAddonController;
 

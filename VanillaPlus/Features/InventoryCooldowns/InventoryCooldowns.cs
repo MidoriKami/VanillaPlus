@@ -10,12 +10,11 @@ public class InventoryCooldowns : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_InventoryCooldowns,
         Description = Strings.ModificationDescription_InventoryCooldowns,
+        ImageName = "InventoryCooldowns.png",
         Type = ModificationType.UserInterface,
         SubType = ModificationSubType.Inventory,
         Authors = ["Haselnussbomber"],
     };
-
-    public override string ImageName => "InventoryCooldowns.png";
 
     private ExpandedInventoryController? expandedInventoryController;
     private LargeInventoryController? largeInventoryController;

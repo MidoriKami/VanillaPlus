@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using Dalamud.Game.ClientState.Fates;
 using Dalamud.Plugin.Services;

@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.UI.Nodes;
 
@@ -10,9 +10,7 @@ public class IconWithCountNode : ResNode {
     private readonly TextNode countTextNode;
 
     public IconWithCountNode() {
-        iconNode = new IconImageNode {
-            FitTexture = true,
-        };
+        iconNode = new IconImageNode();
         iconNode.AttachNode(this);
 
         countTextNode = new TextNode {

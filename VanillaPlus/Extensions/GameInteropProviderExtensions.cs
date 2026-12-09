@@ -1,4 +1,5 @@
-﻿using System;
+using System;
+using System.Threading.Tasks;
 using Dalamud.Hooking;
 using Dalamud.Plugin.Services;
 
@@ -11,5 +12,10 @@ public static class GameInteropProviderExtensions {
 
         public unsafe Hook<T> HookFromVTable<T>(nint vtblAddress, int vfIndex, T detour) where T : Delegate
             => gameInteropProvider.HookFromAddress(*(nint*)(vtblAddress + vfIndex * 0x08), detour);
+
+        public async Task InitializeFromAttributesAsync(object target)
+            => await IFramework.Get().Run(() => {
+                IGameInteropProvider.Get().InitializeFromAttributes(target);
+            });
     }
 }

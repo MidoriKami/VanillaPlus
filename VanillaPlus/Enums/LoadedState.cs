@@ -1,4 +1,4 @@
-﻿namespace VanillaPlus.Enums;
+namespace VanillaPlus.Enums;
 
 public enum LoadedState {
     Unknown,

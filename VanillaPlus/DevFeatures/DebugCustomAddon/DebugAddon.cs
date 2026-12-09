@@ -1,4 +1,4 @@
-﻿// ReSharper disable RedundantOverriddenMember
+// ReSharper disable RedundantOverriddenMember
 
 using System;
 using FFXIVClientStructs.FFXIV.Component.GUI;

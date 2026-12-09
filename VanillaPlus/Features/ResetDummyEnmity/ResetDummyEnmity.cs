@@ -20,11 +20,10 @@ public class ResetDummyEnmity : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_ResetDummyEnmity,
         Description = Strings.ModificationDescription_ResetDummyEnmity,
+        ImageName = "ResetDummyEnmity.png",
         Type = ModificationType.UserInterface,
         Authors = ["Zeffuro"],
     };
-
-    public override string ImageName => "ResetDummyEnmity.png";
 
     private const int MaxEnemyCount = 8;
     private const uint StrikingDummyNameId = 541;

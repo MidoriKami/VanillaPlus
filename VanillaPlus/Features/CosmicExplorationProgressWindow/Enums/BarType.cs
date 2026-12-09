@@ -1,4 +1,4 @@
-﻿namespace VanillaPlus.Features.CosmicExplorationProgressWindow.Enums;
+namespace VanillaPlus.Features.CosmicExplorationProgressWindow.Enums;
 
 public enum BarType {
     Green = 0,

@@ -1,4 +1,5 @@
-﻿using VanillaPlus.Enums;
+using System.Threading;
+using VanillaPlus.Enums;
 
 namespace VanillaPlus.Classes;
 
@@ -6,6 +7,7 @@ public class LoadedModification(GameModification modification, LoadedState state
     public GameModification Modification { get; set; } = modification;
     public LoadedState State { get; set; } = state;
     public string ErrorMessage { get; set; } = string.Empty;
+    public CancellationTokenSource CancellationTokenSource { get; set; } = new();
 
-    public string Name => Modification.Name;
+    public string ClassName => Modification.ClassName;
 }

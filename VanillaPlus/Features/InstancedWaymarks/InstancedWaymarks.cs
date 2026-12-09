@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
-using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using System.Threading;
 using System.Threading.Tasks;
 using Dalamud.Game.Addon.Lifecycle;
 using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
@@ -26,6 +26,7 @@ public class InstancedWaymarks : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_InstancedWaymarks,
         Description = Strings.ModificationDescription_InstancedWaymarks,
+        ImageName = "InstanceWaymarks.png",
         Type = ModificationType.GameBehavior,
         Authors = ["MidoriKami"],
         CompatibilityModule = new PluginCompatibilityModule("WaymarkPresetPlugin", "MemoryMarker"),
@@ -34,34 +35,25 @@ public class InstancedWaymarks : GameModification {
     private uint previousCfc;
     private int slotClicked = -1;
     private InstancedWaymarksConfig? config;
-    private RenameAddon? renameWindow;
-
-    public override string ImageName => "InstanceWaymarks.png";
 
     public override async Task OnEnableAsync() {
         config = await InstancedWaymarksConfig.Load();
 
-        renameWindow ??= new RenameAddon {
-            Size = new Vector2(250.0f, 150.0f),
-            InternalName = "WaymarkRename",
-            Title = Strings.InstancedWaymarks_RenameWindowTitle,
-            AutoSelectAll = true,
-        };
-
         IClientState.Get().TerritoryChanged += OnTerritoryChanged;
         IContextMenu.Get().OnMenuOpened += OnMenuOpened;
-
         IAddonLifecycle.Get().RegisterListener(AddonEvent.PreDraw, "FieldMarker", OnFieldMarkerDraw);
 
-        SaveWaymarks(0);
+        await IFramework.Get().Run(() => {
+            SaveWaymarks(0);
 
-        unsafe {
-            var currentCfc = GameMain.Instance()->CurrentContentFinderConditionId;
-            if (currentCfc is not 0) {
-                LoadWaymarks(currentCfc);
-                previousCfc = currentCfc;
+            unsafe {
+                var currentCfc = GameMain.Instance()->CurrentContentFinderConditionId;
+                if (currentCfc is not 0) {
+                    LoadWaymarks(currentCfc);
+                    previousCfc = currentCfc;
+                }
             }
-        }
+        });
     }
 
     public override async Task OnDisableAsync() {
@@ -69,10 +61,9 @@ public class InstancedWaymarks : GameModification {
         IClientState.Get().TerritoryChanged -= OnTerritoryChanged;
         IContextMenu.Get().OnMenuOpened -= OnMenuOpened;
 
-        LoadWaymarks(0);
-
-        await renameWindow.DisposeAsyncSafe();
-        renameWindow = null;
+        await IFramework.Get().Run(() => {
+            LoadWaymarks(0);
+        });
 
         config = null;
     }
@@ -128,27 +119,37 @@ public class InstancedWaymarks : GameModification {
     private unsafe void RenameContextMenuAction(IMenuItemClickedArgs menuItemClickedArgs) {
         if (slotClicked is -1) return;
         if (config is null) return;
-        if (renameWindow is null) return;
+
+        var currentSlot = slotClicked;
 
         var cfc = GameMain.Instance()->CurrentContentFinderConditionId;
         string defaultName;
 
-        if (config.NamedWaymarks.TryGetValue(cfc, out var mapping) && mapping.TryGetValue(slotClicked, out var name)) {
+        if (config.NamedWaymarks.TryGetValue(cfc, out var mapping) && mapping.TryGetValue(currentSlot, out var name)) {
             defaultName = name;
         }
         else {
             defaultName = IDataManager.Get().GetExcelSheet<ContentFinderCondition>().GetRow(cfc).Name.ToString();
         }
 
-        renameWindow.OnRenameComplete = newString => {
-            config.NamedWaymarks.TryAdd(cfc, []);
-            config.NamedWaymarks[cfc].TryAdd(slotClicked, newString.ToString());
-            config.NamedWaymarks[cfc][slotClicked] = newString.ToString();
-            config.Save();
-        };
+        _ = RenameWaymarkAsync(config, cfc, currentSlot, defaultName, CancellationToken);
+    }
 
-        renameWindow.DefaultString = defaultName;
-        renameWindow.Toggle();
+    private async Task RenameWaymarkAsync(InstancedWaymarksConfig targetConfig, uint contentFinderCondition, int slot, string defaultName, CancellationToken cancellationToken) {
+        try {
+            var newName = await RenameAddon.ShowAsync(CancellationToken, defaultName);
+            if (newName is null) return;
+            if (newName == string.Empty) return;
+
+            targetConfig.NamedWaymarks.TryAdd(contentFinderCondition, []);
+            targetConfig.NamedWaymarks[contentFinderCondition].TryAdd(slot, newName);
+            targetConfig.NamedWaymarks[contentFinderCondition][slot] = newName;
+            await targetConfig.Save();
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) { }
+        catch (Exception exception) {
+            IPluginLog.Get().Error(exception, "Failed to rename a waymark preset.");
+        }
     }
 
     private static unsafe void SaveWaymarks(uint contentFinderCondition) {

@@ -42,10 +42,12 @@ internal sealed class ImageDescriptionNode : ResNode {
 
         description.String = modification.Modification.ModificationInfo.Description;
 
-        if (modification.Modification.ImageName is { } imageName) {
+        if (modification.Modification.ModificationInfo.ImageName is { } imageName) {
             Task.Run(async () => {
                 var texture = await ITextureProvider.Get().GetFromFile(Assets.GetAssetPath(imageName)).RentAsync();
                 await IFramework.Get().Run(() => {
+                    if (IsDisposed) return;
+
                     imageNode.LoadTexture(texture);
 
                     textureSize = texture.Size;

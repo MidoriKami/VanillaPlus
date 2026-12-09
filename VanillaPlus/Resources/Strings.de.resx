@@ -117,37 +117,37 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Icon" xml:space="preserve">
+  <data name="Common_Icon" xml:space="preserve">
     <value>Icon</value>
   </data>
-  <data name="SortOptionAlphabetical" xml:space="preserve">
+  <data name="Common_SortOptionAlphabetical" xml:space="preserve">
     <value>Alphabetical</value>
   </data>
-  <data name="Visibility" xml:space="preserve">
+  <data name="Common_Visibility" xml:space="preserve">
     <value>Visibility</value>
   </data>
-  <data name="Color" xml:space="preserve">
+  <data name="Common_Color" xml:space="preserve">
     <value>Color</value>
   </data>
-  <data name="Toggles" xml:space="preserve">
+  <data name="Common_Toggles" xml:space="preserve">
     <value>Toggles</value>
   </data>
-  <data name="Settings" xml:space="preserve">
+  <data name="Common_Settings" xml:space="preserve">
     <value>Settings</value>
   </data>
   <data name="Button_SavePreset" xml:space="preserve">
     <value>Save Preset</value>
   </data>
-  <data name="ChangelogBrowserTitle" xml:space="preserve">
+  <data name="Changelog_BrowserTitle" xml:space="preserve">
     <value>Vanilla Plus Changelog Browser</value>
   </data>
-  <data name="ChangelogButtonLabel" xml:space="preserve">
+  <data name="Changelog_ButtonLabel" xml:space="preserve">
     <value>Changelog</value>
   </data>
-  <data name="ChangelogTitleFormat" xml:space="preserve">
+  <data name="Changelog_TitleFormat" xml:space="preserve">
     <value>{0} Changelog</value>
   </data>
-  <data name="CommandHelpOpenBrowser" xml:space="preserve">
+  <data name="CommandHelp_OpenBrowser" xml:space="preserve">
     <value>Open Game Modification Browser</value>
   </data>
   <data name="ConfigCategory_Animations" xml:space="preserve">
@@ -202,15 +202,6 @@
     <value>Id</value>
   </data>
   <data name="CurrencyOverlay_LabelFadePercentage" xml:space="preserve">
-    <value>Fade Percentage</value>
-  </data>
-  <data name="FadeStrategyBoard_ConfigTitle" xml:space="preserve">
-    <value>Fade Strategy Board Config</value>
-  </data>
-  <data name="FadeStrategyBoard_CategoryStyleSettings" xml:space="preserve">
-    <value>Style Settings</value>
-  </data>
-  <data name="FadeStrategyBoard_LabelFadePercentage" xml:space="preserve">
     <value>Fade Percentage</value>
   </data>
   <data name="WindowBackground_ConfigTitle" xml:space="preserve">
@@ -270,7 +261,7 @@
   <data name="Label_ModAuthorBy" xml:space="preserve">
     <value>By {0}</value>
   </data>
-  <data name="ModificationBrowserTitle" xml:space="preserve">
+  <data name="ModificationBrowser_Title" xml:space="preserve">
     <value>Vanilla Plus Modification Browser</value>
   </data>
   <data name="ModificationType_Debug" xml:space="preserve">
@@ -291,23 +282,14 @@
   <data name="ModificationDescription_DisableTitleScreenMovie" xml:space="preserve">
     <value>Prevents the title screen from playing the introduction movie.</value>
   </data>
-  <data name="ModificationDescription_FadeStrategyBoard" xml:space="preserve">
-    <value>Fades the strategy board button.</value>
-  </data>
   <data name="ModificationDescription_HideDeadEnemyNamePlates" xml:space="preserve">
     <value>Hides the nameplates of enemies that are already dead.</value>
   </data>
   <data name="ModificationDescription_MiniCactpotHelper" xml:space="preserve">
     <value>Indicates which Mini Cactpot spots you should reveal next.</value>
   </data>
-  <data name="ModificationDescription_PartyFinderPresets" xml:space="preserve">
-    <value>Allows you to save and use presets for the Party Finder Recruitment window.</value>
-  </data>
   <data name="ModificationDisplay_DisableTitleScreenMovie" xml:space="preserve">
     <value>Disable Title Screen Movie</value>
-  </data>
-  <data name="ModificationDisplay_FadeStrategyBoard" xml:space="preserve">
-    <value>Fade Strategy Board</value>
   </data>
   <data name="ModificationDisplay_HideDeadEnemyNamePlates" xml:space="preserve">
     <value>Hide Dead Enemy Nameplates</value>
@@ -315,19 +297,16 @@
   <data name="ModificationDisplay_MiniCactpotHelper" xml:space="preserve">
     <value>Mini Cactpot Helper</value>
   </data>
-  <data name="ModificationDisplay_PartyFinderPresets" xml:space="preserve">
-    <value>Party Finder Presets</value>
-  </data>
   <data name="Preset_DefaultOption" xml:space="preserve">
     <value>No Presets Saved</value>
   </data>
   <data name="Preset_DontUseOption" xml:space="preserve">
     <value>Don't Use Preset</value>
   </data>
-  <data name="SearchPlaceholder" xml:space="preserve">
+  <data name="Common_SearchPlaceholder" xml:space="preserve">
     <value>Search . . .</value>
   </data>
-  <data name="SelectionPrompt" xml:space="preserve">
+  <data name="Common_SelectionPrompt" xml:space="preserve">
     <value>Please select an option on the left</value>
   </data>
   <data name="Title_MiniCactpotConfig" xml:space="preserve">
@@ -357,9 +336,6 @@ May contain bugs or crash your game.</value>
   </data>
   <data name="ModuleInfo_DeveloperDisabledLabel" xml:space="preserve">
     <value>VOM ENTWICKLER DEAKTIVIERT</value>
-  </data>
-  <data name="ModuleInfo_WarningLabel" xml:space="preserve">
-    <value>Warnung</value>
   </data>
   <data name="Tooltip_ModificationFailedToLoad" xml:space="preserve">
     <value>Failed to load, this module has been disabled</value>
@@ -398,37 +374,6 @@ Start input with '$' to search by description</value>
   </data>
   <data name="DutyTimer_CompletedMessage" xml:space="preserve">
     <value>Duty Completed in: {0}</value>
-  </data>
-  <data name="DutyLoot_Filter_All" xml:space="preserve">
-    <value>All Items</value>
-  </data>
-  <data name="DutyLoot_Filter_Equipment" xml:space="preserve">
-    <value>Equipment</value>
-  </data>
-  <data name="DutyLoot_Filter_Favorites" xml:space="preserve">
-    <value>Favorites</value>
-  </data>
-  <data name="DutyLoot_Filter_Misc" xml:space="preserve">
-    <value>Miscellaneous</value>
-  </data>
-  <data name="DutyLoot_LoadingMessage" xml:space="preserve">
-    <value>Loading loot data...</value>
-  </data>
-  <data name="DutyLoot_NoItemsMessage" xml:space="preserve">
-    <value>No loot data found for this duty.
-
-Data is provided by a external source and may be incomplete.
-
-Data will be updated as it becomes available, do not request data updates.</value>
-  </data>
-  <data name="DutyLoot_NoResultsMessage" xml:space="preserve">
-    <value>No results</value>
-  </data>
-  <data name="DutyLoot_Tooltip_InDutyButton" xml:space="preserve">
-    <value>[VanillaPlus] Open Duty Loot Preview Window</value>
-  </data>
-  <data name="DutyLoot_Tooltip_JournalButton" xml:space="preserve">
-    <value>View Loot that can be earned in this duty.</value>
   </data>
   <data name="FateEntry_LevelRangeFormat" xml:space="preserve">
     <value>Lv. {0}-{1}</value>
@@ -555,9 +500,6 @@ Use symbols {0} {1} {2} {3} {4} where you want the following values to be in the
   <data name="ModificationDescription_ClearSelectedDuties" xml:space="preserve">
     <value>When opening the Duty Finder, deselects any selected duties.</value>
   </data>
-  <data name="ModificationDescription_ClearTextInputs" xml:space="preserve">
-    <value>Allows you to clear the text in a text input, by right clicking the text input.</value>
-  </data>
   <data name="ModificationDescription_WondrousTailsProbabilities" xml:space="preserve">
     <value>Displays current line probabilities and average reroll probabilities in the Wondrous Tails Book.</value>
   </data>
@@ -643,12 +585,6 @@ Displays coordinates for the center of the HUD element.</value>
   <data name="ModificationDescription_MacroTooltips" xml:space="preserve">
     <value>Displays action tooltips when hovering over a macro with "/macroicon" set with an 'action'.</value>
   </data>
-  <data name="ModificationDescription_DebugCustomAddon" xml:space="preserve">
-    <value>A module for playing around and testing VanillaPlus features</value>
-  </data>
-  <data name="ModificationDescription_DebugGameModification" xml:space="preserve">
-    <value>A module for playing around and testing VanillaPlus features</value>
-  </data>
   <data name="ModificationDescription_SampleGameModification" xml:space="preserve">
     <value>SampleDescription</value>
   </data>
@@ -676,9 +612,6 @@ Additionally allows you to set minimum and maximum values to trigger a warning.<
   </data>
   <data name="ModificationDescription_DutyTimer" xml:space="preserve">
     <value>When completing a duty, prints the time the duty took to chat.</value>
-  </data>
-  <data name="ModificationDescription_DutyLootPreview" xml:space="preserve">
-    <value>Adds a duty loot viewer to the duty window.</value>
   </data>
   <data name="ModificationDescription_EnhancedLootWindow" xml:space="preserve">
     <value>Adds indicators to loot window items to indicate if you have unlocked that item before, or if the item is obtainable.</value>
@@ -729,9 +662,6 @@ This game modification fixes it by always triggering the normal mouse click in a
   <data name="ModificationDisplay_ClearSelectedDuties" xml:space="preserve">
     <value>Clear Selected Duties</value>
   </data>
-  <data name="ModificationDisplay_ClearTextInputs" xml:space="preserve">
-    <value>Clear Text Inputs</value>
-  </data>
   <data name="ModificationDisplay_WondrousTailsProbabilities" xml:space="preserve">
     <value>Wondrous Tails Probabilities</value>
   </data>
@@ -748,7 +678,7 @@ This game modification fixes it by always triggering the normal mouse click in a
     <value>Keybind Config Window</value>
   </data>
   <data name="AddonConfig_KeybindLabel" xml:space="preserve">
-    <value>Keybind</value>
+    <value>Tastenkombination aktivieren</value>
   </data>
   <data name="Common_Disable" xml:space="preserve">
     <value>Disable</value>
@@ -758,6 +688,9 @@ This game modification fixes it by always triggering the normal mouse click in a
   </data>
   <data name="AddonConfig_ChangeKeybind" xml:space="preserve">
     <value>Change Keybind</value>
+  </data>
+  <data name="AddonConfig_CurrentKeybindFormat" xml:space="preserve">
+    <value>Aktuelle Tastenkombination: {0}</value>
   </data>
   <data name="AddonConfig_WindowSizeLabel" xml:space="preserve">
     <value>Window Size</value>
@@ -906,12 +839,6 @@ This game modification fixes it by always triggering the normal mouse click in a
   <data name="ModificationDisplay_MacroTooltips" xml:space="preserve">
     <value>Macro Tooltips</value>
   </data>
-  <data name="ModificationDisplay_DebugCustomAddon" xml:space="preserve">
-    <value>Debug CustomAddon</value>
-  </data>
-  <data name="ModificationDisplay_DebugGameModification" xml:space="preserve">
-    <value>Debug GameModification</value>
-  </data>
   <data name="ModificationDisplay_SampleGameModification" xml:space="preserve">
     <value>SampleDisplayName</value>
   </data>
@@ -935,9 +862,6 @@ This game modification fixes it by always triggering the normal mouse click in a
   </data>
   <data name="ModificationDisplay_DutyTimer" xml:space="preserve">
     <value>Duty Timer</value>
-  </data>
-  <data name="ModificationDisplay_DutyLootPreview" xml:space="preserve">
-    <value>Duty Loot Preview</value>
   </data>
   <data name="ModificationDisplay_EnhancedLootWindow" xml:space="preserve">
     <value>Enhanced Loot Window</value>
@@ -1138,7 +1062,7 @@ This game modification fixes it by always triggering the normal mouse click in a
     <value>Dead or Alive Mode</value>
   </data>
   <data name="ResourceBarPercentages_ShowDecimalsBelowHundred" xml:space="preserve">
-    <value>Show Decimals Only While Below 100%</value>
+    <value>Dezimalstellen nur unter 100 % anzeigen</value>
   </data>
   <data name="ResourceBarPercentages_ShowOnParameterWidget" xml:space="preserve">
     <value>Show on Parameter Widget</value>
@@ -1203,10 +1127,7 @@ This game modification fixes it by always triggering the normal mouse click in a
   <data name="ShowAetherCurrents_Tooltip" xml:space="preserve">
     <value>Aether Current</value>
   </data>
-  <data name="Title_DutyLootPreview" xml:space="preserve">
-    <value>Duty Loot Preview</value>
-  </data>
-  <data name="VersionLabelFormat" xml:space="preserve">
+  <data name="Common_VersionLabelFormat" xml:space="preserve">
     <value>Version {0}</value>
   </data>
   <data name="ForcedCutsceneSounds_CategoryToggles" xml:space="preserve">
@@ -1796,9 +1717,6 @@ Deaktiviere ihn in Hasel Tweaks, um VanillaPlus zu verwenden.</value>
   <data name="CurrencyWarning_LabelTooltipTextColor" xml:space="preserve">
     <value>Tooltip Text Color</value>
   </data>
-  <data name="DutyLootPreview_WarningPendingRemoval" xml:space="preserve">
-    <value>Pending Removal in Patch 7.56</value>
-  </data>
   <data name="Error_CriticalUnloadFailed" xml:space="preserve">
     <value>Critical Error: Module failed to load, and errored again while unloading.</value>
   </data>
@@ -1864,15 +1782,6 @@ Usage: /gameconfig &lt;system|ui|control&gt; &lt;option&gt; &lt;value&gt;</value
     <value>Allows you to navigate 'up' a layer by right clicking on the map.
 
 Must hold shift while right clicking to nav up.</value>
-  </data>
-  <data name="DutyLootPreview_SourceDungeonChest" xml:space="preserve">
-    <value>Dungeon Chest</value>
-  </data>
-  <data name="ModificationDisplay_BetterEmoteWindow" xml:space="preserve">
-    <value>Better Emote Window</value>
-  </data>
-  <data name="ModificationDescription_BetterEmoteWindow" xml:space="preserve">
-    <value>Improves the Emote window layout and previews targeted and untargeted emote text.</value>
   </data>
   <data name="ModificationDisplay_LogSubtitles" xml:space="preserve">
       <value>Log Subtitles</value>

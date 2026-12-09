@@ -1,10 +1,9 @@
-﻿using System.Numerics;
+using System.Numerics;
 using System.Threading.Tasks;
 using Dalamud.Plugin.Services;
 using KamiToolKit.UI.Overlays.UiOverlay;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
-using VanillaPlus.Features.ZoneTransitionLabels.Nodes;
 
 namespace VanillaPlus.Features.ZoneTransitionLabels;
 
@@ -12,11 +11,10 @@ public class ZoneTransitionLabels : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_ZoneTransitionLabels,
         Description = Strings.ModificationDescription_ZoneTransitionLabels,
+        ImageName = "ZoneTransitionLabels/ZoneTransitionLabels.png",
         Type = ModificationType.NewOverlay,
         Authors = ["Abyeon"],
     };
-
-    public override string ImageName => "ZoneTransitionLabels/ZoneTransitionLabels.png";
 
     private OverlayController? overlayController;
     private ZoneWatcher? zoneWatcher;

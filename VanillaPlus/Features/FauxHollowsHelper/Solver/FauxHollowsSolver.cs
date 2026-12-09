@@ -4,6 +4,8 @@ using System.Linq;
 
 using LuminaSupplemental.Excel.Model;
 using LuminaSupplemental.Excel.Services;
+using VanillaPlus.Features.FauxHollowsHelper.Solver.DataStructs;
+using VanillaPlus.Features.FauxHollowsHelper.Solver.Enums;
 
 namespace VanillaPlus.Features.FauxHollowsHelper.Solver;
 

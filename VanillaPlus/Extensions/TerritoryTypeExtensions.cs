@@ -1,4 +1,4 @@
-﻿using Dalamud.Plugin.Services;
+using Dalamud.Plugin.Services;
 using Lumina.Excel.Sheets;
 
 namespace VanillaPlus.Extensions;

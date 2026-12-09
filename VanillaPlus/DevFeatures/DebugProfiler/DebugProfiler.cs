@@ -1,4 +1,4 @@
-﻿// ReSharper disable RedundantUnsafeContext
+// ReSharper disable RedundantUnsafeContext
 
 using System;
 using System.Collections.Generic;
@@ -104,12 +104,10 @@ public class DebugProfiler : GameModification {
         var taskCheckboxes = new List<CheckboxNode>();
 
         nodeBuilder.VerticalList(configBuilder => configBuilder
-            .Row("Hitch Threshold (μs)", thresholdBuilder => thresholdBuilder
-                .InputInt(config.HitchThreshold, 50, 50000, newValue => {
-                    config.HitchThreshold = newValue;
-                    config.Save();
-                })
-            )
+            .InputIntRow("Hitch Threshold (μs)", config.HitchThreshold, 50, 50000, newValue => {
+                config.HitchThreshold = newValue;
+                config.Save();
+            })
             .Spacer(10.0f)
             .HorizontalList(
                 buttonBuilder => buttonBuilder
