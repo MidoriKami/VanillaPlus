@@ -167,19 +167,14 @@ public class ModificationBrowserAddon : NativeAddon {
     }
 
     private void OnSearchInputReceived(ReadOnlySeString input) {
-        var searchText = input.ToString();
-        try {
-            searchRegex = new Regex(searchText, RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
-            listNode?.Options = GetModifications();
-            listNode?.ResetScroll();
+        searchRegex = input.AsRegex();
 
-            if (System.SystemConfig.PersistSearch) {
-                System.SystemConfig.CurrentSearch = searchText;
-                System.SystemConfig.Save();
-            }
-        }
-        catch (RegexParseException) {
-            searchRegex = null;
+        listNode?.Options = GetModifications();
+        listNode?.ResetScroll();
+
+        if (System.SystemConfig.PersistSearch) {
+            System.SystemConfig.CurrentSearch = input.ToString();
+            System.SystemConfig.Save();
         }
     }
 
