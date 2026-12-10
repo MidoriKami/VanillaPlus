@@ -353,14 +353,14 @@
     <value>重新尝试兼容性检查</value>
   </data>
   <data name="CompatibilityModule_ActivePluginMessage" xml:space="preserve">
-    <value>冲突插件“{1}”已加载，无法启用“{0}”。若要使用 VanillaPlus 中的此功能，请禁用该插件。</value>
+    <value>在冲突插件 “{1}” 已加载时，无法启用 “{0}”。请禁用该插件，以在 VanillaPlus 中使用此功能。</value>
   </data>
   <data name="CompatibilityModule_SimpleTweaksActive" xml:space="preserve">
-    <value>Simple Tweaks 中已启用“{0}”。
-对应功能 ID：
+    <value>Simple Tweaks 中已启用 “{0}”。
+对应调整项 ID:
 {1}
 
-若要使用 VanillaPlus 版本，请在 Simple Tweaks 中禁用该功能。</value>
+请在 Simple Tweaks 中禁用该项，以使用 VanillaPlus。</value>
   </data>
   <data name="Tooltip_SavePreset" xml:space="preserve">
     <value>[VanillaPlus]: 将当前设置保存为预设</value>
@@ -1672,14 +1672,14 @@
     <value>[BiggerConfigWindow] 无法调整配置窗口的大小，高度可能过大。</value>
   </data>
   <data name="CompatibilityModule_HaselTweaksActive" xml:space="preserve">
-    <value>Hasel Tweaks 中已启用“{0}”。
-对应功能 ID：
+    <value>Hasel Tweaks 中已启用 “{0}”。
+对应调整项 ID:
 {1}
 
-若要使用 VanillaPlus 版本，请在 Hasel Tweaks 中禁用该功能。</value>
+请在 Hasel Tweaks 中禁用该项，以使用 VanillaPlus。</value>
   </data>
   <data name="CompatibilityModule_QuestAwayAetherytesActive" xml:space="preserve">
-    <value>“{0}”与 QuestAWAY 的“Aetherytes always in front”功能冲突。若要使用 VanillaPlus 版本，请在 QuestAWAY 中禁用该选项。</value>
+    <value>“{0}” 与 QuestAWAY 的 “Aetherytes always in front” 功能冲突。请在 QuestAWAY 中禁用该选项，以使用 VanillaPlus 版本。</value>
   </data>
   <data name="CurrencyOverlay_CurrencySearchTitle" xml:space="preserve">
     <value>货币搜索</value>

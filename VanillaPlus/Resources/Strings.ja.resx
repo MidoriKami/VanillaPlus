@@ -326,16 +326,16 @@
 不具合やクラッシュの恐れがあります。</value>
   </data>
   <data name="ModuleInfo_ExperimentalLabel" xml:space="preserve">
-    <value>実験的機能</value>
+    <value>EXPERIMENTAL FEATURE</value>
   </data>
   <data name="ModuleInfo_CompatibilityErrorLabel" xml:space="preserve">
-    <value>互換性エラー</value>
+    <value>COMPATIBILITY ERROR</value>
   </data>
   <data name="ModuleInfo_LoadUnloadErrorLabel" xml:space="preserve">
-    <value>読み込み/アンロードエラー</value>
+    <value>LOAD/UNLOAD ERROR</value>
   </data>
   <data name="ModuleInfo_DeveloperDisabledLabel" xml:space="preserve">
-    <value>開発者により無効化</value>
+    <value>DEVELOPER DISABLED</value>
   </data>
   <data name="Tooltip_ModificationFailedToLoad" xml:space="preserve">
     <value>読み込みに失敗しました。このモジュールは無効化されています。</value>
@@ -353,14 +353,14 @@
     <value>互換性チェックを再試行</value>
   </data>
   <data name="CompatibilityModule_ActivePluginMessage" xml:space="preserve">
-    <value>競合するプラグイン「{1}」が読み込まれている間、「{0}」は有効にできません。VanillaPlus でこの機能を使うには、そのプラグインを無効にしてください。</value>
+    <value>“{0}” cannot be enabled while the conflicting plugin “{1}” is loaded. Disable that plugin to use this feature in VanillaPlus.</value>
   </data>
   <data name="CompatibilityModule_SimpleTweaksActive" xml:space="preserve">
-    <value>「{0}」は Simple Tweaks ですでに有効です。
-該当する機能のID：
+    <value>Simple Tweaks already has “{0}” enabled.
+Matching tweak ID:
 {1}
 
-VanillaPlus 版を使用するには、Simple Tweaks でその機能を無効にしてください。</value>
+Disable it in Simple Tweaks to use VanillaPlus.</value>
   </data>
   <data name="Tooltip_SavePreset" xml:space="preserve">
     <value>[VanillaPlus]: 現在の設定をプリセットに保存</value>
@@ -1675,14 +1675,14 @@ VanillaPlus 版を使用するには、Simple Tweaks でその機能を無効に
     <value>[より大きな設定ウィンドウ] 設定ウィンドウを拡大できません。高さが大きくなりすぎます。</value>
   </data>
   <data name="CompatibilityModule_HaselTweaksActive" xml:space="preserve">
-    <value>「{0}」は Hasel Tweaks ですでに有効です。
-該当する機能のID：
+    <value>Hasel Tweaks already has “{0}” enabled.
+Matching tweak ID:
 {1}
 
-VanillaPlus 版を使用するには、Hasel Tweaks でその機能を無効にしてください。</value>
+Disable it in Hasel Tweaks to use VanillaPlus.</value>
   </data>
   <data name="CompatibilityModule_QuestAwayAetherytesActive" xml:space="preserve">
-    <value>「{0}」は QuestAWAY の「Aetherytes always in front」機能と競合します。VanillaPlus 版を使用するには、QuestAWAY でこの設定を無効にしてください。</value>
+    <value>“{0}” conflicts with QuestAWAY’s “Aetherytes always in front” feature. Disable that option in QuestAWAY to use the VanillaPlus version.</value>
   </data>
   <data name="CurrencyOverlay_CurrencySearchTitle" xml:space="preserve">
     <value>通貨検索</value>
