@@ -14,15 +14,15 @@ using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 using Task = System.Threading.Tasks.Task;
 
-namespace VanillaPlus.DevFeatures.DebugProfiler;
+namespace VanillaPlus.DevFeatures.DebugHitchDetector;
 
 #if DEBUG
 /// <summary>
 /// Debug Game Modification for use with playing around with ideas, DO NOT commit changes to this file
 /// </summary>
-public class DebugProfiler : GameModification {
+public class DebugHitchDetector : GameModification {
     public override ModificationInfo ModificationInfo => new() {
-        DisplayName = "Debug Profiler",
+        DisplayName = "Debug Hitch Detector",
         Description = "A module for profiling the native game tick for hitches.",
         Type = ModificationType.Debug,
         Authors = ["YourNameHere"],
