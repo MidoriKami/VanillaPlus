@@ -1,5 +1,8 @@
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
+using System.Numerics;
+using Dalamud.Interface;
 using Newtonsoft.Json.Linq;
 using VanillaPlus.Classes;
 
@@ -47,4 +50,10 @@ public class WindowBackgroundConfig : GameModificationConfig<WindowBackgroundCon
 
         return false;
     }
+}
+
+public class WindowBackgroundSetting {
+    public required string AddonName = string.Empty;
+    public Vector4 Color = KnownColor.Black.Vector() with { W = 0.50f };
+    public Vector4 PaddingVector = new(30.0f, 30.0f, 30.0f, 30.0f);
 }

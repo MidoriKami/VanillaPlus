@@ -1,11 +1,11 @@
-﻿using System.Drawing;
+using System.Drawing;
+using System.Numerics;
 using System.Threading.Tasks;
-using Dalamud.Interface;
 using Dalamud.Plugin.Services;
+using KamiToolKit.Controls.Builders;
 using KamiToolKit.UI.Overlays.UiOverlay;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
-using VanillaPlus.Native.Addons;
 
 namespace VanillaPlus.Features.BetterCursor;
 
@@ -13,42 +13,16 @@ public class BetterCursor : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_BetterCursor,
         Description = Strings.ModificationDescription_BetterCursor,
+        ImageName = "BetterCursor.png",
         Authors = ["MidoriKami"],
         Type = ModificationType.UserInterface,
     };
 
     private OverlayController? overlayController;
-
     private BetterCursorConfig? config;
-    private ConfigAddon? configWindow;
-
-    public override string ImageName => "BetterCursor.png";
 
     public override async Task OnEnableAsync() {
         config = await BetterCursorConfig.Load();
-
-        configWindow = new ConfigAddon {
-            InternalName = "BetterCursorConfig",
-            Title = Strings.BetterCursor_ConfigTitle,
-            Config = config,
-        };
-
-        configWindow.AddCategory(Strings.BetterCursor_CategoryStyle)
-            .AddColorEdit(Strings.Color, nameof(config.Color), KnownColor.White.Vector())
-            .AddInputFloat(Strings.BetterCursor_LabelSize, 16, 16..512, nameof(config.Size));
-
-        configWindow.AddCategory(Strings.BetterCursor_CategoryFunctions)
-            .AddCheckbox(Strings.BetterCursor_EnableAnimation, nameof(config.Animations))
-            .AddCheckbox(Strings.BetterCursor_HideOnCameraMove, nameof(config.HideOnCameraMove));
-
-        configWindow.AddCategory(Strings.Visibility)
-            .AddCheckbox(Strings.BetterCursor_OnlyShowInCombat, nameof(config.OnlyShowInCombat))
-            .AddCheckbox(Strings.BetterCursor_OnlyShowInDuties, nameof(config.OnlyShowInDuties));
-
-        configWindow.AddCategory(Strings.BetterCursor_CategoryIconSelection)
-            .AddSelectIcon(Strings.Icon, nameof(config.IconId));
-
-        OpenConfigAction = configWindow.Toggle;
 
         await IFramework.Get().Run(() => {
             overlayController = new OverlayController();
@@ -62,9 +36,57 @@ public class BetterCursor : GameModification {
         await IFramework.Get().Run(() => overlayController?.Dispose());
         overlayController = null;
 
-        await configWindow.DisposeAsyncSafe();
-        configWindow = null;
-
         config = null;
     }
+
+    public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
+        .Spacer(10.0f)
+        .VerticalList(listBuilder => listBuilder
+            .TextCentered(Strings.BetterCursor_CategoryStyle, 18)
+            .Spacer(2.0f)
+            .Separator()
+            .Spacer(6.0f)
+            .ColorEditRow(Strings.Common_Color, config?.Color ?? Vector4.One, KnownColor.White, newValue => {
+                config?.Color = newValue;
+                config?.Save();
+            })
+            .FloatSliderRow(Strings.BetterCursor_LabelSize, config?.Size ?? 96.0f, 16.0f, 512.0f, newValue => {
+                config?.Size = newValue;
+                config?.Save();
+            })
+            .Spacer(10.0f)
+            .TextCentered(Strings.BetterCursor_CategoryFunctions, 18)
+            .Spacer(2.0f)
+            .Separator()
+            .Spacer(6.0f)
+            .CheckboxRow(Strings.BetterCursor_EnableAnimation, config?.Animations ?? false, newValue => {
+                config?.Animations = newValue;
+                config?.Save();
+            })
+            .CheckboxRow(Strings.BetterCursor_HideOnCameraMove, config?.HideOnCameraMove ?? false, newValue => {
+                config?.HideOnCameraMove = newValue;
+                config?.Save();
+            })
+            .Spacer(10.0f)
+            .TextCentered(Strings.Common_Visibility, 18)
+            .Spacer(2.0f)
+            .Separator()
+            .Spacer(6.0f)
+            .CheckboxRow(Strings.BetterCursor_OnlyShowInCombat, config?.OnlyShowInCombat ?? false, newValue => {
+                config?.OnlyShowInCombat = newValue;
+                config?.Save();
+            })
+            .CheckboxRow(Strings.BetterCursor_OnlyShowInDuties, config?.OnlyShowInDuties ?? false, newValue => {
+                config?.OnlyShowInDuties = newValue;
+                config?.Save();
+            })
+            .Spacer(10.0f)
+            .TextCentered(Strings.BetterCursor_CategoryIconSelection, 18)
+            .Spacer(2.0f)
+            .Separator()
+            .Spacer(6.0f)
+            .IconSelect(Strings.Common_Icon, config?.IconId ?? 60498, newValue => {
+                config?.IconId = newValue;
+                config?.Save();
+            }));
 }

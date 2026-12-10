@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using VanillaPlus.Features.FauxHollowsHelper.Solver.DataStructs;
+using VanillaPlus.Features.FauxHollowsHelper.Solver.Enums;
 
 namespace VanillaPlus.Features.FauxHollowsHelper.Solver;
 

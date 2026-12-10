@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using System.Threading.Tasks;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Services.Controllers;
@@ -14,6 +14,7 @@ public class CosmicExplorationProgressWindow : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_CosmicExplorationProgressWindow,
         Description = Strings.ModificationDescription_CosmicExplorationProgressWindow,
+        ImageName = "CosmicExplorationProgressWindow.png",
         Type = ModificationType.NewWindow,
         Authors = ["salanth357"],
     };
@@ -22,8 +23,6 @@ public class CosmicExplorationProgressWindow : GameModification {
     private CircleButtonNode? hudShowNode;
 
     private AddonController? wksHudController;
-
-    public override string ImageName => "CosmicExplorationProgressWindow.png";
 
     public override async Task OnEnableAsync() {
         progressAddon = new CosmicExplorationProgressAddon {

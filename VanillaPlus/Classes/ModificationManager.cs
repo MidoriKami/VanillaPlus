@@ -1,7 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Threading;
 using System.Threading.Tasks;
 using Dalamud.Plugin;
 using Dalamud.Plugin.Services;
@@ -31,7 +32,7 @@ public class ModificationManager : IAsyncDisposable {
 
             loadedModifications.Add(newLoadedModification);
 
-            if (System.SystemConfig.EnabledModifications.Contains(gameMod.Name)) {
+            if (System.SystemConfig.EnabledModifications.Contains(gameMod.ClassName)) {
                 if (System.SystemConfig.SafeMode) {
                     TryEnableModification(newLoadedModification).GetAwaiter().GetResult();
                 }
@@ -53,16 +54,10 @@ public class ModificationManager : IAsyncDisposable {
 
         if (System.SystemConfig.SafeMode) {
             IPluginLog.Get().Debug("Disposing in safemode, all modules will be unloaded sequentially.");
-
-            foreach (var modification in loadedModifications.Where(mod => mod.State is LoadedState.Enabled)) {
-                TryDisableModification(modification, false).GetAwaiter().GetResult();
-            }
         }
-        else {
-            await Task.WhenAll(loadedModifications
-                .Where(loadedMod => loadedMod.State is LoadedState.Enabled)
-                .Select(module => Task.Run(() => TryDisableModification(module, false)))
-            );
+
+        foreach (var modification in loadedModifications.Where(mod => mod.State is LoadedState.Enabled)) {
+            await TryDisableModification(modification, false);
         }
     }
 
@@ -74,9 +69,6 @@ public class ModificationManager : IAsyncDisposable {
         try {
             await Task.WhenAll(loadedModifications.Select(ReevaluateCompatibilityAsync));
         }
-        catch (Exception exception) {
-            IPluginLog.Get().Error(exception, "Failed to reload modification compatibility");
-        }
         finally {
             await NotifyModificationStateChanged();
         }
@@ -87,7 +79,7 @@ public class ModificationManager : IAsyncDisposable {
 
         switch (modification.State) {
             case LoadedState.Enabled when !compatibilityModule.ShouldLoadGameModification():
-                IPluginLog.Get().Warning($"Loaded plugins have changed, and {modification.Name} is now no longer allowed to be enabled");
+                IPluginLog.Get().Warning($"Loaded plugins have changed, and {modification.ClassName} is now no longer allowed to be enabled");
                 await TryDisableModification(modification, false);
 
                 if (modification.State is LoadedState.Disabled) {
@@ -96,7 +88,7 @@ public class ModificationManager : IAsyncDisposable {
                 break;
 
             case LoadedState.CompatError when compatibilityModule.ShouldLoadGameModification():
-                IPluginLog.Get().Info($"Loaded plugins have changed, and {modification.Name} is now allowed to be enabled");
+                IPluginLog.Get().Info($"Loaded plugins have changed, and {modification.ClassName} is now allowed to be enabled");
                 await TryEnableModification(modification);
                 break;
         }
@@ -110,83 +102,86 @@ public class ModificationManager : IAsyncDisposable {
 
     private static async Task TryEnableModification(LoadedModification modification) {
         if (modification.State is LoadedState.Errored) {
-            IPluginLog.Get().Error($"[{modification.Name}] Attempted to enable errored modification");
+            IPluginLog.Get().Error($"[{modification.ClassName}] Attempted to enable errored modification");
             return;
         }
 
         try {
-            IPluginLog.Get().Info($"Enabling {modification.Name}");
+            IPluginLog.Get().Info($"Enabling {modification.ClassName}");
 
             if (modification.Modification.ModificationInfo is { DisabledReason: { } disabledReason }) {
                 modification.State = LoadedState.ForceDisabled;
                 modification.ErrorMessage = disabledReason;
 
-                IPluginLog.Get().Warning($"[{modification.Name}] Force Disabled. \n{disabledReason}");
-                IPluginLog.Get().Warning($"Aborted enabling {modification.Name}");
+                IPluginLog.Get().Warning($"[{modification.ClassName}] Force Disabled. \n{disabledReason}");
+                IPluginLog.Get().Warning($"Aborted enabling {modification.ClassName}");
                 return;
             }
 
             if (modification.Modification.ModificationInfo.CompatibilityModule is { } compatibilityModule && !compatibilityModule.ShouldLoadGameModification()) {
                 var errorMessage = SetCompatibilityError(modification, compatibilityModule);
 
-                IPluginLog.Get().Warning($"[{modification.Name}] {errorMessage}");
-                IPluginLog.Get().Warning($"Aborted enabling {modification.Name}");
+                IPluginLog.Get().Warning($"[{modification.ClassName}] {errorMessage}");
+                IPluginLog.Get().Warning($"Aborted enabling {modification.ClassName}");
                 return;
             }
 
+            modification.CancellationTokenSource.Dispose();
+            modification.CancellationTokenSource = new CancellationTokenSource();
+            modification.Modification.CancellationToken = modification.CancellationTokenSource.Token;
             await modification.Modification.OnEnableAsync();
 
             modification.State = LoadedState.Enabled;
             modification.ErrorMessage = string.Empty;
 
-            IPluginLog.Get().Info($"Successfully Enabled {modification.Name}");
+            IPluginLog.Get().Info($"Successfully Enabled {modification.ClassName}");
 
-            if (System.SystemConfig.EnabledModifications.Add(modification.Name)) {
+            if (System.SystemConfig.EnabledModifications.Add(modification.ClassName)) {
                 await System.SystemConfig.Save();
             }
         }
         catch (Exception e) {
             modification.State = LoadedState.Errored;
             modification.ErrorMessage = Strings.Tooltip_ModificationFailedToLoad;
-            IPluginLog.Get().Error(e, $"Error while enabling {modification.Name}, attempting to disable");
+            IPluginLog.Get().Error(e, $"Error while enabling {modification.ClassName}, attempting to disable");
 
             try {
-
+                await modification.CancellationTokenSource.CancelAsync();
                 await modification.Modification.OnDisableAsync();
 
-                IPluginLog.Get().Info($"Successfully disabled erroring modification {modification.Name}");
+                IPluginLog.Get().Info($"Successfully disabled erroring modification {modification.ClassName}");
             }
             catch (Exception fatal) {
                 modification.ErrorMessage = Strings.Error_CriticalUnloadFailed;
-                IPluginLog.Get().Error(fatal, $"Critical Error while trying to unload erroring modification: {modification.Name}");
+                IPluginLog.Get().Error(fatal, $"Critical Error while trying to unload erroring modification: {modification.ClassName}");
             }
         }
     }
 
     private static async Task TryDisableModification(LoadedModification modification, bool removeFromList = true) {
         if (modification.State is LoadedState.Errored) {
-            IPluginLog.Get().Error($"[{modification.Name}] Attempted to disable errored modification");
+            IPluginLog.Get().Error($"[{modification.ClassName}] Attempted to disable errored modification");
             return;
         }
 
         try {
-            IPluginLog.Get().Info($"Disabling {modification.Name}");
+            IPluginLog.Get().Info($"Disabling {modification.ClassName}");
 
+            await modification.CancellationTokenSource.CancelAsync();
             await modification.Modification.OnDisableAsync();
 
-            modification.Modification.OpenConfigAction = null;
             modification.State = LoadedState.Disabled;
             modification.ErrorMessage = string.Empty;
 
-            IPluginLog.Get().Debug($"Successfully Disabled {modification.Name}");
+            IPluginLog.Get().Debug($"Successfully Disabled {modification.ClassName}");
         }
         catch (Exception e) {
             modification.State = LoadedState.Errored;
-            IPluginLog.Get().Error(e, $"Failed to Disable {modification.Name}");
+            IPluginLog.Get().Error(e, $"Failed to Disable {modification.ClassName}");
         }
 
         if (removeFromList) {
-            System.SystemConfig.EnabledModifications.Remove(modification.Name);
+            System.SystemConfig.EnabledModifications.Remove(modification.ClassName);
             await System.SystemConfig.Save();
         }
     }
@@ -204,7 +199,7 @@ public class ModificationManager : IAsyncDisposable {
             }
         }
         catch (Exception exception) {
-            IPluginLog.Get().Error(exception, $"Failed to toggle {modification.Name}");
+            IPluginLog.Get().Error(exception, $"Failed to toggle {modification.ClassName}");
         }
         finally {
             await NotifyModificationStateChanged();

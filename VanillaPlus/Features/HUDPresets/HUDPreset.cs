@@ -1,4 +1,5 @@
-﻿using System.Linq;
+using System;
+using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
 using Dalamud.Plugin.Services;
@@ -17,11 +18,11 @@ public class HUDPresets : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_HUDPresets,
         Description = Strings.ModificationDescription_HUDPresets,
+        ImageName = "HUDPresets.png",
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami"],
+        IsExperimental = true,
     };
-
-    public override string ImageName => "HUDPresets.png";
 
     private AddonController? hudLayoutController;
     private StringDropDownNode? presetDropdownNode;
@@ -32,16 +33,7 @@ public class HUDPresets : GameModification {
     private TextButtonNode? deleteButtonNode;
     private TextButtonNode? saveButtonNode;
 
-    private RenameAddon? renameAddon;
-
     public override async Task OnEnableAsync() {
-        renameAddon = new RenameAddon {
-            Size = new Vector2(250.0f, 150.0f),
-            InternalName = "PresetNameWindow",
-            Title = Strings.HUDPresets_RenameTitle,
-            DepthLayer = 6,
-        };
-
         unsafe {
             hudLayoutController = new AddonController {
                 AddonName = "_HudLayoutWindow",
@@ -57,9 +49,6 @@ public class HUDPresets : GameModification {
     public override async Task OnDisableAsync() {
         await hudLayoutController.DisposeAsyncSafe();
         hudLayoutController = null;
-
-        await renameAddon.DisposeAsyncSafe();
-        renameAddon = null;
     }
 
     private unsafe void SetupHudLayoutWindow(AtkUnitBase* addon) {
@@ -194,17 +183,19 @@ public class HUDPresets : GameModification {
         }
     }
 
-    private void SaveCurrentLayout() {
-        if (renameAddon is null) return;
+    private async void SaveCurrentLayout() {
+        try {
+            var newName = await RenameAddon.ShowAsync(CancellationToken, placeholderString: Strings.HUDPresets_PlaceholderNewPreset);
+            if (newName is null) return;
 
-        renameAddon.PlaceholderString = Strings.HUDPresets_PlaceholderNewPreset;
-        renameAddon.DefaultString = string.Empty;
-        renameAddon.OnRenameComplete = newName => {
-            HUDPresetManager.SavePreset(newName.ToString());
-            presetDropdownNode?.Options = HUDPresetManager.GetPresetNames();
-        };
-
-        renameAddon.Toggle();
+            await IFramework.Get().Run(() => {
+                HUDPresetManager.SavePreset(newName);
+                presetDropdownNode?.Options = HUDPresetManager.GetPresetNames();
+            }, CancellationToken);
+        }
+        catch (Exception exception) {
+            IPluginLog.Get().Error(exception, "Failed to save the current HUD layout as a preset.");
+        }
     }
 
     private void OverwriteSelectedPreset() {

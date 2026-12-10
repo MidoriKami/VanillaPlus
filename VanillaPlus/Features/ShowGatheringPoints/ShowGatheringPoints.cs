@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using System.Threading.Tasks;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
@@ -12,13 +12,12 @@ public class ShowGatheringPoints : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_ShowGatheringPoints,
         Description = Strings.ModificationDescription_ShowGatheringPoints,
+        ImageName = "ShowGatheringPoint.png",
         Type = ModificationType.UserInterface,
         SubType = ModificationSubType.Map,
         Authors = ["MidoriKami"],
         CompatibilityModule = new QuestAwayCompatabilityModule(),
     };
-
-    public override string ImageName => "ShowGatheringPoint.png";
 
     private MapOverlayController? mapOverlayController;
 

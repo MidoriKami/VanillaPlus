@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
@@ -20,12 +20,11 @@ public class BetterInterruptableCastBars : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_BetterInterruptableCastBars,
         Description = Strings.ModificationDescription_BetterInterruptableCastBars,
+        ImageName = "BetterInterruptableCastBars.png",
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami"],
         CompatibilityModule = new SimpleTweaksCompatibilityModule("UiAdjustments@ImprovedInterruptableCastbars"),
     };
-
-    public override string ImageName => "BetterInterruptableCastBars.png";
 
     private AddonController? targetInfoCastbarController;
     private ImageNode? targetInfoCastbarPulseNode;

@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using Dalamud.Game.Gui.NamePlate;
 using Dalamud.Plugin.Services;
@@ -13,11 +13,10 @@ public class DutyPortalNameplateOffset : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_DutyPortalNameplateOffset,
         Description = Strings.ModificationDescription_DutyPortalNameplateOffset,
+        ImageName = "DutyPortalNameplateOffset.png",
         Type = ModificationType.UserInterface,
         Authors = ["Epinephren"],
     };
-
-    public override string ImageName => "DutyPortalNameplateOffset.png";
 
     // Slightly below SE's current elevated raid nameplate height.
     private const float RaisedNameplateY = 3.1f;

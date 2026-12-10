@@ -36,10 +36,19 @@ public class ModificationBrowserAddon : NativeAddon {
             .Spacer(5.0f)
             .BuildAction(BuildMainSplit)
         ).AttachNode(this);
+    }
 
-        if (System.SystemConfig.PersistSearch) {
+    protected override unsafe void OnUpdate(AtkUnitBase* addon) {
+        base.OnUpdate(addon);
+
+        moduleInfoNode?.UpdateConfigUi();
+    }
+
+    protected override void OnPostTextSetup() {
+        base.OnPostTextSetup();
+
+        if (System.SystemConfig.PersistSearch && !System.SystemConfig.CurrentSearch.IsNullOrEmpty()) {
             textInputNode?.String = System.SystemConfig.CurrentSearch;
-            OnSearchInputReceived(System.SystemConfig.CurrentSearch);
         }
     }
 
@@ -57,8 +66,8 @@ public class ModificationBrowserAddon : NativeAddon {
         selectedCategory = BrowserSelectedCategory.All;
     }
 
-    private void BuildSearchBar(NodeBuilder builder) => builder
-        .RatioSplit([0.98f, 0.02f],
+    private void BuildSearchBar(NodeBuilder builder) {
+        builder.RatioSplit([0.98f, 0.02f],
             ratioConfigure => {
                 ratioConfigure.FitContents = false;
                 ratioConfigure.ShowSeparators = false;
@@ -73,17 +82,19 @@ public class ModificationBrowserAddon : NativeAddon {
                 }, checkboxConfig => {
                     checkboxConfig.TextTooltip = Strings.ModificationBrowser_PersistSearchTooltip;
                 }));
+    }
 
-    private void BuildMainSplit(NodeBuilder obj) => obj
-        .RatioSplit([0.35f, 0.65f], ratioConfigure => {
+    private void BuildMainSplit(NodeBuilder obj) {
+        obj.RatioSplit([0.35f, 0.65f], ratioConfigure => {
                 ratioConfigure.FitContents = false;
                 ratioConfigure.LayoutFill = LayoutFill.Both;
             },
             BuildModificationSelection,
             BuildModificationInfo);
+    }
 
-    private void BuildModificationSelection(NodeBuilder leftSplit) => leftSplit
-        .TabBar(tabBuilder => tabBuilder
+    private void BuildModificationSelection(NodeBuilder leftSplit) {
+        leftSplit.TabBar(tabBuilder => tabBuilder
             .AddTab(Strings.ModificationBrowser_TabAll, OnTabAllClicked)
             .AddTab(Strings.ModificationBrowser_TabEnabled, OnTabEnabledClicked)
             .AddTab(Strings.ModificationBrowser_TabDisabled, OnTabDisabledClicked)
@@ -98,16 +109,19 @@ public class ModificationBrowserAddon : NativeAddon {
         .List(GetModifications(), OnModificationSelected, out listNode, configureList => {
             configureList.SelectOnNavigation = true;
         });
+    }
 
-    private void BuildModificationInfo(NodeBuilder rightSplit)
-        => rightSplit.AddNode(moduleInfoNode = new ModuleInfoNode());
+    private void BuildModificationInfo(NodeBuilder rightSplit) {
+        rightSplit.AddNode(moduleInfoNode = new ModuleInfoNode());
+    }
 
     private void OnModificationSelected(LoadedModification selectedModification) {
         moduleInfoNode?.SetModification(selectedModification);
     }
 
-    private void OnModificationStateChanged()
-        => RefreshModificationState();
+    private void OnModificationStateChanged() {
+        RefreshModificationState();
+    }
 
     private void OnTabAllClicked() {
         selectedTab = BrowserSelectedTab.All;
@@ -145,21 +159,22 @@ public class ModificationBrowserAddon : NativeAddon {
     }
 
     private void RefreshModificationList() {
-        listNode?.Options = GetModifications();
+        var modifications = GetModifications();
+        listNode?.Options = modifications;
         listNode?.ResetScroll();
         listNode?.ClearSelection();
         moduleInfoNode?.SetModification(null);
     }
 
     private void OnSearchInputReceived(ReadOnlySeString input) {
-        try {
-            searchRegex = new Regex(input.ToString(), RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
+        searchRegex = input.AsRegex();
+
+        listNode?.Options = GetModifications();
+        listNode?.ResetScroll();
+
+        if (System.SystemConfig.PersistSearch) {
             System.SystemConfig.CurrentSearch = input.ToString();
-            listNode?.Options = GetModifications();
-            listNode?.ResetScroll();
-        }
-        catch (RegexParseException) {
-            searchRegex = null;
+            System.SystemConfig.Save();
         }
     }
 

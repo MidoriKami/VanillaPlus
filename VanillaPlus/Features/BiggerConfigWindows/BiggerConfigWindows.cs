@@ -1,7 +1,7 @@
-﻿using System.Threading.Tasks;
+using System.Threading.Tasks;
+using KamiToolKit.Controls.Builders;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
-using VanillaPlus.Native.Addons;
 
 namespace VanillaPlus.Features.BiggerConfigWindows;
 
@@ -9,32 +9,18 @@ public class BiggerConfigWindows : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.BiggerConfigWindows_DisplayName,
         Description = Strings.BiggerConfigWindows_Description,
+        ImageName = "BiggerConfigWindows.png",
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami"],
     };
-
-    public override string ImageName => "BiggerConfigWindows.png";
 
     private SystemConfigController? systemConfigController;
     private CharacterConfigController? characterConfigController;
 
     private BiggerConfigWindowsConfig? config;
-    private ConfigAddon? configAddon;
 
     public override async Task OnEnableAsync() {
         config = await BiggerConfigWindowsConfig.Load();
-
-        configAddon = new ConfigAddon {
-            InternalName = "BiggerConfigWindowsConfig",
-            Title = Strings.BiggerConfigWindows_ConfigTitle,
-            Config = config,
-        };
-
-        configAddon.AddCategory(Strings.BiggerConfigWindows_CategoryGeneral)
-            .AddInputFloat(Strings.BiggerConfigWindows_SystemConfigAdditionalSize, 5, ..4000, nameof(config.SystemConfigAdditionalHeight))
-            .AddInputFloat(Strings.BiggerConfigWindows_CharacterConfigAdditionalSize, 5, ..4000, nameof(config.CharacterConfigAdditionalHeight));
-
-        OpenConfigAction = configAddon.Toggle;
 
         systemConfigController = new SystemConfigController {
             Config = config,
@@ -56,9 +42,21 @@ public class BiggerConfigWindows : GameModification {
         await systemConfigController.DisposeAsyncSafe();
         systemConfigController = null;
 
-        await configAddon.DisposeAsyncSafe();
-        configAddon = null;
-
         config = null;
     }
+
+    public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
+        .Spacer(10.0f)
+        .TextCentered(Strings.BiggerConfigWindows_CategoryGeneral, 18)
+        .Spacer(2.0f)
+        .Separator()
+        .Spacer(6.0f)
+        .InputIntRow(Strings.BiggerConfigWindows_SystemConfigAdditionalSize, (int)(config?.SystemConfigAdditionalHeight ?? 350.0f), 0, 4000, newValue => {
+            config?.SystemConfigAdditionalHeight = newValue;
+            config?.Save();
+        }, configureInput: input => input.Step = 5)
+        .InputIntRow(Strings.BiggerConfigWindows_CharacterConfigAdditionalSize, (int)(config?.CharacterConfigAdditionalHeight ?? 350.0f), 0, 4000, newValue => {
+            config?.CharacterConfigAdditionalHeight = newValue;
+            config?.Save();
+        }, configureInput: input => input.Step = 5);
 }

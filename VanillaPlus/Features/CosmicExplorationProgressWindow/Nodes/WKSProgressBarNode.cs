@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using KamiToolKit.UI.Nodes.Simplified;
 using VanillaPlus.Features.CosmicExplorationProgressWindow.Enums;
 

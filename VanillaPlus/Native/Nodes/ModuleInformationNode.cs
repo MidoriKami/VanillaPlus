@@ -14,13 +14,13 @@ internal sealed class ModuleInformationNode : ResNode, ILayoutFiller {
 
     public LayoutFill LayoutFill { get; set; } = LayoutFill.Vertical;
 
-    private readonly ModuleWarningNode? errorNode;
+    private ModuleWarningNode? errorNode;
     private readonly ModuleWarningNode? warningNode;
 
     private readonly NodeBase detailNode;
 
     public ModuleInformationNode(LoadedModification loadedModification) {
-        var gameModification = loadedModification.Modification;
+        var gameModification = loadedModification.Modification.ModificationInfo;
 
         if (loadedModification.State.IsTrouble) {
             var errorTitle = loadedModification.State.ErrorString;
@@ -30,10 +30,8 @@ internal sealed class ModuleInformationNode : ResNode, ILayoutFiller {
             errorNode.AttachNode(this);
         }
 
-        if (gameModification.IsExperimental || gameModification.WarningMessage is not null) {
-            var warningMessage = gameModification.WarningMessage ?? Strings.Tooltip_ExperimentalFeature;
-            var warningTitle = gameModification.IsExperimental ? Strings.ModuleInfo_ExperimentalLabel : Strings.ModuleInfo_WarningLabel;
-            warningNode = new ModuleWarningNode(warningTitle, warningMessage);
+        if (gameModification.IsExperimental) {
+            warningNode = new ModuleWarningNode(Strings.ModuleInfo_ExperimentalLabel, Strings.Tooltip_ExperimentalFeature);
         }
 
         detailNode = gameModification.ImageName is not null
@@ -44,16 +42,37 @@ internal sealed class ModuleInformationNode : ResNode, ILayoutFiller {
                 FontSize = 14,
                 LineSpacing = 22,
                 FontType = FontType.Axis,
-                String = gameModification.ModificationInfo.Description,
+                String = gameModification.Description,
             };
         detailNode.AttachNode(this);
 
         warningNode?.AttachNode(this);
     }
 
+    public void UpdateModificationState(LoadedModification loadedModification) {
+        errorNode?.Dispose();
+        errorNode = null;
+
+        if (loadedModification.State.IsTrouble) {
+            errorNode = new ModuleWarningNode(
+                loadedModification.State.ErrorString,
+                loadedModification.ErrorMessage,
+                61502,
+                loadedModification.State is LoadedState.CompatError
+            );
+            errorNode.AttachNode(this);
+        }
+
+        UpdateLayout();
+    }
+
     protected override void OnSizeChanged() {
         base.OnSizeChanged();
 
+        UpdateLayout();
+    }
+
+    private void UpdateLayout() {
         var footerNodeCount = (errorNode is null ? 0 : 1) + (warningNode is null ? 0 : 1);
         var footerHeight = footerNodeCount is 0 ? 0.0f : 48.0f + 12.0f;
 

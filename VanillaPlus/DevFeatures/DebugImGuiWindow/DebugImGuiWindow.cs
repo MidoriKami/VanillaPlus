@@ -28,8 +28,6 @@ public class DebugImGuiWindow : GameModification {
 
         windowSystem.AddWindow(debugWindow);
 
-        OpenConfigAction = debugWindow.Toggle;
-
         VanillaPlus.PluginInterface.UiBuilder.Draw += DrawImGui;
 
         return Task.CompletedTask;

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Numerics;
 using System.Threading.Tasks;
 using Dalamud.Hooking;
@@ -15,11 +15,10 @@ public class LockChatButton : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_LockChatButton,
         Description = Strings.ModificationDescription_LockChatButton,
+        ImageName = "LockChatButton.png",
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami"],
     };
-
-    public override string ImageName => "LockChatButton.png";
 
     private AddonController<AddonChatLog>? chatLogController;
     private PadlockButtonNode? mainPanelButton;
@@ -37,7 +36,11 @@ public class LockChatButton : GameModification {
         data = await LockChatButtonData.Load();
 
         unsafe {
-            moveDeltaHook = IGameInteropProvider.Get().HookFromAddress<AtkUnitBase.Delegates.MoveDelta>(AtkUnitBase.MemberFunctionPointers.MoveDelta, OnMoveDelta);
+            moveDeltaHook = IGameInteropProvider.Get()
+                .HookFromAddress<AtkUnitBase.Delegates.MoveDelta>(
+                    AtkUnitBase.MemberFunctionPointers.MoveDelta,
+                    OnMoveDelta
+                );
         }
 
         await moveDeltaHook.EnableAsync();

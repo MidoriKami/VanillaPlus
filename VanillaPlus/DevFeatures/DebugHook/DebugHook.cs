@@ -1,4 +1,4 @@
-﻿// ReSharper disable RedundantUnsafeContext
+// ReSharper disable RedundantUnsafeContext
 
 using System.Threading.Tasks;
 using Dalamud.Hooking;

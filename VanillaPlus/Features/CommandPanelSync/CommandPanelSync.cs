@@ -1,4 +1,4 @@
-﻿using System.Threading.Tasks;
+using System.Threading.Tasks;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.UI.Misc;
 using VanillaPlus.Classes;
@@ -66,9 +66,11 @@ public class CommandPanelSync : GameModification {
     private static bool SharedExists
         => FileHelpers.GetFileInfo("Data", "CommandPanelSync", $"Shared.v{CurrentVersion}.qpnl.dat").Exists;
 
-    private static unsafe nint QuickPanelAddress => (nint)QuickPanelModule.Instance() + sizeof(UserFileManager.UserFileEvent);
+    private static unsafe nint QuickPanelAddress
+        => (nint)QuickPanelModule.Instance() + sizeof(UserFileManager.UserFileEvent);
 
-    private static unsafe int QuickPanelSize => sizeof(QuickPanelModule) - sizeof(UserFileManager.UserFileEvent);
+    private static unsafe int QuickPanelSize
+        => sizeof(QuickPanelModule) - sizeof(UserFileManager.UserFileEvent);
 
     private static void SaveOriginal()
         => Task.Run(() => Data.SaveBinaryData(QuickPanelAddress, QuickPanelSize, "CommandPanelSync", $"Original.v{CurrentVersion}.qpnl.dat"));

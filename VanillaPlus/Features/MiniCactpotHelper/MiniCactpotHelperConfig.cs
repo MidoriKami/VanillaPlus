@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using VanillaPlus.Classes;
 
 namespace VanillaPlus.Features.MiniCactpotHelper;

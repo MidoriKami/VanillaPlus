@@ -1,4 +1,4 @@
-﻿using System.Threading.Tasks;
+using System.Threading.Tasks;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 
@@ -9,13 +9,11 @@ public class SampleGameModification : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_SampleGameModification,
         Description = Strings.ModificationDescription_SampleGameModification,
+        // ImageName = "SampleGameModification.png",
+        // IsExperimental = true,
         Type = ModificationType.Hidden,
         Authors = ["YourNameHere"],
     };
-
-    // public override string ImageName => "SampleGameModification.png";
-
-    // public override bool IsExperimental => true;
 
     public override Task OnEnableAsync() {
 

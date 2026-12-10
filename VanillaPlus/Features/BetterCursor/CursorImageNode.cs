@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.System.Input;
 using FFXIVClientStructs.FFXIV.Client.UI;
@@ -22,7 +22,6 @@ public unsafe class CursorImageNode : OverlayNode {
     public CursorImageNode() {
         imageNode = new IconImageNode {
             IconId = 60498,
-            FitTexture = true,
         };
         imageNode.AttachNode(this);
 
