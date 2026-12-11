@@ -58,9 +58,10 @@ public class CurrencyOverlay : GameModification {
 
         currencyNodes = [];
 
-        await IFramework.Get().Run(() => {
-            overlayController = new OverlayController();
+        overlayController = new OverlayController();
+        await overlayController.EnableAsync();
 
+        await IFramework.Get().Run(() => {
             foreach (var currencySetting in config.Currencies) {
                 var newCurrencyNode = BuildCurrencyNode(currencySetting);
                 currencyNodes.Add(newCurrencyNode);
@@ -70,7 +71,7 @@ public class CurrencyOverlay : GameModification {
     }
 
     public override async Task OnDisableAsync() {
-        await IFramework.Get().Run(() => overlayController?.Dispose());
+        await overlayController.DisposeAsyncSafe();
         overlayController = null;
 
         config = null;

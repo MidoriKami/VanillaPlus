@@ -27,8 +27,10 @@ public class ClockOverlay : GameModification {
     public override async Task OnEnableAsync() {
         config = await ClockOverlayConfig.Load();
 
+        overlayController = new OverlayController();
+        await overlayController.EnableAsync();
+
         await IFramework.Get().Run(() => {
-            overlayController = new OverlayController();
             overlayController.AddNode(new ClockOverlayNode {
                 Config = config,
                 Size = new Vector2(150.0f, 30.0f),
@@ -42,7 +44,7 @@ public class ClockOverlay : GameModification {
     }
 
     public override async Task OnDisableAsync() {
-        await IFramework.Get().Run(() => overlayController?.Dispose());
+        await overlayController.DisposeAsyncSafe();
         overlayController = null;
 
         config = null;

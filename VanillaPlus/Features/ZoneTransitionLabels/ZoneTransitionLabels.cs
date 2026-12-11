@@ -22,8 +22,10 @@ public class ZoneTransitionLabels : GameModification {
     public override async Task OnEnableAsync() {
         zoneWatcher = new ZoneWatcher();
 
+        overlayController = new OverlayController();
+        await overlayController.EnableAsync();
+
         await IFramework.Get().Run(() => {
-            overlayController = new OverlayController();
             overlayController.AddNode(new ZoneLabelNode(zoneWatcher) {
                 Size = new Vector2(300.0f, 30.0f),
             });
@@ -31,7 +33,7 @@ public class ZoneTransitionLabels : GameModification {
     }
 
     public override async Task OnDisableAsync() {
-        await IFramework.Get().Run(() => overlayController?.Dispose());
+        await overlayController.DisposeAsyncSafe();
         overlayController = null;
 
         zoneWatcher?.Dispose();

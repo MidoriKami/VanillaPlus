@@ -24,8 +24,10 @@ public class BetterCursor : GameModification {
     public override async Task OnEnableAsync() {
         config = await BetterCursorConfig.Load();
 
+        overlayController = new OverlayController();
+        await overlayController.EnableAsync();
+
         await IFramework.Get().Run(() => {
-            overlayController = new OverlayController();
             overlayController.AddNode(new CursorImageNode {
                 Config = config,
             });
@@ -33,7 +35,7 @@ public class BetterCursor : GameModification {
     }
 
     public override async Task OnDisableAsync() {
-        await IFramework.Get().Run(() => overlayController?.Dispose());
+        await overlayController.DisposeAsyncSafe();
         overlayController = null;
 
         config = null;

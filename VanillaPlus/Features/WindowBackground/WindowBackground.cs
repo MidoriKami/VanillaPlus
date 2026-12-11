@@ -53,9 +53,8 @@ public class WindowBackground : GameModification {
 
         config = await WindowBackgroundConfig.Load();
 
-        await IFramework.Get().Run(() => {
-            overlayController = new OverlayController();
-        });
+        overlayController = new OverlayController();
+        await overlayController.EnableAsync();
 
         unsafe {
             dynamicAddonController = new DynamicAddonController {
@@ -72,7 +71,7 @@ public class WindowBackground : GameModification {
     }
 
     public override async Task OnDisableAsync() {
-        await IFramework.Get().Run(() => overlayController?.Dispose());
+        await overlayController.DisposeAsyncSafe();
         overlayController = null;
 
         await dynamicAddonController.DisposeAsyncSafe();

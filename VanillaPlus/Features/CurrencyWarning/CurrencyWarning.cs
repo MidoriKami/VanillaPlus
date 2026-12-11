@@ -49,16 +49,17 @@ public class CurrencyWarning : GameModification {
     public override async Task OnEnableAsync() {
         config = await CurrencyWarningConfig.Load();
 
-        await IFramework.Get().Run(() => {
-            overlayController = new OverlayController();
+        overlayController = new OverlayController();
+        await overlayController.EnableAsync();
 
+        await IFramework.Get().Run(() => {
             var tooltipNode = new CurrencyTooltipNode {
                 Config = config,
                 IsVisible = false,
             };
             overlayController.AddNode(tooltipNode);
 
-            var warningNode = new CurrencyWarningOverlayNode {
+            overlayController.AddNode(new CurrencyWarningOverlayNode {
                 Config = config,
                 Size = new Vector2(48.0f, 48.0f),
                 TooltipNode = tooltipNode,
@@ -66,9 +67,7 @@ public class CurrencyWarning : GameModification {
                     config?.Position = thisNode.Position;
                     config?.Save();
                 },
-            };
-
-            overlayController.AddNode(warningNode);
+            });
         });
     }
 
