@@ -20,17 +20,20 @@ public class EnhancedWardNavigation : GameModification {
     };
 
     private AddonController? housingAddonController;
+
     private TextButtonNode? previousWardButtonNode;
     private TextButtonNode? nextWardButtonNode;
+
     private int currentWard;
 
     public override async Task OnEnableAsync() {
         unsafe {
             housingAddonController = new AddonController {
                 AddonName = "HousingSelectBlock",
-                OnSetup = SetupHousingSelectBlock,
+                OnPostSetup = SetupHousingSelectBlock,
+                OnPostRefresh = RefreshHousingSelectBlock,
+                OnPostRequestedUpdate = RefreshHousingSelectBlock,
                 OnFinalize = FinalizeHousingSelectBlock,
-                OnRefresh = RefreshHousingSelectBlock,
             };
         }
 
@@ -43,8 +46,6 @@ public class EnhancedWardNavigation : GameModification {
     }
 
     private unsafe void SetupHousingSelectBlock(AtkUnitBase* addon) {
-        if (addon->RootNode is null) return;
-
         var selectButton = addon->GetNodeById(34);
         if (selectButton is null) return;
 
@@ -73,26 +74,18 @@ public class EnhancedWardNavigation : GameModification {
     }
 
     private unsafe void FinalizeHousingSelectBlock(AtkUnitBase* addon) {
-        if (addon is null) return;
-        if (addon->RootNode is null) return;
-        if (previousWardButtonNode is null) return;
-        if (nextWardButtonNode is null) return;
-
-        previousWardButtonNode.Dispose();
+        previousWardButtonNode?.Dispose();
         previousWardButtonNode = null;
 
-        nextWardButtonNode.Dispose();
+        nextWardButtonNode?.Dispose();
         nextWardButtonNode = null;
     }
 
     private unsafe void RefreshHousingSelectBlock(AtkUnitBase* addon) {
         if (addon->AtkValuesSpan.Length < 2) return;
 
-        var eventKind = addon->AtkValuesSpan[0].UInt;
-        var newWard = addon->AtkValuesSpan[1].Int;
-
-        currentWard = newWard;
-        ToggleButtons(eventKind is 4);
+        currentWard = addon->AtkValuesSpan[1].Int;
+        ToggleButtons(addon->AtkValuesSpan[0].UInt is 4);
     }
 
     private unsafe void SetCurrentWard(bool isNext = false) {
@@ -102,13 +95,7 @@ public class EnhancedWardNavigation : GameModification {
     }
 
     private void ToggleButtons(bool enabled) {
-        if (previousWardButtonNode is null) return;
-        if (nextWardButtonNode is null) return;
-
-        var previousEnabled = enabled && currentWard > 0;
-        var nextEnabled = enabled && currentWard < 29;
-
-        previousWardButtonNode?.IsEnabled = previousEnabled;
-        nextWardButtonNode?.IsEnabled = nextEnabled;
+        previousWardButtonNode?.IsEnabled = enabled && currentWard > 0;
+        nextWardButtonNode?.IsEnabled = enabled && currentWard < 29;
     }
 }
