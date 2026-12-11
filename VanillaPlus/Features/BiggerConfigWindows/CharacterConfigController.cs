@@ -88,7 +88,7 @@ public class CharacterConfigController : IAsyncDisposable {
         // Adjust list area stop, only visible in certain themes
         addon->GetNodeById(5)->Position += new Vector2(0.0f, Config.CharacterConfigAdditionalHeight);
 
-        ApplyStupidFixes(addon);
+        ApplyStupidFixes(addon, true);
     }
 
     private unsafe void FinalizeConfigCharacterChild(AtkUnitBase* addon) {
@@ -100,7 +100,7 @@ public class CharacterConfigController : IAsyncDisposable {
         // Adjust list area stop, only visible in certain themes
         addon->GetNodeById(5)->Position -= new Vector2(0.0f, Config.CharacterConfigAdditionalHeight);
 
-        ApplyStupidFixes(addon);
+        ApplyStupidFixes(addon, false);
     }
 
     private static unsafe AtkComponentScrollBar* GetScrollbarForChild(AtkUnitBase* addon)
@@ -110,14 +110,28 @@ public class CharacterConfigController : IAsyncDisposable {
     /// Applies manual adjustments to certain nodes because square has
     /// to be extra and do shit in a weird way.
     /// </summary>
-    private static unsafe void ApplyStupidFixes(AtkUnitBase* addon) {
+    private unsafe void ApplyStupidFixes(AtkUnitBase* addon, bool isSetup) {
         switch (addon->NameString) {
+
+            // The actual content node gets captured by mistake and moved.
             case "ConfigCharaChatLogRing":
                 var realContentsNode = addon->GetNodeById(5);
                 if (realContentsNode is not null) {
                     realContentsNode->Position = Vector2.Zero;
                 }
                 return;
+
+            // Weird ass ninegrid line that's supposed to be below Display Name Presets gets moved by mistake.
+            case "ConfigCharaNamePlateOthers" or "ConfigCharaNamePlateNpc":
+                if (isSetup) {
+                    addon->GetNodeById(5)->Position += new Vector2(0.0f, Config.CharacterConfigAdditionalHeight);
+                    addon->GetNodeById(9)->Visible = false;
+                }
+                else {
+                    addon->GetNodeById(5)->Position -= new Vector2(0.0f, Config.CharacterConfigAdditionalHeight);
+                    addon->GetNodeById(9)->Visible = true;
+                }
+                break;
         }
     }
 }
