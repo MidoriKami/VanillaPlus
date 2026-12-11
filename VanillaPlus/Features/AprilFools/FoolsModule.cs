@@ -8,7 +8,7 @@ public abstract class FoolsModule {
 
     private bool isEnabled;
 
-    public async Task Toggle(bool newState) {
+    public async Task ToggleAsync(bool newState) {
         if (isEnabled && !newState) {
             await DisableAsync();
         }
