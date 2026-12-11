@@ -1,4 +1,6 @@
+using System.Numerics;
 using System.Threading.Tasks;
+using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Services.Controllers;
 using VanillaPlus.Classes;
@@ -16,21 +18,15 @@ public class BetterUltimateRaidFinder : GameModification {
         Tags = ["Duty Finder"],
     };
 
-    private AddonController? raidFinderController;
-    private readonly uint[] hiddenNodeIds = [47, 48, 52, 56];
+    private AddonController<AddonRaidFinder>? raidFinderController;
 
-    private ushort originalListHeight; // todo: fix this sillyness.
-    private ushort adjustedListHeight;
-    private short originalVisibleRowCount;
-    private short adjustedVisibleRowCount;
-    private bool wasUltimateTab;
+    private ushort additionalHeight;
 
     public override async Task OnEnableAsync() {
         unsafe {
-            raidFinderController = new AddonController {
+            raidFinderController = new AddonController<AddonRaidFinder> {
                 AddonName = "RaidFinder",
-                OnSetup = SetupRaidFinder,
-                OnRefresh= RefreshRaidFinder,
+                OnPreRefresh = RefreshRaidFinder,
                 OnFinalize = FinalizeRaidFinder,
             };
         }
@@ -43,58 +39,72 @@ public class BetterUltimateRaidFinder : GameModification {
         raidFinderController = null;
     }
 
-    private unsafe void SetupRaidFinder(AtkUnitBase* addon) {
-        var list = addon->GetComponentById<AtkComponentList>(46);
-        var listNode = &list->OwnerNode->AtkResNode;
-        var lastHiddenNode = addon->GetNodeById(56);
-
-        originalListHeight = listNode->Height;
-        adjustedListHeight = (ushort)(lastHiddenNode->Y + lastHiddenNode->Height - listNode->Y);
-
-        originalVisibleRowCount = list->VisibleRowCount;
-        adjustedVisibleRowCount = (short)(adjustedListHeight / list->ItemHeight); // just estimation, but should be good enough for a while
-
-        wasUltimateTab = false;
-        RefreshRaidFinder(addon);
-    }
-
-    private unsafe void RefreshRaidFinder(AtkUnitBase* addon) {
-        var isUltimateTab = addon->GetComponentById<AtkComponentRadioButton>(44)->IsSelected;
-        if (isUltimateTab == wasUltimateTab) return;
-
-        if (isUltimateTab) {
-            ApplyUltimateLayout(addon);
+    // Note: This might backfire if there's a way to trigger multiple refreshes on the same tab...
+    private unsafe void RefreshRaidFinder(AddonRaidFinder* addon) {
+        if (addon->SelectedTab is 3) {
+            TogglePartVisibility(addon, false);
+            ResizeList(addon, true);
         }
         else {
-            RestoreDefaultLayout(addon);
-        }
-
-        wasUltimateTab = isUltimateTab;
-    }
-
-    private unsafe void FinalizeRaidFinder(AtkUnitBase* addon) {
-        if (wasUltimateTab) {
-            RestoreDefaultLayout(addon);
+            TogglePartVisibility(addon, true);
+            ResizeList(addon, false);
         }
     }
 
-    private unsafe void ApplyUltimateLayout(AtkUnitBase* addon) {
-        foreach (var nodeId in hiddenNodeIds) {
-            addon->GetNodeById(nodeId)->ToggleVisibility(false);
+    private unsafe void FinalizeRaidFinder(AddonRaidFinder* addon) {
+        if (addon->SelectedTab is 3) {
+            TogglePartVisibility(addon, false);
+            ResizeList(addon, true);
         }
-
-        var list = addon->GetComponentById<AtkComponentList>(46);
-        list->SetSize(list->OwnerNode->AtkResNode.Width, adjustedListHeight);
-        list->SetVisibleRowCount(adjustedVisibleRowCount);
+        else {
+            TogglePartVisibility(addon, true);
+            ResizeList(addon, false);
+        }
     }
 
-    private unsafe void RestoreDefaultLayout(AtkUnitBase* addon) {
-        foreach (var nodeId in hiddenNodeIds) {
-            addon->GetNodeById(nodeId)->ToggleVisibility(true);
+    private unsafe void ResizeList(AddonRaidFinder* addon, bool shouldIncreaseSize) {
+        var dutyDisclaimerNode = addon->AtkUnitBase.GetNodeById<AtkComponentNode>(60);
+        if (dutyDisclaimerNode is null) return;
+
+        var listComponent = addon->AtkUnitBase.GetComponentById<AtkComponentList>(46);
+        if (listComponent is null) return;
+
+        var listNode = listComponent->OwnerNode;
+
+        if (shouldIncreaseSize) {
+            var listBottom = listNode->AtkResNode.Bounds.Bottom;
+            var disclaimerTop = dutyDisclaimerNode->AtkResNode.Bounds.Top;
+
+            additionalHeight = (ushort) (disclaimerTop - listBottom - 8.0f);
+
+            listNode->AtkResNode.Size += new Vector2(0.0f, additionalHeight);
+        }
+        else {
+            listNode->AtkResNode.Size -= new Vector2(0.0f, additionalHeight);
         }
 
-        var list = addon->GetComponentById<AtkComponentList>(46);
-        list->SetSize(list->OwnerNode->AtkResNode.Width, originalListHeight);
-        list->SetVisibleRowCount(originalVisibleRowCount);
+        addon->AtkUnitBase.RefreshSize();
+    }
+
+    private static unsafe void TogglePartVisibility(AddonRaidFinder* addon, bool isVisible) {
+        var nineGridNode = addon->AtkUnitBase.GetNodeById<AtkNineGridNode>(47);
+        if (nineGridNode is not null) {
+            nineGridNode->AtkResNode.Visible = isVisible;
+        }
+
+        var matchingRequirementsSectionNode = addon->AtkUnitBase.GetNodeById<AtkResNode>(48);
+        if (matchingRequirementsSectionNode is not null) {
+            matchingRequirementsSectionNode->Visible = isVisible;
+        }
+
+        var purposeSectionNode = addon->AtkUnitBase.GetNodeById<AtkResNode>(52);
+        if (purposeSectionNode is not null) {
+            purposeSectionNode->Visible = isVisible;
+        }
+
+        var practiceSectionNode = addon->AtkUnitBase.GetNodeById<AtkResNode>(56);
+        if (practiceSectionNode is not null) {
+            practiceSectionNode->Visible = isVisible;
+        }
     }
 }
