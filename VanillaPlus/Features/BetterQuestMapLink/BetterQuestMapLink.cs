@@ -23,7 +23,10 @@ public class BetterQuestMapLink : GameModification {
 
     public override async Task OnEnableAsync() {
         unsafe {
-            openMapHook = IGameInteropProvider.Get().HookFromAddress<AgentMap.Delegates.OpenMap>(AgentMap.MemberFunctionPointers.OpenMap, OnOpenMap);
+            openMapHook = IGameInteropProvider.Get().HookFromAddress<AgentMap.Delegates.OpenMap>(
+                AgentMap.MemberFunctionPointers.OpenMap,
+                OnOpenMap
+            );
         }
 
         await openMapHook.EnableAsync();
