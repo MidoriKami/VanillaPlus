@@ -36,15 +36,22 @@ public class DutyPortalNameplateOffset : GameModification {
     private static unsafe void OnNamePlateUpdate(INamePlateUpdateContext context, IReadOnlyList<INamePlateUpdateHandler> handlers) {
         foreach (var handler in handlers) {
 
-            if (handler is { GameObject: { ObjectKind: DalamudObjectKind.EventObj, EntityId: not 0xE0000000 } }) {
+            switch (handler) {
 
-                var nativeObject = (GameObject*)handler.GameObject.Address;
+                // Shortcut Objects
+                case { GameObject: { ObjectKind: DalamudObjectKind.EventObj, BaseId: 0x1E8F74 } }:
 
-                if (nativeObject->EventId is { Id: not 0, EntryId: not 60006 } && nativeObject->NameplateOffset.Y < RaisedNameplateY) {
+                // Exit Objects
+                case { GameObject: { ObjectKind: DalamudObjectKind.EventObj, EntityId: not 0xE0000000 } }:
 
-                    nativeObject->NameplateOffset.Y = RaisedNameplateY;
-                    nativeObject->NameplateOffsetTarget.Y = RaisedNameplateY;
-                }
+                    var nativeObject = (GameObject*)handler.GameObject.Address;
+
+                    if (nativeObject->NameplateOffset.Y < RaisedNameplateY) {
+                        nativeObject->NameplateOffset.Y = RaisedNameplateY;
+                        nativeObject->NameplateOffsetTarget.Y = RaisedNameplateY;
+                    }
+
+                    break;
             }
         }
     }
