@@ -78,7 +78,7 @@ public class RetainerSearchBar : GameModification {
                 1 => "InventoryRetainerLarge",
                 _ => throw new ArgumentOutOfRangeException(),
             },
-            OnSetup = OnInventorySetup,
+            OnPostSetup = OnInventorySetup,
             OnFinalize = OnInventoryFinalize,
         };
 

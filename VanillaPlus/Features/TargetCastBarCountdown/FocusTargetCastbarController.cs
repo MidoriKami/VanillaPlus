@@ -46,7 +46,7 @@ public class FocusTargetCastbarController : IAsyncDisposable {
 
         addonController = new AddonController {
             AddonName = "_FocusTargetInfo",
-            OnSetup = OnAddonSetup,
+            OnPostSetup = OnAddonSetup,
             OnFinalize = OnAddonFinalize,
             OnPreUpdate = OnAddonRefresh,
         };

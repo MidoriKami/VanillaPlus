@@ -27,7 +27,7 @@ public class CharacterConfigController : IAsyncDisposable {
         unsafe {
             characterConfigController = new AddonController {
                 AddonName = "ConfigCharacter",
-                OnSetup = SetupConfigCharacter,
+                OnPostSetup = SetupConfigCharacter,
                 OnFinalize = FinalizeConfigCharacter,
             };
         }
@@ -37,7 +37,7 @@ public class CharacterConfigController : IAsyncDisposable {
         unsafe {
             childAddonController = new DynamicAddonController {
                 AddonNames = childAddons,
-                OnSetup = SetupConfigCharacterChild,
+                OnPostSetup = SetupConfigCharacterChild,
                 OnFinalize = FinalizeConfigCharacterChild,
             };
         }

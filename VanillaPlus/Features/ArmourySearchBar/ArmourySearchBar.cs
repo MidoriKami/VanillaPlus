@@ -38,9 +38,9 @@ public class ArmourySearchBar : GameModification {
         unsafe {
             inventoryController = new AddonController {
                 AddonName = "ArmouryBoard",
-                OnSetup = OnArmourySetup,
-                OnFinalize = OnArmouryFinalize,
+                OnPostSetup = OnArmourySetup,
                 OnPreUpdate = OnArmouryUpdate,
+                OnFinalize = OnArmouryFinalize,
             };
         }
 

@@ -18,7 +18,7 @@ public class SystemConfigController : IAsyncDisposable {
         unsafe {
             systemConfigController = new AddonController {
                 AddonName = "ConfigSystem",
-                OnSetup = SetupConfigSystem,
+                OnPostSetup = SetupConfigSystem,
                 OnFinalize = FinalizeConfigSystem,
             };
         }

@@ -33,7 +33,7 @@ public class SystemConfigSearchBar : GameModification {
         unsafe {
             systemConfigController = new AddonController {
                 AddonName = "ConfigSystem",
-                OnSetup = SetupConfigSystem,
+                OnPostSetup = SetupConfigSystem,
                 OnFinalize = FinalizeConfigSystem,
             };
         }

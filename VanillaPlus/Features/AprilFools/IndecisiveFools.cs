@@ -24,7 +24,7 @@ public class IndecisiveFools : FoolsModule {
         unsafe {
             addonController = new AddonController<AddonSelectYesno> {
                 AddonName = "SelectYesno",
-                OnSetup = SetupSelectYesNo,
+                OnPostSetup = SetupSelectYesNo,
                 OnFinalize = FinalizeSelectYesNo,
             };
         }

@@ -33,7 +33,7 @@ public class SaddlebagSearchBar : GameModification {
         unsafe {
             inventoryController = new AddonController {
                 AddonName = "InventoryBuddy",
-                OnSetup = OnBuddySetup,
+                OnPostSetup = OnBuddySetup,
                 OnFinalize = OnBuddyFinalize,
             };
         }

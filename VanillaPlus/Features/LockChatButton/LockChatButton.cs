@@ -48,7 +48,7 @@ public class LockChatButton : GameModification {
         unsafe {
             chatLogController = new AddonController<AddonChatLog> {
                 AddonName = "ChatLog",
-                OnSetup = SetupChatLog,
+                OnPostSetup = SetupChatLog,
                 OnPreUpdate = UpdateChatLog,
                 OnFinalize = FinalizeChatLog,
             };

@@ -26,7 +26,7 @@ public class ClearFlag : GameModification {
         unsafe {
             minimapController = new AddonController {
                 AddonName = "_NaviMap",
-                OnSetup = NaviMapSetup,
+                OnPostSetup = NaviMapSetup,
                 OnFinalize = NaviMapFinalize,
             };
         }

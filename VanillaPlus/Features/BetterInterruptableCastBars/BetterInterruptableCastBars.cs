@@ -41,7 +41,7 @@ public class BetterInterruptableCastBars : GameModification {
         unsafe {
             targetInfoCastbarController = new AddonController {
                 AddonName = "_TargetInfoCastBar",
-                OnSetup = TargetInfoCastBarSetup,
+                OnPostSetup = TargetInfoCastBarSetup,
                 OnFinalize = TargetInfoCastBarFinalize,
             };
         }

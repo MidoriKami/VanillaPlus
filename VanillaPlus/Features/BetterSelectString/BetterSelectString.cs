@@ -27,9 +27,9 @@ public class BetterSelectString : GameModification {
         unsafe {
             selectStringController = new AddonController<AddonSelectString> {
                 AddonName = "SelectString",
-                OnSetup = addon => addon->AtkUnitBase.Size += new Vector2(32.0f, 0.0f),
+                OnPostSetup = addon => addon->AtkUnitBase.Size += new Vector2(32.0f, 0.0f),
+                OnPostUpdate = UpdateSelectString,
                 OnFinalize = addon => addon->AtkUnitBase.Size -= new Vector2(32.0f, 0.0f),
-                OnUpdate = UpdateSelectString,
             };
         }
 

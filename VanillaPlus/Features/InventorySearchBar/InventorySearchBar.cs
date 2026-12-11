@@ -99,7 +99,7 @@ public class InventorySearchBar : GameModification {
                 2 => "InventoryExpansion",
                 _ => throw new ArgumentOutOfRangeException(),
             },
-            OnSetup = OnInventorySetup,
+            OnPostSetup = OnInventorySetup,
             OnFinalize = OnInventoryFinalize,
             OnPreUpdate = OnInventoryUpdate,
         };

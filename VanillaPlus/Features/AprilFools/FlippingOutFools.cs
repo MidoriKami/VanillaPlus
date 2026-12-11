@@ -18,7 +18,7 @@ public class FlippingOutFools : FoolsModule {
         unsafe {
             locationTitleController = new AddonController {
                 AddonName = "_LocationTitle",
-                OnSetup = LocationTitleSetup,
+                OnPostSetup = LocationTitleSetup,
                 OnFinalize = LocationTitleFinalize,
             };
         }

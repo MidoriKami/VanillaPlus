@@ -18,9 +18,9 @@ public class ChatPanelController : IAsyncDisposable {
 
         addonController = new AddonController<AddonChatLogPanel> {
             AddonName = addonName,
-            OnSetup = OnChatLogPanelSetup,
-            OnFinalize = OnChatLobPanelFinalize,
+            OnPostSetup = OnChatLogPanelSetup,
             OnPreUpdate = OnChatLogPanelUpdate,
+            OnFinalize = OnChatLobPanelFinalize,
         };
     }
 

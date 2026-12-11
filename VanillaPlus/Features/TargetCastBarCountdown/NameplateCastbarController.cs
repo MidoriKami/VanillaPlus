@@ -48,7 +48,7 @@ public class NameplateCastbarController : IAsyncDisposable {
 
         addonController = new AddonController<NewAddonCastBarEnemy> {
             AddonName = "CastBarEnemy",
-            OnSetup = OnAddonSetup,
+            OnPostSetup = OnAddonSetup,
             OnFinalize = OnAddonFinalize,
             OnPreUpdate = OnAddonRefresh,
         };

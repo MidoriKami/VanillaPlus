@@ -36,7 +36,7 @@ public class CosmicExplorationProgressWindow : GameModification {
         unsafe {
             wksHudController = new AddonController {
                 AddonName = "WKSHud",
-                OnSetup = WKSHudSetup,
+                OnPostSetup = WKSHudSetup,
                 OnFinalize = WKSHudFinalize,
             };
         }

@@ -29,7 +29,7 @@ public class MacroLineNumbers : GameModification {
         unsafe {
             macroAddonController = new AddonController {
                 AddonName = "Macro",
-                OnSetup = MacroSetup,
+                OnPostSetup = MacroSetup,
                 OnFinalize = MacroFinalize,
             };
         }

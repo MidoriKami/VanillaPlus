@@ -22,7 +22,7 @@ public class ReverseCharacterPanel : GameModification {
         unsafe {
             characterController = new AddonController<AddonCharacter> {
                 AddonName = "Character",
-                OnSetup = SetupCharacter,
+                OnPostSetup = SetupCharacter,
                 OnPreUpdate = UpdateCharacter,
                 OnFinalize = FinalizeCharacter,
             };

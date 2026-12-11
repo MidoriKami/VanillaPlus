@@ -31,7 +31,7 @@ public class GearSetReorderButtons : GameModification {
         unsafe {
             gearSetsAddonController = new AddonController<AddonGearSetList> {
                 AddonName = "GearSetList",
-                OnSetup = SetUpAddon,
+                OnPostSetup = SetUpAddon,
                 OnFinalize = FinalizeAddon,
             };
         }

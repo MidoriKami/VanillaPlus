@@ -46,7 +46,7 @@ public class PrimaryTargetAltCastbarController : IAsyncDisposable {
 
         addonController = new AddonController {
             AddonName = "_TargetInfo",
-            OnSetup = OnAddonSetup,
+            OnPostSetup = OnAddonSetup,
             OnFinalize = OnAddonFinalize,
             OnPreUpdate = OnAddonRefresh,
         };
