@@ -43,8 +43,8 @@ public class FancyLoadingScreens : GameModification {
         unsafe {
             locationTitleController = new AddonController {
                 AddonName = "_LocationTitle",
-                OnSetup = OnLocationTitleSetup,
-                OnDraw = OnLocationTitleDraw,
+                OnPostSetup = OnLocationTitleSetup,
+                OnPreDraw = OnLocationTitleDraw,
                 OnFinalize = OnLocationTitleFinalize,
             };
         }

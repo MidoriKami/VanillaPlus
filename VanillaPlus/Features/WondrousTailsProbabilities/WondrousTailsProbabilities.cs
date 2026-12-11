@@ -44,9 +44,10 @@ public class WondrousTailsProbabilities : GameModification {
         unsafe {
             weeklyBingoController = new AddonController<AddonWeeklyBingo> {
                 AddonName = "WeeklyBingo",
-                OnSetup = SetupWeeklyBingo,
+                OnPostSetup = SetupWeeklyBingo,
+                OnPostRefresh = RefreshWeeklyBingo,
+                OnPostRequestedUpdate = RefreshWeeklyBingo,
                 OnFinalize = FinalizeWeeklyBingo,
-                OnRefresh = RefreshWeeklyBingo,
             };
         }
 

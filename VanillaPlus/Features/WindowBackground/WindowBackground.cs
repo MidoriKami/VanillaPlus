@@ -61,9 +61,9 @@ public class WindowBackground : GameModification {
                     AddonNames = [
                         .. config.Settings.Select(setting => setting.AddonName),
                     ],
-                    OnSetup = AttachNode,
+                    OnPostSetup = AttachNode,
                     OnFinalize = DetachNode,
-                    OnUpdate = UpdateNode,
+                    OnPostUpdate = UpdateNode,
                 };
 
                 dynamicAddonController.Enable();
@@ -85,7 +85,7 @@ public class WindowBackground : GameModification {
     public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
         .Spacer(10.0f)
         .RatioSplit([0.50f, 0.50f],
-            configure => configure.LayoutFill = LayoutFill.Both,
+            configure: configure => configure.LayoutFill = LayoutFill.Both,
             BuildListSection,
             BuildSettingsSection);
 

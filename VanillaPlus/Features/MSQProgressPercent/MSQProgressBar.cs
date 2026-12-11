@@ -54,8 +54,8 @@ public class MSQProgressBar : GameModification {
         unsafe {
             scenarioTreeAddonController = new AddonController {
                 AddonName = "ScenarioTree",
-                OnSetup = ScenarioTreeSetup,
-                OnUpdate = ScenarioTreeUpdate,
+                OnPostSetup = ScenarioTreeSetup,
+                OnPostUpdate = ScenarioTreeUpdate,
                 OnFinalize = ScenarioTreeFinalize,
             };
         }

@@ -26,8 +26,8 @@ public class HUDCoordinates : GameModification {
         unsafe {
             hudLayoutScreenController = new AddonController {
                 AddonName = "_HudLayoutScreen",
-                OnSetup = HudLayoutSetup,
-                OnRefresh = HudLayoutRefresh,
+                OnPostSetup = HudLayoutSetup,
+                OnPostRefresh = HudLayoutRefresh,
                 OnFinalize = HudLayoutFinalize,
             };
         }

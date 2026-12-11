@@ -37,8 +37,8 @@ public class HUDPresets : GameModification {
         unsafe {
             hudLayoutController = new AddonController {
                 AddonName = "_HudLayoutWindow",
-                OnSetup = SetupHudLayoutWindow,
-                OnUpdate = UpdateHudLayoutWindow,
+                OnPostSetup = SetupHudLayoutWindow,
+                OnPostUpdate = UpdateHudLayoutWindow,
                 OnFinalize = FinalizeHudLayoutWindow,
             };
         }

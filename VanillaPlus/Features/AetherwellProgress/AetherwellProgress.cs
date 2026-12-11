@@ -32,8 +32,9 @@ public class AetherwellProgress : GameModification {
         unsafe {
             addonController = new AddonController {
                 AddonName = "MKDRelicGrowth",
-                OnSetup = OnAddonSetup,
-                OnRefresh = OnAddonRefresh,
+                OnPostSetup = OnAddonSetup,
+                OnPostRefresh = OnAddonRefresh,
+                OnPostRequestedUpdate = OnAddonRefresh,
                 OnFinalize = OnAddonFinalize,
             };
         }

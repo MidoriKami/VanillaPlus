@@ -38,8 +38,8 @@ public class ResetDummyEnmity : GameModification {
         unsafe {
             enemyListController = new AddonController<AddonEnemyList> {
                 AddonName = "_EnemyList",
-                OnSetup = SetupEnemyList,
-                OnUpdate = UpdateEnemyList,
+                OnPostSetup = SetupEnemyList,
+                OnPostUpdate = UpdateEnemyList,
                 OnFinalize = FinalizeEnemyList,
             };
         }

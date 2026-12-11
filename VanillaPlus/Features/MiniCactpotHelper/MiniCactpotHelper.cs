@@ -47,9 +47,9 @@ public class MiniCactpotHelper : GameModification {
         unsafe {
             lotteryDailyController = new AddonController<AddonLotteryDaily> {
                 AddonName = "LotteryDaily",
-                OnSetup = SetupLotteryDaily,
+                OnPostSetup = SetupLotteryDaily,
+                OnPostUpdate = UpdateLotteryDaily,
                 OnFinalize = FinalizeLotteryDaily,
-                OnUpdate = UpdateLotteryDaily,
             };
         }
 

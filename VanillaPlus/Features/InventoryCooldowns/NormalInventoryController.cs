@@ -18,8 +18,8 @@ public class NormalInventoryController : IDisposable {
             addonControllers.Add(addonName, new ControllerNodeset {
                 Controller = new AddonController<AddonInventoryGrid> {
                     AddonName = addonName,
-                    OnSetup = SetupInventoryGrid,
-                    OnDraw = DrawInventoryGrid,
+                    OnPostSetup = SetupInventoryGrid,
+                    OnPreDraw = DrawInventoryGrid,
                     OnFinalize = FinalizeInventoryGrid,
                 },
             });

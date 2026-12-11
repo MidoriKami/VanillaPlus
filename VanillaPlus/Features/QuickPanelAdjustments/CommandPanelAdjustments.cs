@@ -27,8 +27,9 @@ public class CommandPanelAdjustments : GameModification {
         unsafe {
             quickPanelController = new AddonController {
                 AddonName = "QuickPanel",
-                OnUpdate = UpdateQuickPanel,
-                OnRefresh = UpdateQuickPanel,
+                OnPostUpdate = UpdateQuickPanel,
+                OnPostRefresh = UpdateQuickPanel,
+                OnPostRequestedUpdate = UpdateQuickPanel,
             };
         }
 

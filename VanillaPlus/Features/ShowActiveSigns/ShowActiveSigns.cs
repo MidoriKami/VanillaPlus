@@ -25,7 +25,7 @@ public class ShowActiveSigns : GameModification {
         unsafe {
             addonController = new AddonController {
                 AddonName = "Marker",
-                OnUpdate = OnMarkerUpdate,
+                OnPostUpdate = OnMarkerUpdate,
                 OnFinalize = OnMarkerFinalize,
             };
         }

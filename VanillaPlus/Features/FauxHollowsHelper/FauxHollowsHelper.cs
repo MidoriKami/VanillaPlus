@@ -44,10 +44,11 @@ public class FauxHollowsHelper : GameModification {
         unsafe {
             weeklyPuzzleController = new AddonController<AddonWeeklyPuzzle> {
                 AddonName = "WeeklyPuzzle",
-                OnSetup = SetupWeeklyPuzzle,
+                OnPostSetup = SetupWeeklyPuzzle,
+                OnPostRefresh = RequestWeeklyPuzzleUpdate,
+                OnPostRequestedUpdate = RequestWeeklyPuzzleUpdate,
+                OnPostUpdate = UpdateWeeklyPuzzleIfPending,
                 OnFinalize = FinalizeWeeklyPuzzle,
-                OnRefresh = RequestWeeklyPuzzleUpdate,
-                OnUpdate = UpdateWeeklyPuzzleIfPending,
             };
         }
 
@@ -115,9 +116,8 @@ public class FauxHollowsHelper : GameModification {
         updatePending = false;
     }
 
-    private unsafe void RequestWeeklyPuzzleUpdate(AddonWeeklyPuzzle* addon) {
-        updatePending = true;
-    }
+    private unsafe void RequestWeeklyPuzzleUpdate(AddonWeeklyPuzzle* addon)
+        => updatePending = true;
 
     private unsafe void UpdateWeeklyPuzzleIfPending(AddonWeeklyPuzzle* addon) {
         if (!updatePending) return;

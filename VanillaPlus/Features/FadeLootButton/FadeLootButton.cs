@@ -26,7 +26,7 @@ public class FadeLootButton : GameModification {
         unsafe {
             notificationLootController = new AddonController {
                 AddonName = "_NotificationLoot",
-                OnUpdate = UpdateNotificationLoot,
+                OnPostUpdate = UpdateNotificationLoot,
                 OnFinalize = FinalizeNotificationLoot,
             };
         }

@@ -35,9 +35,10 @@ public class MissingJobStoneLockout : GameModification {
         unsafe {
             contentsFinderController = new AddonController<AddonContentsFinder> {
                 AddonName = "ContentsFinder",
-                OnSetup = SetupContentsFinder,
-                OnUpdate = UpdateContentsFinder,
-                OnRefresh = UpdateContentsFinder,
+                OnPostSetup = SetupContentsFinder,
+                OnPostUpdate = UpdateContentsFinder,
+                OnPostRefresh = UpdateContentsFinder,
+                OnPostRequestedUpdate = UpdateContentsFinder,
                 OnFinalize = FinalizeContentsFinder,
             };
         }

@@ -40,7 +40,8 @@ public class EnhancedLootWindow : GameModification {
         unsafe {
             needGreedController = new AddonController<AddonNeedGreed> {
                 AddonName = "NeedGreed",
-                OnRefresh = RefreshNeedGreed,
+                OnPostRefresh = RefreshNeedGreed,
+                OnPostRequestedUpdate = RefreshNeedGreed,
                 OnFinalize = FinalizeNeedGreed,
             };
         }
