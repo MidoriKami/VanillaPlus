@@ -124,11 +124,11 @@ public class CharacterConfigController : IAsyncDisposable {
             // Weird ass ninegrid line that's supposed to be below Display Name Presets gets moved by mistake.
             case "ConfigCharaNamePlateOthers" or "ConfigCharaNamePlateNpc":
                 if (isSetup) {
-                    addon->GetNodeById(5)->Position += new Vector2(0.0f, Config.CharacterConfigAdditionalHeight);
+                    addon->GetNodeById(5)->Position -= new Vector2(0.0f, Config.CharacterConfigAdditionalHeight);
                     addon->GetNodeById(9)->Visible = false;
                 }
                 else {
-                    addon->GetNodeById(5)->Position -= new Vector2(0.0f, Config.CharacterConfigAdditionalHeight);
+                    addon->GetNodeById(5)->Position += new Vector2(0.0f, Config.CharacterConfigAdditionalHeight);
                     addon->GetNodeById(9)->Visible = true;
                 }
                 break;
