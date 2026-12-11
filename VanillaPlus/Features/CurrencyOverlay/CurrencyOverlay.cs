@@ -54,9 +54,9 @@ public class CurrencyOverlay : GameModification {
     private FloatSliderNode? fadePercent;
 
     public override async Task OnEnableAsync() {
-        currencyNodes = [];
-
         config = await CurrencyOverlayConfig.Load();
+
+        currencyNodes = [];
 
         await IFramework.Get().Run(() => {
             overlayController = new OverlayController();

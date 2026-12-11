@@ -33,12 +33,15 @@ public class FadeUnavailableActions : GameModification {
     private FadeUnavailableActionsConfig? config;
 
     public override async Task OnEnableAsync() {
-        actionCache = [];
-
         config = await FadeUnavailableActionsConfig.Load();
 
+        actionCache = [];
+
         unsafe {
-            onHotBarSlotUpdateHook = IGameInteropProvider.Get().HookFromAddress<AddonActionBarBase.Delegates.UpdateHotbarSlot>(AddonActionBarBase.MemberFunctionPointers.UpdateHotbarSlot, OnHotBarSlotUpdate);
+            onHotBarSlotUpdateHook = IGameInteropProvider.Get().HookFromAddress<AddonActionBarBase.Delegates.UpdateHotbarSlot>(
+                AddonActionBarBase.MemberFunctionPointers.UpdateHotbarSlot,
+                OnHotBarSlotUpdate
+            );
         }
 
         await onHotBarSlotUpdateHook.EnableAsync();

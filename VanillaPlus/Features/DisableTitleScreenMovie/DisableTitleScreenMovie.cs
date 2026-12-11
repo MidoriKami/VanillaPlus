@@ -23,7 +23,7 @@ public class DisableTitleScreenMovie : GameModification {
     public override async Task OnEnableAsync() {
         IGameInteropProvider.Get().InitializeFromAttributes(this);
 
-        // Convert the jnz instruction to a unconditional jmp instruction,
+        // Convert the jnz instruction to an unconditional jmp instruction,
         // but keeps the same address and replace the last byte with nop
         if (memoryAddress is { } address && memoryAddress != nint.Zero) {
 

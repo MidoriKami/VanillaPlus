@@ -45,11 +45,10 @@ public class GearsetRedirect : GameModification {
         config = await GearsetRedirectConfig.Load();
 
         unsafe {
-            gearsetChangedHook = IGameInteropProvider.Get()
-                .HookFromAddress<RaptureGearsetModule.Delegates.EquipGearset>(
-                    RaptureGearsetModule.Addresses.EquipGearset.Value,
-                    OnGearsetChanged
-                );
+            gearsetChangedHook = IGameInteropProvider.Get().HookFromAddress<RaptureGearsetModule.Delegates.EquipGearset>(
+                RaptureGearsetModule.Addresses.EquipGearset.Value,
+                OnGearsetChanged
+            );
         }
 
         await gearsetChangedHook.EnableAsync();
@@ -65,7 +64,7 @@ public class GearsetRedirect : GameModification {
     public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
         .Spacer(10.0f)
         .RatioSplit([0.4f, 0.6f],
-            configure => configure.LayoutFill = LayoutFill.Both,
+            configure: configure => configure.LayoutFill = LayoutFill.Both,
             BuildGearsetListSection,
             BuildGearsetConfigSection);
 

@@ -29,9 +29,9 @@ public class HideMpBars : GameModification {
     private HideMpBarsConfig? config;
 
     public override async Task OnEnableAsync() {
-        manaUsingClassJobs = [.. IDataManager.Get().GetManaUsingClassJobs()];
-
         config = await HideMpBarsConfig.Load();
+
+        manaUsingClassJobs = [.. IDataManager.Get().GetManaUsingClassJobs()];
 
         unsafe {
             partyListController = new AddonController<AddonPartyList> {

@@ -126,8 +126,8 @@ public class GameGrid : ResNode {
         }
     }
 
-    private void AddLaneNodeTimeline(ImageNode imageNode, float rotation) {
-        imageNode.AddTimeline(new TimelineBuilder()
+    private static void AddLaneNodeTimeline(ImageNode imageNode, float rotation) => imageNode
+        .AddTimeline(new TimelineBuilder()
             .BeginFrameSet(1, 120)
             .AddFrame(1, scale: new Vector2(1.4f, 1.4f), rotation: rotation)
             .AddFrame(60, scale: new Vector2(1.0f, 1.0f), rotation: rotation)
@@ -137,9 +137,10 @@ public class GameGrid : ResNode {
             .AddFrame(121, scale: new Vector2(1.0f, 1.0f), rotation: rotation)
             .EndFrameSet()
             .Build());
-    }
 
-    public void UpdateButtonStyle(MiniCactpotHelperConfig config) {
+    public void UpdateButtonStyle(MiniCactpotHelperConfig? config) {
+        if (config is null) return;
+
         foreach (var image in buttonImages) {
             image.IconId = config.IconId;
             image.Color = config.ButtonColor;

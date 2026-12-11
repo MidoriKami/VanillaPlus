@@ -36,11 +36,10 @@ public class LockChatButton : GameModification {
         data = await LockChatButtonData.Load();
 
         unsafe {
-            moveDeltaHook = IGameInteropProvider.Get()
-                .HookFromAddress<AtkUnitBase.Delegates.MoveDelta>(
-                    AtkUnitBase.MemberFunctionPointers.MoveDelta,
-                    OnMoveDelta
-                );
+            moveDeltaHook = IGameInteropProvider.Get().HookFromAddress<AtkUnitBase.Delegates.MoveDelta>(
+                AtkUnitBase.MemberFunctionPointers.MoveDelta,
+                OnMoveDelta
+            );
         }
 
         await moveDeltaHook.EnableAsync();

@@ -5,9 +5,9 @@ using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Core.Interfaces;
 using KamiToolKit.Data;
 using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.Components;
 using Lumina.Excel.Sheets;
 using VanillaPlus.Classes;
-using VanillaPlus.Native.Nodes;
 
 namespace VanillaPlus.Features.ListInventory;
 

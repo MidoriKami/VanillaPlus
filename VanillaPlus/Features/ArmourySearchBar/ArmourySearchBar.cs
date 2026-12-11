@@ -44,6 +44,8 @@ public class ArmourySearchBar : GameModification {
             };
         }
 
+        await inventoryController.EnableAsync();
+
         keybindListener = new KeybindListener {
             Keybind = new Keybind {
                 Modifiers = [VirtualKey.CONTROL],
@@ -52,8 +54,6 @@ public class ArmourySearchBar : GameModification {
             IsEnabled = true,
             Callback = OnKeybindPressed,
         };
-
-        await inventoryController.EnableAsync();
 
         IGameGui.Get().AgentUpdate += OnAgentUpdate;
         IFramework.Get().Update += OnFrameworkUpdate;

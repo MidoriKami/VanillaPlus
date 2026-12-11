@@ -49,12 +49,6 @@ public class CurrencyWarning : GameModification {
     public override async Task OnEnableAsync() {
         config = await CurrencyWarningConfig.Load();
 
-        if (!config.IsConfigured) {
-            config.IsMoveable = true;
-            config.IsConfigured = true;
-            await config.Save();
-        }
-
         await IFramework.Get().Run(() => {
             overlayController = new OverlayController();
 

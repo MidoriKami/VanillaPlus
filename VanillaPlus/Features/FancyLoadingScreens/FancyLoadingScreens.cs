@@ -35,7 +35,10 @@ public class FancyLoadingScreens : GameModification {
 
     public override async Task OnEnableAsync() {
         unsafe {
-            teleportHook = IGameInteropProvider.Get().HookFromAddress<Telepo.Delegates.Teleport>(Telepo.MemberFunctionPointers.Teleport, OnTeleport);
+            teleportHook = IGameInteropProvider.Get().HookFromAddress<Telepo.Delegates.Teleport>(
+                Telepo.MemberFunctionPointers.Teleport,
+                OnTeleport
+            );
         }
 
         await teleportHook.EnableAsync();

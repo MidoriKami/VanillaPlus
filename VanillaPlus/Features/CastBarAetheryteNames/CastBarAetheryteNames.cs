@@ -27,14 +27,16 @@ public class CastBarAetheryteNames : GameModification {
 
     public override async Task OnEnableAsync() {
         unsafe {
-            teleportHook = IGameInteropProvider.Get().HookFromAddress<Telepo.Delegates.Teleport>(Telepo.MemberFunctionPointers.Teleport, OnTeleport);
-            teleportHook?.Enable();
+            teleportHook = IGameInteropProvider.Get().HookFromAddress<Telepo.Delegates.Teleport>(
+                Telepo.MemberFunctionPointers.Teleport,
+                OnTeleport
+            );
         }
+
+        await teleportHook.EnableAsync();
 
         IClientState.Get().TerritoryChanged += OnTerritoryChanged;
         IAddonLifecycle.Get().RegisterListener(AddonEvent.PostRefresh, "_CastBar", OnCastBarRefresh);
-
-        await teleportHook.EnableAsync();
     }
 
     public override async Task OnDisableAsync() {

@@ -33,7 +33,10 @@ public class BetterInterruptableCastBars : GameModification {
 
     public override async Task OnEnableAsync() {
         unsafe {
-            antsHook = IGameInteropProvider.Get().HookFromAddress<ActionManager.Delegates.IsActionHighlighted>(ActionManager.MemberFunctionPointers.IsActionHighlighted, OnAntsCheck);
+            antsHook = IGameInteropProvider.Get().HookFromAddress<ActionManager.Delegates.IsActionHighlighted>(
+                ActionManager.MemberFunctionPointers.IsActionHighlighted,
+                OnAntsCheck
+            );
         }
 
         await antsHook.EnableAsync();

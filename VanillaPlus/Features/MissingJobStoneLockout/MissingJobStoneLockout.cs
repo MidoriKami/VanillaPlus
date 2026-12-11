@@ -44,8 +44,6 @@ public class MissingJobStoneLockout : GameModification {
         }
 
         await contentsFinderController.EnableAsync();
-
-        await IFramework.Get().Run(contentsFinderController.Enable);
     }
 
     public override async Task OnDisableAsync() {

@@ -39,7 +39,7 @@ public class WondrousTailsProbabilities : GameModification {
     public override async Task OnEnableAsync() {
         perfectTails = new PerfectTails();
 
-        await perfectTails.Initialize();
+        await perfectTails.InitializeAsync();
 
         unsafe {
             weeklyBingoController = new AddonController<AddonWeeklyBingo> {

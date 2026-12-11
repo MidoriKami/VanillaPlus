@@ -27,11 +27,10 @@ public class FasterScroll : GameModification {
         config.SpeedMultiplier = MathF.Round(config.SpeedMultiplier, 1);
 
         unsafe {
-            scrollBarReceiveEventHook = IGameInteropProvider.Get()
-                .HookFromAddress<AtkComponentScrollBar.Delegates.ReceiveEvent>(
-                    AtkComponentScrollBar.StaticVirtualTablePointer->ReceiveEvent,
-                    AtkComponentScrollBarReceiveEvent
-                );
+            scrollBarReceiveEventHook = IGameInteropProvider.Get().HookFromAddress<AtkComponentScrollBar.Delegates.ReceiveEvent>(
+                AtkComponentScrollBar.StaticVirtualTablePointer->ReceiveEvent,
+                AtkComponentScrollBarReceiveEvent
+            );
         }
 
         await scrollBarReceiveEventHook.EnableAsync();

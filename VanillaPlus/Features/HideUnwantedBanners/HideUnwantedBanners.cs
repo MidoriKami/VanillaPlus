@@ -30,7 +30,10 @@ public class HideUnwantedBanners : GameModification {
         config = await HideUnwantedBannersConfig.Load();
 
         unsafe {
-            setImageTextureHook = IGameInteropProvider.Get().HookFromAddress<AddonImage.Delegates.SetImage>(AddonImage.Addresses.SetImage.Value, OnSetImageTexture);
+            setImageTextureHook = IGameInteropProvider.Get().HookFromAddress<AddonImage.Delegates.SetImage>(
+                AddonImage.Addresses.SetImage.Value,
+                OnSetImageTexture
+            );
         }
 
         await setImageTextureHook.EnableAsync();

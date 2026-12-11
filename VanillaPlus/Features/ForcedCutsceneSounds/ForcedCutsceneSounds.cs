@@ -42,11 +42,10 @@ public class ForcedCutsceneSounds : GameModification {
         config = await ForcedCutsceneSoundsConfig.Load();
 
         unsafe {
-            addTaskHook = IGameInteropProvider.Get()
-                .HookFromAddress<EventSceneModuleTaskManager.Delegates.AddTask>(
-                    EventSceneModuleTaskManager.Addresses.AddTask.Value,
-                    OnTaskAdded
-                );
+            addTaskHook = IGameInteropProvider.Get().HookFromAddress<EventSceneModuleTaskManager.Delegates.AddTask>(
+                EventSceneModuleTaskManager.Addresses.AddTask.Value,
+                OnTaskAdded
+            );
         }
 
         await addTaskHook.EnableAsync();

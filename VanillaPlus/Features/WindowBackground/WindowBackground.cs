@@ -54,29 +54,28 @@ public class WindowBackground : GameModification {
         config = await WindowBackgroundConfig.Load();
 
         await IFramework.Get().Run(() => {
-            unsafe {
-                overlayController = new OverlayController();
-
-                dynamicAddonController = new DynamicAddonController {
-                    AddonNames = [
-                        .. config.Settings.Select(setting => setting.AddonName),
-                    ],
-                    OnPostSetup = AttachNode,
-                    OnFinalize = DetachNode,
-                    OnPostUpdate = UpdateNode,
-                };
-
-                dynamicAddonController.Enable();
-            }
+            overlayController = new OverlayController();
         });
 
+        unsafe {
+            dynamicAddonController = new DynamicAddonController {
+                AddonNames = [
+                    .. config.Settings.Select(setting => setting.AddonName),
+                ],
+                OnPostSetup = AttachNode,
+                OnFinalize = DetachNode,
+                OnPostUpdate = UpdateNode,
+            };
+        }
+
+        await dynamicAddonController.EnableAsync();
     }
 
     public override async Task OnDisableAsync() {
         await IFramework.Get().Run(() => overlayController?.Dispose());
         overlayController = null;
 
-        await IFramework.Get().Run(() => dynamicAddonController?.Dispose());
+        await dynamicAddonController.DisposeAsyncSafe();
         dynamicAddonController = null;
 
         config = null;

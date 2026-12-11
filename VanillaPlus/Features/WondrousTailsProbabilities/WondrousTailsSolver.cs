@@ -18,7 +18,7 @@ public sealed partial class PerfectTails {
 
     public readonly bool[] GameState = new bool[16];
 
-    public Task Initialize() {
+    public Task InitializeAsync() {
         CalculateBoards(0, 0, 0, 0, 0);
         CalculateSamples();
 

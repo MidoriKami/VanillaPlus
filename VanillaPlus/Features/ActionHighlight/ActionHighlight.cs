@@ -43,7 +43,10 @@ public class ActionHighlight : GameModification {
         Config = await AntsConfig.Load();
 
         unsafe {
-            onAntsHook = IGameInteropProvider.Get().HookFromAddress<ActionManager.Delegates.IsActionHighlighted>(ActionManager.MemberFunctionPointers.IsActionHighlighted, OnActionHighlighted);
+            onAntsHook = IGameInteropProvider.Get().HookFromAddress<ActionManager.Delegates.IsActionHighlighted>(
+                ActionManager.MemberFunctionPointers.IsActionHighlighted,
+                OnActionHighlighted
+            );
         }
 
         await onAntsHook.EnableAsync();

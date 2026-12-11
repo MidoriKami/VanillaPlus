@@ -37,12 +37,10 @@ public class MiniCactpotHelper : GameModification {
     private ButtonBase? configButton;
 
     public override async Task OnEnableAsync() {
-        boardState = [];
+        config = await MiniCactpotHelperConfig.Load();
 
         perfectCactpot = new PerfectCactpot();
-
-        config = await MiniCactpotHelperConfig.Load();
-        config.OnSave += ApplyConfigStyle;
+        boardState = [];
 
         unsafe {
             lotteryDailyController = new AddonController<AddonLotteryDaily> {
@@ -76,6 +74,7 @@ public class MiniCactpotHelper : GameModification {
             .CheckboxRow(Strings.ConfigLabel_EnableAnimations, config?.EnableAnimations ?? true, newValue => {
                 config?.EnableAnimations = newValue;
                 config?.Save();
+                gameGrid?.UpdateButtonStyle(config);
             })
             .Spacer(10.0f)
             .TextCentered(Strings.Common_Icon, 18)
@@ -85,6 +84,7 @@ public class MiniCactpotHelper : GameModification {
             .IconMultiSelect(Strings.Common_Icon, config?.IconId ?? 61332, newValue => {
                 config?.IconId = newValue;
                 config?.Save();
+                gameGrid?.UpdateButtonStyle(config);
             }, 61332, 90452, 234008)
             .Spacer(10.0f)
             .TextCentered(Strings.ConfigCategory_Colors, 18)
@@ -94,16 +94,13 @@ public class MiniCactpotHelper : GameModification {
             .ColorEditRow(Strings.ConfigLabel_ButtonColor, config?.ButtonColor ?? KnownColor.White.Vector() with { W = 0.8f }, KnownColor.White.Vector() with { W = 0.8f }, newValue => {
                 config?.ButtonColor = newValue;
                 config?.Save();
+                gameGrid?.UpdateButtonStyle(config);
             })
             .ColorEditRow(Strings.ConfigLabel_LaneColor, config?.LaneColor ?? KnownColor.White.Vector(), KnownColor.White, newValue => {
                 config?.LaneColor = newValue;
                 config?.Save();
+                gameGrid?.UpdateButtonStyle(config);
             }));
-
-    private void ApplyConfigStyle() {
-        if (config is null) return;
-        gameGrid?.UpdateButtonStyle(config);
-    }
 
     private unsafe void SetupLotteryDaily(AddonLotteryDaily* addon) {
         if (config is null) return;
