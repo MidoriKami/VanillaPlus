@@ -42,11 +42,14 @@ public class BetterSelectString : GameModification {
                 UpdateElement = (_, item) => {
                     var textNode = item.GetNode<AtkTextNode>(0);
                     if (textNode is null) return;
-                    if (item.ItemIndex > 9) return;
+                    if (item.ItemIndex > 19) return;
+
+                    var keyIndex = (item.ItemIndex + 1) % 10;
+                    var keyLabel = item.ItemIndex >= 10 ? $"Shift+{keyIndex}. " : $"{keyIndex}. ";
 
                     using var stringBuilder = new RentedSeStringBuilder();
                     var builtString = stringBuilder
-                        .Builder.Append($"{(item.ItemIndex + 1) % 10}. ")
+                        .Builder.Append(keyLabel)
                         .Append(textNode->GetText().AsReadOnlySeStringSpan())
                         .GetViewAsSpan();
 
@@ -75,8 +78,12 @@ public class BetterSelectString : GameModification {
         // Doesn't need to have any actual data, just needs to exist so the game can set it as "handled"
         var atkEvent = stackalloc AtkEvent[1];
         var atkEventData = stackalloc AtkEventData[1];
+        var isShiftPressed = IKeyState.Get().IsVirtualKeyValid(VirtualKey.SHIFT) && IKeyState.Get()[(int)VirtualKey.SHIFT];
 
         foreach (var index in Enumerable.Range(0, listComponent->ListLength)) {
+            if (index >= 20) break;
+            if (isShiftPressed != index >= 10) continue;
+
             var keyIndex = (index + 1) % 10;
 
             var topRowKey = VirtualKey.KEY_0 + (ushort)keyIndex;
