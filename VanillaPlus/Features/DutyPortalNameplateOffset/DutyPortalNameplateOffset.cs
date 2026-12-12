@@ -46,6 +46,9 @@ public class DutyPortalNameplateOffset : GameModification {
                 case { GameObject: { ObjectKind: DalamudObjectKind.EventObj, BaseId: 0x1E8F74 } }:
 
                 // Exit Objects
+                case { GameObject: { ObjectKind: DalamudObjectKind.EventObj, BaseId: 0x1E850B } }:
+
+                // Exit Objects
                 case { GameObject: { ObjectKind: DalamudObjectKind.EventObj, EntityId: not 0xE0000000 } }
                     when nativeObject->EventId is { Id: not 0, EntryId: not 60006 }:
 
