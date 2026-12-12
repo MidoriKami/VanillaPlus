@@ -118,37 +118,37 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Common_Icon" xml:space="preserve">
-    <value>图标</value>
+    <value>Icon</value>
   </data>
   <data name="Common_SortOptionAlphabetical" xml:space="preserve">
-    <value>按字母顺序</value>
+    <value>Alphabetical</value>
   </data>
   <data name="Common_Visibility" xml:space="preserve">
-    <value>可见性</value>
+    <value>Visibility</value>
   </data>
   <data name="Common_Color" xml:space="preserve">
-    <value>颜色</value>
+    <value>Color</value>
   </data>
   <data name="Common_Toggles" xml:space="preserve">
-    <value>开关</value>
+    <value>Toggles</value>
   </data>
   <data name="Common_Settings" xml:space="preserve">
-    <value>设置</value>
+    <value>Settings</value>
   </data>
   <data name="Button_SavePreset" xml:space="preserve">
     <value>保存预设</value>
   </data>
   <data name="Changelog_BrowserTitle" xml:space="preserve">
-    <value>Vanilla Plus 更新日志浏览器</value>
+    <value>Vanilla Plus Changelog Browser</value>
   </data>
   <data name="Changelog_ButtonLabel" xml:space="preserve">
-    <value>更新日志</value>
+    <value>Changelog</value>
   </data>
   <data name="Changelog_TitleFormat" xml:space="preserve">
-    <value>{0}更新日志</value>
+    <value>{0} Changelog</value>
   </data>
   <data name="CommandHelp_OpenBrowser" xml:space="preserve">
-    <value>打开改造功能浏览器</value>
+    <value>Open Game Modification Browser</value>
   </data>
   <data name="ConfigCategory_Animations" xml:space="preserve">
     <value>动画</value>
@@ -262,7 +262,7 @@
     <value>作者：{0}</value>
   </data>
   <data name="ModificationBrowser_Title" xml:space="preserve">
-    <value>Vanilla Plus 浏览器</value>
+    <value>Vanilla Plus Modification Browser</value>
   </data>
   <data name="ModificationType_Debug" xml:space="preserve">
     <value>调试</value>
@@ -304,10 +304,10 @@
     <value>不使用预设</value>
   </data>
   <data name="Common_SearchPlaceholder" xml:space="preserve">
-    <value>搜索...</value>
+    <value>Search . . .</value>
   </data>
   <data name="Common_SelectionPrompt" xml:space="preserve">
-    <value>请在左侧选择一个选项</value>
+    <value>Please select an option on the left</value>
   </data>
   <data name="Title_MiniCactpotConfig" xml:space="preserve">
     <value>仙人微彩助手配置</value>
@@ -353,14 +353,14 @@
     <value>重新尝试兼容性检查</value>
   </data>
   <data name="CompatibilityModule_ActivePluginMessage" xml:space="preserve">
-    <value>在冲突插件 “{1}” 已加载时，无法启用 “{0}”。请禁用该插件，以在 VanillaPlus 中使用此功能。</value>
+    <value>冲突插件“{1}”已加载，无法启用“{0}”。若要使用 VanillaPlus 中的此功能，请禁用该插件。</value>
   </data>
   <data name="CompatibilityModule_SimpleTweaksActive" xml:space="preserve">
-    <value>Simple Tweaks 中已启用 “{0}”。
-对应调整项 ID:
+    <value>Simple Tweaks 中已启用“{0}”。
+对应功能 ID：
 {1}
 
-请在 Simple Tweaks 中禁用该项，以使用 VanillaPlus。</value>
+若要使用 VanillaPlus 版本，请在 Simple Tweaks 中禁用该功能。</value>
   </data>
   <data name="Tooltip_SavePreset" xml:space="preserve">
     <value>[VanillaPlus]: 将当前设置保存为预设</value>
@@ -678,7 +678,7 @@
     <value>按键设置窗口</value>
   </data>
   <data name="AddonConfig_KeybindLabel" xml:space="preserve">
-    <value>启用按键绑定</value>
+    <value>Enable Keybind</value>
   </data>
   <data name="Common_Disable" xml:space="preserve">
     <value>禁用</value>
@@ -690,7 +690,7 @@
     <value>更改按键绑定</value>
   </data>
   <data name="AddonConfig_CurrentKeybindFormat" xml:space="preserve">
-    <value>当前快捷键：{0}</value>
+    <value>Current shortcut: {0}</value>
   </data>
   <data name="AddonConfig_WindowSizeLabel" xml:space="preserve">
     <value>窗口大小</value>
@@ -972,7 +972,7 @@
     <value>在主线随机本中禁用</value>
   </data>
   <data name="ForcedCutsceneSounds_MuteOnTitle" xml:space="preserve">
-    <value>在标题画面静音主音量</value>
+    <value>Mute Master on Title Screen</value>
   </data>
   <data name="ForcedCutsceneSounds_RestoreMuteState" xml:space="preserve">
     <value>过场结束后恢复静音状态</value>
@@ -1065,7 +1065,7 @@
     <value>生死模式</value>
   </data>
   <data name="ResourceBarPercentages_ShowDecimalsBelowHundred" xml:space="preserve">
-    <value>仅在低于 100% 时显示小数</value>
+    <value>Show Decimals Only Below 100%</value>
   </data>
   <data name="ResourceBarPercentages_ShowOnParameterWidget" xml:space="preserve">
     <value>在参数窗口显示</value>
@@ -1131,7 +1131,7 @@
     <value>风脉泉</value>
   </data>
   <data name="Common_VersionLabelFormat" xml:space="preserve">
-    <value>版本 {0}</value>
+    <value>Version {0}</value>
   </data>
   <data name="ForcedCutsceneSounds_CategoryToggles" xml:space="preserve">
     <value>开关</value>
@@ -1675,14 +1675,14 @@
     <value>[BiggerConfigWindow] 无法调整配置窗口的大小，高度可能过大。</value>
   </data>
   <data name="CompatibilityModule_HaselTweaksActive" xml:space="preserve">
-    <value>Hasel Tweaks 中已启用 “{0}”。
-对应调整项 ID:
+    <value>Hasel Tweaks 中已启用“{0}”。
+对应功能 ID：
 {1}
 
-请在 Hasel Tweaks 中禁用该项，以使用 VanillaPlus。</value>
+若要使用 VanillaPlus 版本，请在 Hasel Tweaks 中禁用该功能。</value>
   </data>
   <data name="CompatibilityModule_QuestAwayAetherytesActive" xml:space="preserve">
-    <value>“{0}” 与 QuestAWAY 的 “Aetherytes always in front” 功能冲突。请在 QuestAWAY 中禁用该选项，以使用 VanillaPlus 版本。</value>
+    <value>“{0}”与 QuestAWAY 的“Aetherytes always in front”功能冲突。若要使用 VanillaPlus 版本，请在 QuestAWAY 中禁用该选项。</value>
   </data>
   <data name="CurrencyOverlay_CurrencySearchTitle" xml:space="preserve">
     <value>货币搜索</value>
