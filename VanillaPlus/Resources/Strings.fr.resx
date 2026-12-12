@@ -118,37 +118,37 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Common_Icon" xml:space="preserve">
-    <value>Icône</value>
+    <value>Icon</value>
   </data>
   <data name="Common_SortOptionAlphabetical" xml:space="preserve">
-    <value>Alphabétique</value>
+    <value>Alphabetical</value>
   </data>
   <data name="Common_Visibility" xml:space="preserve">
-    <value>Visibilité</value>
+    <value>Visibility</value>
   </data>
   <data name="Common_Color" xml:space="preserve">
-    <value>Couleur</value>
+    <value>Color</value>
   </data>
   <data name="Common_Toggles" xml:space="preserve">
-    <value>Options</value>
+    <value>Toggles</value>
   </data>
   <data name="Common_Settings" xml:space="preserve">
-    <value>Paramètres</value>
+    <value>Settings</value>
   </data>
   <data name="Button_SavePreset" xml:space="preserve">
     <value>Sauvegarder le Préréglage</value>
   </data>
   <data name="Changelog_BrowserTitle" xml:space="preserve">
-    <value>Journal des Modifications Vanilla Plus</value>
+    <value>Vanilla Plus Changelog Browser</value>
   </data>
   <data name="Changelog_ButtonLabel" xml:space="preserve">
-    <value>Journal des Modifications</value>
+    <value>Changelog</value>
   </data>
   <data name="Changelog_TitleFormat" xml:space="preserve">
-    <value>Journal des Modifications {0}</value>
+    <value>{0} Changelog</value>
   </data>
   <data name="CommandHelp_OpenBrowser" xml:space="preserve">
-    <value>Ouvre le Navigateur de Modifications du Jeu</value>
+    <value>Open Game Modification Browser</value>
   </data>
   <data name="ConfigCategory_Animations" xml:space="preserve">
     <value>Animations</value>
@@ -262,7 +262,7 @@
     <value>Par {0}</value>
   </data>
   <data name="ModificationBrowser_Title" xml:space="preserve">
-    <value>Navigateur de Modifications de Vanilla Plus</value>
+    <value>Vanilla Plus Modification Browser</value>
   </data>
   <data name="ModificationType_Debug" xml:space="preserve">
     <value>Débogage</value>
@@ -304,10 +304,10 @@
     <value>Ne pas Utiliser de Préréglage</value>
   </data>
   <data name="Common_SearchPlaceholder" xml:space="preserve">
-    <value>Recherche . . .</value>
+    <value>Search . . .</value>
   </data>
   <data name="Common_SelectionPrompt" xml:space="preserve">
-    <value>Veuillez sélectionner une option à gauche</value>
+    <value>Please select an option on the left</value>
   </data>
   <data name="Title_MiniCactpotConfig" xml:space="preserve">
     <value>Configuration de l'Aide au Mini Cactpot</value>
@@ -326,16 +326,16 @@
 Peut contenir des bugs ou faire planter votre jeu.</value>
   </data>
   <data name="ModuleInfo_ExperimentalLabel" xml:space="preserve">
-    <value>EXPERIMENTAL FEATURE</value>
+    <value>FONCTION EXPÉRIMENTALE</value>
   </data>
   <data name="ModuleInfo_CompatibilityErrorLabel" xml:space="preserve">
-    <value>COMPATIBILITY ERROR</value>
+    <value>ERREUR DE COMPATIBILITÉ</value>
   </data>
   <data name="ModuleInfo_LoadUnloadErrorLabel" xml:space="preserve">
-    <value>LOAD/UNLOAD ERROR</value>
+    <value>ERREUR DE CHARGEMENT/DÉCHARGEMENT</value>
   </data>
   <data name="ModuleInfo_DeveloperDisabledLabel" xml:space="preserve">
-    <value>DEVELOPER DISABLED</value>
+    <value>DÉSACTIVÉ PAR LE DÉVELOPPEUR</value>
   </data>
   <data name="Tooltip_ModificationFailedToLoad" xml:space="preserve">
     <value>Échec du chargement, ce module a été désactivé</value>
@@ -353,14 +353,14 @@ Peut contenir des bugs ou faire planter votre jeu.</value>
     <value>Réessayer la Vérification de Compatibilité</value>
   </data>
   <data name="CompatibilityModule_ActivePluginMessage" xml:space="preserve">
-    <value>“{0}” cannot be enabled while the conflicting plugin “{1}” is loaded. Disable that plugin to use this feature in VanillaPlus.</value>
+    <value>« {0} » ne peut pas être activé tant que le plugin incompatible « {1} » est chargé. Désactivez ce plugin pour utiliser cette fonctionnalité dans VanillaPlus.</value>
   </data>
   <data name="CompatibilityModule_SimpleTweaksActive" xml:space="preserve">
-    <value>Simple Tweaks already has “{0}” enabled.
-Matching tweak ID:
+    <value>« {0} » est déjà activé dans Simple Tweaks.
+ID de la fonctionnalité correspondante :
 {1}
 
-Disable it in Simple Tweaks to use VanillaPlus.</value>
+Désactivez-la dans Simple Tweaks pour utiliser VanillaPlus.</value>
   </data>
   <data name="Tooltip_SavePreset" xml:space="preserve">
     <value>[VanillaPlus] : Enregistrer les paramètres actuels dans un préréglage</value>
@@ -678,7 +678,7 @@ Cette modification corrige cela en déclenchant toujours le clic normal en plus 
     <value>Configuration des Raccourcis</value>
   </data>
   <data name="AddonConfig_KeybindLabel" xml:space="preserve">
-    <value>Activer le raccourci</value>
+    <value>Enable Keybind</value>
   </data>
   <data name="Common_Disable" xml:space="preserve">
     <value>Désactiver</value>
@@ -690,7 +690,7 @@ Cette modification corrige cela en déclenchant toujours le clic normal en plus 
     <value>Changer le Raccourci</value>
   </data>
   <data name="AddonConfig_CurrentKeybindFormat" xml:space="preserve">
-    <value>Raccourci actuel : {0}</value>
+    <value>Current shortcut: {0}</value>
   </data>
   <data name="AddonConfig_WindowSizeLabel" xml:space="preserve">
     <value>Taille de Fenêtre</value>
@@ -972,7 +972,7 @@ Cette modification corrige cela en déclenchant toujours le clic normal en plus 
     <value>Désactiver en Roulette Épopée</value>
   </data>
   <data name="ForcedCutsceneSounds_MuteOnTitle" xml:space="preserve">
-    <value>Couper le volume principal sur l'écran titre</value>
+    <value>Mute Master on Title Screen</value>
   </data>
   <data name="ForcedCutsceneSounds_RestoreMuteState" xml:space="preserve">
     <value>Restaurer l'État Muet après Cinématiques</value>
@@ -1065,7 +1065,7 @@ Cette modification corrige cela en déclenchant toujours le clic normal en plus 
     <value>Mode Mort ou Vif</value>
   </data>
   <data name="ResourceBarPercentages_ShowDecimalsBelowHundred" xml:space="preserve">
-    <value>Afficher les décimales uniquement sous 100 %</value>
+    <value>Show Decimals Only Below 100%</value>
   </data>
   <data name="ResourceBarPercentages_ShowOnParameterWidget" xml:space="preserve">
     <value>Afficher sur le Widget de Paramètres</value>
@@ -1675,14 +1675,14 @@ Pour participer aux festivités, rendez-vous dans la section « Saison » de Van
     <value>[Fenêtre de config plus grande] Impossible de redimensionner la fenêtre de configuration, la hauteur serait trop grande.</value>
   </data>
   <data name="CompatibilityModule_HaselTweaksActive" xml:space="preserve">
-    <value>Hasel Tweaks already has “{0}” enabled.
-Matching tweak ID:
+    <value>« {0} » est déjà activé dans Hasel Tweaks.
+ID de la fonctionnalité correspondante :
 {1}
 
-Disable it in Hasel Tweaks to use VanillaPlus.</value>
+Désactivez-la dans Hasel Tweaks pour utiliser VanillaPlus.</value>
   </data>
   <data name="CompatibilityModule_QuestAwayAetherytesActive" xml:space="preserve">
-    <value>“{0}” conflicts with QuestAWAY’s “Aetherytes always in front” feature. Disable that option in QuestAWAY to use the VanillaPlus version.</value>
+    <value>« {0} » est incompatible avec la fonctionnalité « Aetherytes always in front » de QuestAWAY. Désactivez cette option dans QuestAWAY pour utiliser la version VanillaPlus.</value>
   </data>
   <data name="CurrencyOverlay_CurrencySearchTitle" xml:space="preserve">
     <value>Recherche Devise</value>
