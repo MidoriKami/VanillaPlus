@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using System.Linq;
+using Dalamud.Game.Addon.Events;
 using Dalamud.Game.Addon.Lifecycle;
 using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
 using Dalamud.Plugin.Services;
@@ -49,7 +49,7 @@ public static class AddonLifecycleExtensions {
                 ];
             }
 
-            ActiveLoggers.TryAdd(addonName, loggedEvents.ToList());
+            ActiveLoggers.TryAdd(addonName, [.. loggedEvents]);
             foreach (var eventType in loggedEvents) {
                 addonLifecycle.RegisterListener(eventType, addonName, LogEventMessage);
             }
@@ -69,7 +69,7 @@ public static class AddonLifecycleExtensions {
 
     private static readonly Dictionary<string, List<AddonEvent>> ActiveLoggers = [];
 
-    private static void LogEventMessage(AddonEvent type, AddonArgs args) {
+    private static unsafe void LogEventMessage(AddonEvent type, AddonArgs args) {
         var logString = $"[{args.AddonName}] [{type}] ";
 
         switch (type) {
@@ -82,7 +82,12 @@ public static class AddonLifecycleExtensions {
                 break;
 
             case AddonEvent.PreReceiveEvent or AddonEvent.PostReceiveEvent when args is AddonReceiveEventArgs receiveEventArgs:
-                logString += $"Event Type: {(AtkEventType)receiveEventArgs.AtkEventType}, Event Param: {receiveEventArgs.EventParam}";
+                var atkEventType = (AtkEventType)receiveEventArgs.AtkEventType;
+                logString = logString.TrimEnd();
+                logString += $"\n    Event: {atkEventType}\n    Param: {receiveEventArgs.EventParam}";
+
+                var eventData = FormatEventData(atkEventType, (AtkEventData*)receiveEventArgs.AtkEventData);
+                if (eventData is not null) logString += $"\n    {eventData}";
                 break;
 
             case AddonEvent.PreClose or AddonEvent.PostClose when args is AddonCloseArgs closeArgs:
@@ -119,4 +124,48 @@ public static class AddonLifecycleExtensions {
 
         IPluginLog.Get().Info(logString.Trim());
     }
+
+    private static unsafe string? FormatEventData(AtkEventType eventType, AtkEventData* eventData) {
+        if (eventData is null) return "AtkEventData: <null>";
+
+        return eventType switch {
+            AtkEventType.MouseDown or AtkEventType.MouseUp or AtkEventType.MouseMove or AtkEventType.MouseOver or AtkEventType.MouseOut or
+                AtkEventType.MouseWheel or AtkEventType.MouseClick or AtkEventType.MouseDoubleClick or AtkEventType.ButtonPress or
+                AtkEventType.ButtonRelease or AtkEventType.ButtonClick or AtkEventType.IconTextRollOver or AtkEventType.IconTextRollOut or
+                AtkEventType.IconTextClick or AtkEventType.WindowRollOver or AtkEventType.WindowRollOut =>
+                $"Mouse:\n      Position: ({eventData->MouseData.PosX}, {eventData->MouseData.PosY})\n      Wheel: {eventData->MouseData.WheelDirection}\n      Button: {eventData->MouseData.ButtonId}\n      Modifiers: {eventData->MouseData.Modifier}",
+
+            AtkEventType.InputReceived or AtkEventType.InputNavigation or AtkEventType.InputBaseInputReceived =>
+                $"Input:\n      Id: {eventData->InputData.InputId}\n      State: {eventData->InputData.State}\n      Modifiers: {eventData->InputData.Modifier}",
+
+            AtkEventType.RawInputData => $"Raw Input:\n      Data: {FormatPointer(eventData->RawInputData)}",
+
+            AtkEventType.FocusStart or AtkEventType.FocusStop =>
+                $"Focus:\n      Res Node: {FormatPointer(eventData->FocusData.ResNode)}\n      Collision Node: {FormatPointer(eventData->FocusData.CollisionNode)}\n      Param: {eventData->FocusData.FocusParam}",
+
+            AtkEventType.ValueUpdate or AtkEventType.SliderValueUpdate or AtkEventType.SliderReleased =>
+                $"Value:\n      Current: {eventData->ValueData.NewValue}\n      Previous: {eventData->ValueData.LastValue}",
+
+            AtkEventType.ListButtonPress or AtkEventType.ListItemRollOver or AtkEventType.ListItemRollOut or AtkEventType.ListItemClick or
+                AtkEventType.ListItemDoubleClick or AtkEventType.ListItemHighlight or AtkEventType.ListItemSelect or
+                AtkEventType.ListItemPadDragDropBegin or AtkEventType.ListItemPadDragDropEnd or AtkEventType.ListItemPadDragDropInsert =>
+                $"List Item:\n      Index: {eventData->ListItemData.SelectedIndex}\n      Hovered Index: {eventData->ListItemData.HoveredItemIndex3}\n      Button: {eventData->ListItemData.MouseButtonId}\n      Modifiers: {eventData->ListItemData.MouseModifier}",
+
+            AtkEventType.DragDropBegin or AtkEventType.DragDropEnd or AtkEventType.DragDropInsertAttempt or AtkEventType.DragDropInsert or
+                AtkEventType.DragDropCanAcceptCheck or AtkEventType.DragDropRollOver or AtkEventType.DragDropRollOut or
+                AtkEventType.DragDropDiscard or AtkEventType.DragDropClick =>
+                $"Drag Drop:\n      Component: {FormatPointer(eventData->DragDropData.ComponentNode)}\n      Button: {eventData->DragDropData.MouseButtonId}\n      Modifiers: {eventData->DragDropData.MouseModifier}",
+
+            AtkEventType.ChildAddonAttached => $"Addon Control:\n      Unit Base: {FormatPointer(eventData->AddonControlData.UnitBase)}",
+            AtkEventType.TimelineActiveLabelChanged => $"Timeline:\n      Label: {eventData->TimelineData.LabelId}\n      Jump Behavior: {eventData->TimelineData.JumpBehavior}",
+            AtkEventType.LinkMouseClick or AtkEventType.LinkMouseOver or AtkEventType.LinkMouseOut => $"Link:\n      Data: {FormatPointer(eventData->LinkData)}",
+
+            AtkEventType.Resize or AtkEventType.DialogueClose or AtkEventType.DialogueSubmit or AtkEventType.TimerTick or AtkEventType.TimerEnd or
+                AtkEventType.TimerStart or AtkEventType.TweenProgress or AtkEventType.TweenComplete or AtkEventType.WindowChangeScale => null,
+
+            _ => "AtkEventData: <unmapped>",
+        };
+    }
+
+    private static unsafe string FormatPointer(void* pointer) => pointer is null ? "null" : $"0x{(nuint)pointer:X}";
 }
