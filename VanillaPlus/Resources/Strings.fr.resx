@@ -971,6 +971,9 @@ Cette modification corrige cela en déclenchant toujours le clic normal en plus 
   <data name="ForcedCutsceneSounds_DisableMsq" xml:space="preserve">
     <value>Désactiver en Roulette Épopée</value>
   </data>
+  <data name="ForcedCutsceneSounds_MuteOnTitle" xml:space="preserve">
+    <value>Couper le volume principal sur l'écran titre</value>
+  </data>
   <data name="ForcedCutsceneSounds_RestoreMuteState" xml:space="preserve">
     <value>Restaurer l'État Muet après Cinématiques</value>
   </data>

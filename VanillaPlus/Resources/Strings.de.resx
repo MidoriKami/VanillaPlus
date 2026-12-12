@@ -971,6 +971,9 @@ This game modification fixes it by always triggering the normal mouse click in a
   <data name="ForcedCutsceneSounds_DisableMsq" xml:space="preserve">
     <value>Disable in MSQ Roulette</value>
   </data>
+  <data name="ForcedCutsceneSounds_MuteOnTitle" xml:space="preserve">
+    <value>Masterlautstärke im Titelbildschirm stummschalten</value>
+  </data>
   <data name="ForcedCutsceneSounds_RestoreMuteState" xml:space="preserve">
     <value>Restore Mute State After Cutscene</value>
   </data>

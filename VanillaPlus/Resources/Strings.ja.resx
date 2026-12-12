@@ -971,6 +971,9 @@ Disable it in Simple Tweaks to use VanillaPlus.</value>
   <data name="ForcedCutsceneSounds_DisableMsq" xml:space="preserve">
     <value>討滅/メインルレでは無効</value>
   </data>
+  <data name="ForcedCutsceneSounds_MuteOnTitle" xml:space="preserve">
+    <value>タイトル画面でマスター音量をミュート</value>
+  </data>
   <data name="ForcedCutsceneSounds_RestoreMuteState" xml:space="preserve">
     <value>終了後にミュート状態を戻す</value>
   </data>

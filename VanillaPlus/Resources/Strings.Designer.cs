@@ -1542,6 +1542,15 @@ namespace Resources {
                 return ResourceManager.GetString("ForcedCutsceneSounds_DisableMsq", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Mute Master on Title Screen.
+        /// </summary>
+        internal static string ForcedCutsceneSounds_MuteOnTitle {
+            get {
+                return ResourceManager.GetString("ForcedCutsceneSounds_MuteOnTitle", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///     Looks up a localized string similar to Restore Mute State After Cutscene.

@@ -15,4 +15,5 @@ public class ForcedCutsceneSoundsConfig : GameModificationConfig<ForcedCutsceneS
     public bool HandlePerform = false;
 
     public bool DisableInMsqRoulette = true;
+    public bool MuteOnTitle = false;
 }

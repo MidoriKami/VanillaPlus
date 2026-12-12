@@ -34,6 +34,7 @@ public class ForcedCutsceneSounds : GameModification {
 
     private ForcedCutsceneSoundsConfig? config;
     private bool isRestoringSound;
+    private bool? titleMasterMuteState;
 
     private Hook<EventSceneModuleTaskManager.Delegates.AddTask>? addTaskHook;
 
@@ -49,9 +50,21 @@ public class ForcedCutsceneSounds : GameModification {
         }
 
         await addTaskHook.EnableAsync();
+
+        IClientState.Get().Login += OnLogin;
+        IClientState.Get().Logout += OnLogout;
+
+        if (!IClientState.Get().IsLoggedIn && config.MuteOnTitle) {
+            MuteTitleScreenAudio();
+        }
     }
 
     public override async Task OnDisableAsync() {
+        RestoreTitleScreenAudio();
+
+        IClientState.Get().Login -= OnLogin;
+        IClientState.Get().Logout -= OnLogout;
+
         await addTaskHook.DisposeAsync();
         addTaskHook = null;
 
@@ -111,7 +124,57 @@ public class ForcedCutsceneSounds : GameModification {
             .CheckboxRow(Strings.ForcedCutsceneSounds_DisableMsq, config?.DisableInMsqRoulette ?? true, newValue => {
                 config?.DisableInMsqRoulette = newValue;
                 config?.Save();
+            })
+            .CheckboxRow(Strings.ForcedCutsceneSounds_MuteOnTitle, config?.MuteOnTitle ?? false, newValue => {
+                config?.MuteOnTitle = newValue;
+                config?.Save();
+
+                if (newValue && !IClientState.Get().IsLoggedIn) {
+                    MuteTitleScreenAudio();
+                }
+                else {
+                    RestoreTitleScreenAudio();
+                }
             }));
+
+    private async void OnLogin() {
+        try {
+            await IFramework.Get().RunOnTick(RestoreTitleScreenAudio, delayTicks: 1);
+        }
+        catch (Exception e) {
+            IPluginLog.Get().Exception(e);
+        }
+    }
+
+    private async void OnLogout(int type, int code) {
+        try {
+            await IFramework.Get().RunOnTick(() => {
+                if (config?.MuteOnTitle == true && !IClientState.Get().IsLoggedIn) {
+                    MuteTitleScreenAudio();
+                }
+            }, delayTicks: 1);
+        }
+        catch (Exception e) {
+            IPluginLog.Get().Exception(e);
+        }
+    }
+
+    private void MuteTitleScreenAudio() {
+        if (titleMasterMuteState.HasValue) return;
+
+        var systemConfig = IGameConfig.Get().System;
+        if (!systemConfig.TryGet("IsSndMaster", out bool wasMasterMuted)) return;
+
+        titleMasterMuteState = wasMasterMuted;
+        systemConfig.Set("IsSndMaster", true);
+    }
+
+    private void RestoreTitleScreenAudio() {
+        if (titleMasterMuteState is not { } wasMasterMuted) return;
+
+        titleMasterMuteState = null;
+        IGameConfig.Get().System.Set("IsSndMaster", wasMasterMuted);
+    }
 
     private unsafe void OnTaskAdded(EventSceneModuleTaskManager* thisPtr, EventSceneTaskInterface* task) {
         try

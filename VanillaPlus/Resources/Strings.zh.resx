@@ -971,6 +971,9 @@
   <data name="ForcedCutsceneSounds_DisableMsq" xml:space="preserve">
     <value>在主线随机本中禁用</value>
   </data>
+  <data name="ForcedCutsceneSounds_MuteOnTitle" xml:space="preserve">
+    <value>在标题画面静音主音量</value>
+  </data>
   <data name="ForcedCutsceneSounds_RestoreMuteState" xml:space="preserve">
     <value>过场结束后恢复静音状态</value>
   </data>
