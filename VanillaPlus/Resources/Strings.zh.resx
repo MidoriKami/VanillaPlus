@@ -118,37 +118,37 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Common_Icon" xml:space="preserve">
-    <value>Icon</value>
+    <value>图标</value>
   </data>
   <data name="Common_SortOptionAlphabetical" xml:space="preserve">
-    <value>Alphabetical</value>
+    <value>字母顺序</value>
   </data>
   <data name="Common_Visibility" xml:space="preserve">
-    <value>Visibility</value>
+    <value>可见性</value>
   </data>
   <data name="Common_Color" xml:space="preserve">
-    <value>Color</value>
+    <value>颜色</value>
   </data>
   <data name="Common_Toggles" xml:space="preserve">
-    <value>Toggles</value>
+    <value>开关</value>
   </data>
   <data name="Common_Settings" xml:space="preserve">
-    <value>Settings</value>
+    <value>设置</value>
   </data>
   <data name="Button_SavePreset" xml:space="preserve">
     <value>保存预设</value>
   </data>
   <data name="Changelog_BrowserTitle" xml:space="preserve">
-    <value>Vanilla Plus Changelog Browser</value>
+    <value>Vanilla Plus 更新日志浏览器</value>
   </data>
   <data name="Changelog_ButtonLabel" xml:space="preserve">
-    <value>Changelog</value>
+    <value>更新日志</value>
   </data>
   <data name="Changelog_TitleFormat" xml:space="preserve">
-    <value>{0} Changelog</value>
+    <value>{0} 更新日志</value>
   </data>
   <data name="CommandHelp_OpenBrowser" xml:space="preserve">
-    <value>Open Game Modification Browser</value>
+    <value>打开改造功能浏览器</value>
   </data>
   <data name="ConfigCategory_Animations" xml:space="preserve">
     <value>动画</value>
@@ -262,7 +262,7 @@
     <value>作者：{0}</value>
   </data>
   <data name="ModificationBrowser_Title" xml:space="preserve">
-    <value>Vanilla Plus Modification Browser</value>
+    <value>Vanilla Plus 改造功能浏览器</value>
   </data>
   <data name="ModificationType_Debug" xml:space="preserve">
     <value>调试</value>
@@ -304,10 +304,10 @@
     <value>不使用预设</value>
   </data>
   <data name="Common_SearchPlaceholder" xml:space="preserve">
-    <value>Search . . .</value>
+    <value>搜索 . . .</value>
   </data>
   <data name="Common_SelectionPrompt" xml:space="preserve">
-    <value>Please select an option on the left</value>
+    <value>请在左侧选择一项</value>
   </data>
   <data name="Title_MiniCactpotConfig" xml:space="preserve">
     <value>仙人微彩助手配置</value>
@@ -678,7 +678,7 @@
     <value>按键设置窗口</value>
   </data>
   <data name="AddonConfig_KeybindLabel" xml:space="preserve">
-    <value>Enable Keybind</value>
+    <value>使用快捷键</value>
   </data>
   <data name="Common_Disable" xml:space="preserve">
     <value>禁用</value>
@@ -690,7 +690,7 @@
     <value>更改按键绑定</value>
   </data>
   <data name="AddonConfig_CurrentKeybindFormat" xml:space="preserve">
-    <value>Current shortcut: {0}</value>
+    <value>当前快捷键: {0}</value>
   </data>
   <data name="AddonConfig_WindowSizeLabel" xml:space="preserve">
     <value>窗口大小</value>
@@ -972,7 +972,7 @@
     <value>在主线随机本中禁用</value>
   </data>
   <data name="ForcedCutsceneSounds_MuteOnTitle" xml:space="preserve">
-    <value>Mute Master on Title Screen</value>
+    <value>标题画面时静音主音量</value>
   </data>
   <data name="ForcedCutsceneSounds_RestoreMuteState" xml:space="preserve">
     <value>过场结束后恢复静音状态</value>
@@ -1065,7 +1065,7 @@
     <value>生死模式</value>
   </data>
   <data name="ResourceBarPercentages_ShowDecimalsBelowHundred" xml:space="preserve">
-    <value>Show Decimals Only Below 100%</value>
+    <value>仅在低于 100% 时显示小数</value>
   </data>
   <data name="ResourceBarPercentages_ShowOnParameterWidget" xml:space="preserve">
     <value>在参数窗口显示</value>
@@ -1131,7 +1131,7 @@
     <value>风脉泉</value>
   </data>
   <data name="Common_VersionLabelFormat" xml:space="preserve">
-    <value>Version {0}</value>
+    <value>版本 {0}</value>
   </data>
   <data name="ForcedCutsceneSounds_CategoryToggles" xml:space="preserve">
     <value>开关</value>
