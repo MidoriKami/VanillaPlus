@@ -118,37 +118,37 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Common_Icon" xml:space="preserve">
-    <value>アイコン</value>
+    <value>Icon</value>
   </data>
   <data name="Common_SortOptionAlphabetical" xml:space="preserve">
-    <value>五十音順</value>
+    <value>Alphabetical</value>
   </data>
   <data name="Common_Visibility" xml:space="preserve">
-    <value>可視性</value>
+    <value>Visibility</value>
   </data>
   <data name="Common_Color" xml:space="preserve">
-    <value>カラー</value>
+    <value>Color</value>
   </data>
   <data name="Common_Toggles" xml:space="preserve">
-    <value>切り替え</value>
+    <value>Toggles</value>
   </data>
   <data name="Common_Settings" xml:space="preserve">
-    <value>設定</value>
+    <value>Settings</value>
   </data>
   <data name="Button_SavePreset" xml:space="preserve">
     <value>プリセットを保存</value>
   </data>
   <data name="Changelog_BrowserTitle" xml:space="preserve">
-    <value>Vanilla Plus 更新履歴ビューアー</value>
+    <value>Vanilla Plus Changelog Browser</value>
   </data>
   <data name="Changelog_ButtonLabel" xml:space="preserve">
-    <value>更新履歴</value>
+    <value>Changelog</value>
   </data>
   <data name="Changelog_TitleFormat" xml:space="preserve">
-    <value>{0} の更新履歴</value>
+    <value>{0} Changelog</value>
   </data>
   <data name="CommandHelp_OpenBrowser" xml:space="preserve">
-    <value>改造ブラウザーを開く</value>
+    <value>Open Game Modification Browser</value>
   </data>
   <data name="ConfigCategory_Animations" xml:space="preserve">
     <value>アニメーション</value>
@@ -262,7 +262,7 @@
     <value>作者: {0}</value>
   </data>
   <data name="ModificationBrowser_Title" xml:space="preserve">
-    <value>Vanilla Plus 改造ブラウザー</value>
+    <value>Vanilla Plus Modification Browser</value>
   </data>
   <data name="ModificationType_Debug" xml:space="preserve">
     <value>デバッグ</value>
@@ -304,10 +304,10 @@
     <value>プリセットを使用しない</value>
   </data>
   <data name="Common_SearchPlaceholder" xml:space="preserve">
-    <value>検索...</value>
+    <value>Search . . .</value>
   </data>
   <data name="Common_SelectionPrompt" xml:space="preserve">
-    <value>左側からオプションを選択してください</value>
+    <value>Please select an option on the left</value>
   </data>
   <data name="Title_MiniCactpotConfig" xml:space="preserve">
     <value>ミニ・くじテンダー支援設定</value>
@@ -326,16 +326,16 @@
 不具合やクラッシュの恐れがあります。</value>
   </data>
   <data name="ModuleInfo_ExperimentalLabel" xml:space="preserve">
-    <value>EXPERIMENTAL FEATURE</value>
+    <value>実験的機能</value>
   </data>
   <data name="ModuleInfo_CompatibilityErrorLabel" xml:space="preserve">
-    <value>COMPATIBILITY ERROR</value>
+    <value>互換性エラー</value>
   </data>
   <data name="ModuleInfo_LoadUnloadErrorLabel" xml:space="preserve">
-    <value>LOAD/UNLOAD ERROR</value>
+    <value>読み込み/アンロードエラー</value>
   </data>
   <data name="ModuleInfo_DeveloperDisabledLabel" xml:space="preserve">
-    <value>DEVELOPER DISABLED</value>
+    <value>開発者により無効化</value>
   </data>
   <data name="Tooltip_ModificationFailedToLoad" xml:space="preserve">
     <value>読み込みに失敗しました。このモジュールは無効化されています。</value>
@@ -353,14 +353,14 @@
     <value>互換性チェックを再試行</value>
   </data>
   <data name="CompatibilityModule_ActivePluginMessage" xml:space="preserve">
-    <value>“{0}” cannot be enabled while the conflicting plugin “{1}” is loaded. Disable that plugin to use this feature in VanillaPlus.</value>
+    <value>競合するプラグイン「{1}」が読み込まれている間、「{0}」は有効にできません。VanillaPlus でこの機能を使うには、そのプラグインを無効にしてください。</value>
   </data>
   <data name="CompatibilityModule_SimpleTweaksActive" xml:space="preserve">
-    <value>Simple Tweaks already has “{0}” enabled.
-Matching tweak ID:
+    <value>「{0}」は Simple Tweaks ですでに有効です。
+該当する機能のID：
 {1}
 
-Disable it in Simple Tweaks to use VanillaPlus.</value>
+VanillaPlus 版を使用するには、Simple Tweaks でその機能を無効にしてください。</value>
   </data>
   <data name="Tooltip_SavePreset" xml:space="preserve">
     <value>[VanillaPlus]: 現在の設定をプリセットに保存</value>
@@ -678,7 +678,7 @@ Disable it in Simple Tweaks to use VanillaPlus.</value>
     <value>キーバインド設定ウィンドウ</value>
   </data>
   <data name="AddonConfig_KeybindLabel" xml:space="preserve">
-    <value>キーバインドを有効にする</value>
+    <value>Enable Keybind</value>
   </data>
   <data name="Common_Disable" xml:space="preserve">
     <value>無効化</value>
@@ -690,7 +690,7 @@ Disable it in Simple Tweaks to use VanillaPlus.</value>
     <value>キーバインドを変更</value>
   </data>
   <data name="AddonConfig_CurrentKeybindFormat" xml:space="preserve">
-    <value>現在のキー割り当て：{0}</value>
+    <value>Current shortcut: {0}</value>
   </data>
   <data name="AddonConfig_WindowSizeLabel" xml:space="preserve">
     <value>ウィンドウサイズ</value>
@@ -972,7 +972,7 @@ Disable it in Simple Tweaks to use VanillaPlus.</value>
     <value>討滅/メインルレでは無効</value>
   </data>
   <data name="ForcedCutsceneSounds_MuteOnTitle" xml:space="preserve">
-    <value>タイトル画面でマスター音量をミュート</value>
+    <value>Mute Master on Title Screen</value>
   </data>
   <data name="ForcedCutsceneSounds_RestoreMuteState" xml:space="preserve">
     <value>終了後にミュート状態を戻す</value>
@@ -1065,7 +1065,7 @@ Disable it in Simple Tweaks to use VanillaPlus.</value>
     <value>生存/戦闘不能モード</value>
   </data>
   <data name="ResourceBarPercentages_ShowDecimalsBelowHundred" xml:space="preserve">
-    <value>100%未満のみ小数を表示</value>
+    <value>Show Decimals Only Below 100%</value>
   </data>
   <data name="ResourceBarPercentages_ShowOnParameterWidget" xml:space="preserve">
     <value>パラメータウィジェットに表示</value>
@@ -1131,7 +1131,7 @@ Disable it in Simple Tweaks to use VanillaPlus.</value>
     <value>風脈の泉</value>
   </data>
   <data name="Common_VersionLabelFormat" xml:space="preserve">
-    <value>バージョン {0}</value>
+    <value>Version {0}</value>
   </data>
   <data name="ForcedCutsceneSounds_CategoryToggles" xml:space="preserve">
     <value>切り替え</value>
@@ -1678,14 +1678,14 @@ Disable it in Simple Tweaks to use VanillaPlus.</value>
     <value>[より大きな設定ウィンドウ] 設定ウィンドウを拡大できません。高さが大きくなりすぎます。</value>
   </data>
   <data name="CompatibilityModule_HaselTweaksActive" xml:space="preserve">
-    <value>Hasel Tweaks already has “{0}” enabled.
-Matching tweak ID:
+    <value>「{0}」は Hasel Tweaks ですでに有効です。
+該当する機能のID：
 {1}
 
-Disable it in Hasel Tweaks to use VanillaPlus.</value>
+VanillaPlus 版を使用するには、Hasel Tweaks でその機能を無効にしてください。</value>
   </data>
   <data name="CompatibilityModule_QuestAwayAetherytesActive" xml:space="preserve">
-    <value>“{0}” conflicts with QuestAWAY’s “Aetherytes always in front” feature. Disable that option in QuestAWAY to use the VanillaPlus version.</value>
+    <value>「{0}」は QuestAWAY の「Aetherytes always in front」機能と競合します。VanillaPlus 版を使用するには、QuestAWAY でこの設定を無効にしてください。</value>
   </data>
   <data name="CurrencyOverlay_CurrencySearchTitle" xml:space="preserve">
     <value>通貨検索</value>
