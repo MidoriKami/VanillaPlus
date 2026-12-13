@@ -52,6 +52,8 @@ public class DebugProfiler : GameModification {
         [0xD4460] = "UpdateGame",
     };
 
+    private static readonly nint GameBaseAddress = Process.GetCurrentProcess().MainModule!.BaseAddress;
+
     [Signature("40 57 48 83 EC ?? 48 8B 49 ?? 48 8B FA 48 85 C9 74 ?? 48 89 5C 24", DetourName = nameof(OnExecuteTask))]
     private Hook<TaskManager.RootTask.Delegates.Execute>? executeTaskHook;
 
@@ -217,10 +219,11 @@ public class DebugProfiler : GameModification {
     private static string? GetTaskName(nint functionAddress) {
         if (functionAddress == nint.Zero) return null;
 
-        var gameBaseAddress = Process.GetCurrentProcess().MainModule!.BaseAddress;
-        var relativeAddress = functionAddress - gameBaseAddress;
+        var relativeAddress = functionAddress - GameBaseAddress;
 
-        return TaskNames.GetValueOrDefault(relativeAddress, $"Other 0x{relativeAddress}");
+        if (TaskNames.TryGetValue(relativeAddress, out var taskName)) return taskName;
+
+        return $"Other 0x{relativeAddress}";
     }
 
     private enum SortColumn {
