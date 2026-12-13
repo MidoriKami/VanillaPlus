@@ -1,6 +1,7 @@
 using System;
 using System.Numerics;
 using System.Threading.Tasks;
+using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Services.Controllers;
@@ -83,8 +84,12 @@ public class EnhancedWardNavigation : GameModification {
     private unsafe void RefreshHousingSelectBlock(AtkUnitBase* addon) {
         if (addon->AtkValuesSpan.Length < 2) return;
 
+        IPluginLog.Get().Debug($"{addon->AtkValuesSpan[1].Int},  {addon->AtkValuesSpan[0].UInt}");
+
         currentWard = addon->AtkValuesSpan[1].Int;
-        ToggleButtons(addon->AtkValuesSpan[0].UInt is 4);
+
+        // 6 indicates that it's awaiting results from network, lock until this is cleared.
+        ToggleButtons(addon->AtkValuesSpan[0].UInt is not 6);
     }
 
     private unsafe void SetCurrentWard(bool isNext = false) {
