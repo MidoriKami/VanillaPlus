@@ -50,14 +50,22 @@ public class MarketUndercut : GameModification {
         var listingCount = (int)itemSearch->ListingCount;
         if (listingCount <= 0 || listingCount > itemListings.Length) return;
 
-        var icon = addon->ItemIcon->IconId;
+        var addonRetainerSell = (AddonRetainerSell*)RaptureAtkUnitManager.Instance()->GetAddonByName("RetainerSell");
+        if (addonRetainerSell is null) return;
+
+        var icon = addonRetainerSell->ItemIcon->IconId;
 
         var cheapestListing = itemListings[0];
+        var hasEligibleListing = false;
         foreach (var listing in itemListings[..listingCount]) {
-            if (listing.UnitPrice < cheapestListing.UnitPrice) {
-                cheapestListing = listing;
-            }
+            if (icon > 1_000_000 && !listing.IsHqItem) continue;
+            if (hasEligibleListing && listing.UnitPrice >= cheapestListing.UnitPrice) continue;
+
+            cheapestListing = listing;
+            hasEligibleListing = true;
         }
+
+        if (!hasEligibleListing) return;
 
         itemPrices?[icon] = cheapestListing.UnitPrice;
     }
