@@ -121,7 +121,7 @@ public class TeleportListItemNode : ListItemNode<IAetheryteEntry>, IListItemNode
                 OnClick = () => RenameAetheryte(config, ItemData),
             });
 
-            contextMenu.Open();
+            contextMenu.Open(this);
         }
     }
 
