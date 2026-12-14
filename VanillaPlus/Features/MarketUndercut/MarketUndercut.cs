@@ -50,6 +50,7 @@ public class MarketUndercut : GameModification {
         var listingCount = (int)itemSearch->ListingCount;
         if (listingCount <= 0 || listingCount > itemListings.Length) return;
 
+        // Grab the exact icon id being used by RetainerSell, it will indicate if we are looking for HQ or NQ.
         var addonRetainerSell = (AddonRetainerSell*)RaptureAtkUnitManager.Instance()->GetAddonByName("RetainerSell");
         if (addonRetainerSell is null) return;
 
