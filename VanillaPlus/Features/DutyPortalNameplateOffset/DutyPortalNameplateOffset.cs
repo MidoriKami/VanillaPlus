@@ -2,7 +2,9 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Dalamud.Game.Gui.NamePlate;
 using Dalamud.Plugin.Services;
+using FFXIVClientStructs.FFXIV.Client.Game.Event;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
+using Lumina.Excel.Sheets;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 using DalamudObjectKind = Dalamud.Game.ClientState.Objects.Enums.ObjectKind;
@@ -36,28 +38,21 @@ public class DutyPortalNameplateOffset : GameModification {
     private static unsafe void OnNamePlateUpdate(INamePlateUpdateContext context, IReadOnlyList<INamePlateUpdateHandler> handlers) {
         foreach (var handler in handlers) {
 
-            if (handler.GameObject is not { Address: not 0 } validGameObject) continue;
+            if (handler.GameObject is not { Address: not 0, ObjectKind: DalamudObjectKind.EventObj } validGameObject) continue;
 
-            var nativeObject = (GameObject*)validGameObject.Address;
+            var nativeObject = (EventObject*)validGameObject.Address;
+            var eventHandler = nativeObject->EventHandler->GetEventId();
 
-            switch (handler) {
+            if (eventHandler.ContentId is not EventHandlerContent.GimmickAccessor) continue;
+            if (!IDataManager.Get().GetExcelSheet<GimmickAccessor>().TryGetRow(eventHandler, out var gimmickAccessor)) continue;
 
-                // Shortcut Objects
-                case { GameObject: { ObjectKind: DalamudObjectKind.EventObj, BaseId: 0x1E8F74 } }:
+            // Type 5 = Duty Exists
+            // Type 6 = Shortcuts
+            if (gimmickAccessor.Type is not (5 or 6)) continue;
 
-                // Exit Objects
-                case { GameObject: { ObjectKind: DalamudObjectKind.EventObj, BaseId: 0x1E850B } }:
-
-                // Exit Objects
-                case { GameObject: { ObjectKind: DalamudObjectKind.EventObj, EntityId: not 0xE0000000 } }
-                    when nativeObject->EventId is { Id: not 0, EntryId: not 60006 }:
-
-                    if (nativeObject->NameplateOffset.Y < RaisedNameplateY) {
-                        nativeObject->NameplateOffset.Y = RaisedNameplateY;
-                        nativeObject->NameplateOffsetTarget.Y = RaisedNameplateY;
-                    }
-
-                    break;
+            if (nativeObject->NameplateOffset.Y < RaisedNameplateY) {
+                nativeObject->NameplateOffset.Y = RaisedNameplateY;
+                nativeObject->NameplateOffsetTarget.Y = RaisedNameplateY;
             }
         }
     }
