@@ -53,6 +53,10 @@ public class TeleportAddon(BetterTeleportWindowConfig config) : NativeAddon {
         currentMode = config.LastListMode;
         OnSearchUpdated(string.Empty);
 
+        if (searchInputNode is not null) {
+            addon->FocusNode = searchInputNode;
+        }
+
         if (config.AutoFocusSearch) {
             searchInputNode?.SetFocus();
         }
@@ -105,6 +109,7 @@ public class TeleportAddon(BetterTeleportWindowConfig config) : NativeAddon {
         .List([.. IAetheryteList.Get()], SetPreviewImage, out teleportOptions, listConfigure => {
             listConfigure.ItemSpacing = 5.0f;
             listConfigure.SelectOnNavigation = true;
+            listConfigure.OnOptionConfirmed = entry => entry.Teleport();
         });
 
     private void OnSearchUpdated(ReadOnlySeString searchString) {
