@@ -18,7 +18,7 @@ public unsafe class TeleportPreviewNode : SimpleComponentNode {
             Size = new Vector2(350.0f, 350.0f),
             FitTexture = true,
             IsVisible = false,
-            Color = new Vector4(231.0f, 219.0f, 181.0f, 255.0f) / 255.0f,
+            DisplayedColor = new Vector4(231.0f, 219.0f, 181.0f, 255.0f) / 255.0f,
         };
         backgroundNode.AttachNode(this);
 

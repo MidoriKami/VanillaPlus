@@ -35,7 +35,7 @@ public unsafe class WindowBackgroundImageNode : OverlayNode {
         colorImageNode.IsVisible = addon is not null && addon->IsActuallyVisible;
 
         if (addon is not null) {
-            colorImageNode.Color = Settings.Color;
+            colorImageNode.DisplayedColor = Settings.Color;
 
             var padding = Settings.PaddingVector;
             var sizeOffset = new Vector2(padding.X + padding.Z, padding.Y + padding.W);
