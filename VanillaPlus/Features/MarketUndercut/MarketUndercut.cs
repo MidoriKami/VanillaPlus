@@ -43,33 +43,50 @@ public class MarketUndercut : GameModification {
         var callbackInfo = addon->AtkUnitBase.GetCallbackHandlerInfo();
         if (callbackInfo?.AgentId is not AgentId.ItemSearch) return;
 
+        // Get item search results from InfoProxy ItemSearch
         var itemSearch = AgentItemSearch.Instance()->InfoProxyItemSearch;
-        if (!itemSearch->WaitingForListings) return; // This variable is named backwards in CS, it's true when it's NOT waiting.
-
         var itemListings = itemSearch->Listings;
         var listingCount = (int)itemSearch->ListingCount;
-        if (listingCount <= 0 || listingCount > itemListings.Length) return;
 
-        // Grab the exact icon id being used by RetainerSell, it will indicate if we are looking for HQ or NQ.
+        if (itemSearch->SearchItemId is 0) return;
+        if (listingCount <= 0) return;
+        if (listingCount > itemListings.Length) return;
+        if (!itemSearch->WaitingForListings) return;
+
+        // Get the icon information from RetainerSell to know if we are selling HQ or NQ
         var addonRetainerSell = (AddonRetainerSell*)RaptureAtkUnitManager.Instance()->GetAddonByName("RetainerSell");
+
         if (addonRetainerSell is null) return;
+        if (addonRetainerSell->ItemIcon is null) return;
+        if (addonRetainerSell->ItemName is null) return;
 
-        var icon = addonRetainerSell->ItemIcon->IconId;
+        var sellIconId = addonRetainerSell->ItemIcon->IconId;
+        var searchIconId = addon->ItemIcon is null ? 0 : addon->ItemIcon->IconId;
 
-        var cheapestListing = itemListings[0];
+        var isSellingHqItem = sellIconId > 1_000_000;
+
+        var sellBaseIconId = sellIconId > 1_000_000 ? sellIconId - 1_000_000 : sellIconId;
+        var searchBaseIconId = searchIconId > 1_000_000 ? searchIconId - 1_000_000 : searchIconId;
+
+        if (sellBaseIconId != searchBaseIconId) return;
+
         var hasEligibleListing = false;
+        var cheapestPrice = 0u;
         foreach (var listing in itemListings[..listingCount]) {
-            if (icon > 1_000_000 && !listing.IsHqItem) continue;
-            if (hasEligibleListing && listing.UnitPrice >= cheapestListing.UnitPrice) continue;
+            if (listing.ItemId != itemSearch->SearchItemId) continue;
+            if (listing.IsHqItem != isSellingHqItem) continue;
+            if (listing.UnitPrice is 0) continue;
 
-            cheapestListing = listing;
+            if (hasEligibleListing && listing.UnitPrice >= cheapestPrice) continue;
+
+            cheapestPrice = listing.UnitPrice;
             hasEligibleListing = true;
         }
 
         if (!hasEligibleListing) return;
 
-        itemPrices?[icon] = cheapestListing.UnitPrice;
-        IPluginLog.Get().Debug($"[MarketUndercut] Updated price for IconId: {icon} to {cheapestListing.UnitPrice}");
+        itemPrices?[sellIconId] = cheapestPrice;
+        IPluginLog.Get().Debug($"[MarketUndercut] Updating Price for IconID: {sellIconId} to {cheapestPrice}");
     }
 
     private unsafe void OnItemSearchResultsFinalized(AddonEvent type, AddonArgs args) {
@@ -77,6 +94,7 @@ public class MarketUndercut : GameModification {
 
         var addonRetainerSell = (AddonRetainerSell*)RaptureAtkUnitManager.Instance()->GetAddonByName("RetainerSell");
         if (addonRetainerSell is null) return;
+        if (addonRetainerSell->ItemIcon is null) return;
 
         var iconId = addonRetainerSell->ItemIcon->IconId;
 
