@@ -69,6 +69,7 @@ public class MarketUndercut : GameModification {
         if (!hasEligibleListing) return;
 
         itemPrices?[icon] = cheapestListing.UnitPrice;
+        IPluginLog.Get().Debug($"[MarketUndercut] Updated price for IconId: {icon} to {cheapestListing.UnitPrice}");
     }
 
     private unsafe void OnItemSearchResultsFinalized(AddonEvent type, AddonArgs args) {
