@@ -64,6 +64,7 @@ public class TeleportPreviewNode : SimpleComponentNode {
         previewImageNode.PartsList[0]->UldAsset->AtkTexture.LoadTexture(entry.MapTexturePath);
         previewImageNode.IsVisible = true;
 
+        aetheryteIconNode.IsVisible = false;
         if (entry.AetheryteData.ValueNullable?.Map.ValueNullable is { } map) {
             var marker = IDataManager.Get()
                 .GetSubrowExcelSheet<MapMarker>()
