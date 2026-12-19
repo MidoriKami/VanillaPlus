@@ -268,16 +268,22 @@
     <value>Debug</value>
   </data>
   <data name="ModificationType_NewWindow" xml:space="preserve">
-    <value>Custom Native Window</value>
+    <value>Custom Window</value>
   </data>
   <data name="ModificationType_UserInterface" xml:space="preserve">
-    <value>UI Modification</value>
+    <value>UI Tweaks</value>
   </data>
   <data name="ModificationType_GameBehavior" xml:space="preserve">
-    <value>Game Behavior Modification</value>
+    <value>Gameplay Tweaks</value>
+  </data>
+  <data name="ModificationType_Inventory" xml:space="preserve">
+    <value>Inventory</value>
+  </data>
+  <data name="ModificationType_Map" xml:space="preserve">
+    <value>Map</value>
   </data>
   <data name="ModificationType_NewOverlay" xml:space="preserve">
-    <value>Custom Native Overlay</value>
+    <value>Custom Overlay</value>
   </data>
   <data name="ModificationDescription_DisableTitleScreenMovie" xml:space="preserve">
     <value>Prevents the title screen from playing the introduction movie.</value>
@@ -1580,6 +1586,9 @@ This game modification fixes it by always triggering the normal mouse click in a
   <data name="ModificationBrowser_TabDisabled" xml:space="preserve">
     <value>Disabled</value>
   </data>
+  <data name="ModificationBrowser_TabErrored" xml:space="preserve">
+    <value>Errored</value>
+  </data>
   <data name="ModificationBrowser_CategoryWindow" xml:space="preserve">
     <value>Window</value>
   </data>
@@ -1600,6 +1609,21 @@ This game modification fixes it by always triggering the normal mouse click in a
   </data>
   <data name="ModificationBrowser_PersistSearchTooltip" xml:space="preserve">
     <value>Persist Search Between Sessions</value>
+  </data>
+  <data name="ModificationBrowser_Modifications" xml:space="preserve">
+    <value>Modifications</value>
+  </data>
+  <data name="ModificationBrowser_FilterTitle" xml:space="preserve">
+    <value>Filter modifications</value>
+  </data>
+  <data name="ModificationBrowser_FilterStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="ModificationBrowser_FilterCategory" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="ModificationBrowser_ResetFilters" xml:space="preserve">
+    <value>Reset filters</value>
   </data>
   <data name="ModificationBrowser_NoResults" xml:space="preserve">
     <value>No Results Match Search</value>

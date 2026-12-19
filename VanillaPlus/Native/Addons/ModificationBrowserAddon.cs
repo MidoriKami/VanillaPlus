@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
+using Dalamud.Game.Text.SeStringHandling;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Controls.Builders;
 using KamiToolKit.Core.Enums;
@@ -19,17 +20,18 @@ public class ModificationBrowserAddon : NativeAddon {
 
     private SearchInputNode? textInputNode;
     private ListNode<LoadedModification, FeatureListItem>? listNode;
+    private DropDownNode<BrowserSelectedTab>? statusFilterNode;
     private Regex? searchRegex;
 
     private ModuleInfoNode? moduleInfoNode;
 
     private BrowserSelectedTab selectedTab = BrowserSelectedTab.All;
-    private BrowserSelectedCategory selectedCategory = BrowserSelectedCategory.All;
+    private ModificationType? selectedType;
 
     protected override unsafe void OnSetup(AtkUnitBase* addon, Span<AtkValue> atkValueSpan) {
         base.OnSetup(addon, atkValueSpan);
 
-        System.ModificationManager.OnModificationStateChanged += OnModificationStateChanged;
+        System.ModificationManager.OnModificationStateChanged += RefreshModificationState;
 
         NativeUiBuilder.Create(ContentSize, ContentStartPosition, builder => builder
             .BuildAction(BuildSearchBar)
@@ -55,20 +57,21 @@ public class ModificationBrowserAddon : NativeAddon {
     protected override unsafe void OnFinalize(AtkUnitBase* addon) {
         base.OnFinalize(addon);
 
-        System.ModificationManager.OnModificationStateChanged -= OnModificationStateChanged;
+        System.ModificationManager.OnModificationStateChanged -= RefreshModificationState;
 
         textInputNode = null;
         listNode = null;
+        statusFilterNode = null;
         searchRegex = null;
         moduleInfoNode = null;
 
         selectedTab = BrowserSelectedTab.All;
-        selectedCategory = BrowserSelectedCategory.All;
+        selectedType = null;
     }
 
     private void BuildSearchBar(NodeBuilder builder) {
         builder.RatioSplit([0.98f, 0.02f],
-            ratioConfigure => {
+            configure: ratioConfigure => {
                 ratioConfigure.FitContents = false;
                 ratioConfigure.ShowSeparators = false;
                 ratioConfigure.LayoutFill = LayoutFill.Horizontal;
@@ -85,7 +88,7 @@ public class ModificationBrowserAddon : NativeAddon {
     }
 
     private void BuildMainSplit(NodeBuilder obj) {
-        obj.RatioSplit([0.35f, 0.65f], ratioConfigure => {
+        obj.RatioSplit([0.375f, 0.625f], configure: ratioConfigure => {
                 ratioConfigure.FitContents = false;
                 ratioConfigure.LayoutFill = LayoutFill.Both;
             },
@@ -93,23 +96,31 @@ public class ModificationBrowserAddon : NativeAddon {
             BuildModificationInfo);
     }
 
-    private void BuildModificationSelection(NodeBuilder leftSplit) {
-        leftSplit.TabBar(tabBuilder => tabBuilder
-            .AddTab(Strings.ModificationBrowser_TabAll, OnTabAllClicked)
-            .AddTab(Strings.ModificationBrowser_TabEnabled, OnTabEnabledClicked)
-            .AddTab(Strings.ModificationBrowser_TabDisabled, OnTabDisabledClicked)
-        )
-        .TabBar(tabBuilder => tabBuilder
-            .AddTab(Strings.ModificationBrowser_TabAll, OnTabCategoryAllClicked)
-            .AddTab(Strings.ModificationBrowser_CategoryWindow, OnTabCategoryWindowClicked, Strings.ModificationBrowser_CategoryWindowTooltip)
-            .AddTab(Strings.ModificationBrowser_CategoryUi, OnTabCategoryUiClicked, Strings.ModificationBrowser_CategoryUiTooltip)
-            .AddTab(Strings.ModificationBrowser_CategoryBehavior, OnTabCategoryBehaviorClicked, Strings.ModificationBrowser_CategoryBehaviorTooltip)
-        )
-        .Spacer(10.0f)
+    private void BuildModificationSelection(NodeBuilder leftSplit) => leftSplit
+        .RatioSplit([0.4f, 0.6f], configure: ratioConfigure => {
+                ratioConfigure.ShowSeparators = false;
+                ratioConfigure.LayoutFill = LayoutFill.Horizontal;
+            },
+            statusFilter => statusFilter
+                .Combo(GetStatusFilterOptions(), selectedTab, OnTabFilterSelected, GetTabLabel, out statusFilterNode, configureCombo => {
+                    configureCombo.GetSelectedLabelFunction = tab => GetFilterDropdownLabel(Strings.ModificationBrowser_FilterStatus, GetTabLabel(tab));
+                    configureCombo.RefreshLabel();
+                }),
+            typeFilter => typeFilter
+                .Combo([
+                    ModificationType.Hidden,
+                    .. Enum.GetValues<ModificationType>()
+                        .Where(type => type is not (ModificationType.Debug or ModificationType.Hidden)),
+                ], selectedType ?? ModificationType.Hidden, OnTypeFilterSelected, GetTypeLabel, configureCombo => {
+                    configureCombo.MaxListOptions = 15;
+                    configureCombo.GetSelectedLabelFunction = type => GetFilterDropdownLabel(Strings.ModificationBrowser_FilterCategory, GetTypeLabel(type));
+                    configureCombo.RefreshLabel();
+                }))
+        .Spacer(5.0f)
         .List(GetModifications(), OnModificationSelected, out listNode, configureList => {
             configureList.SelectOnNavigation = true;
+            configureList.ShowSeparators = true;
         });
-    }
 
     private void BuildModificationInfo(NodeBuilder rightSplit) {
         rightSplit.AddNode(moduleInfoNode = new ModuleInfoNode());
@@ -119,44 +130,40 @@ public class ModificationBrowserAddon : NativeAddon {
         moduleInfoNode?.SetModification(selectedModification);
     }
 
-    private void OnModificationStateChanged() {
-        RefreshModificationState();
-    }
+    private static ReadOnlySeString GetFilterDropdownLabel(ReadOnlySeString filterType, ReadOnlySeString value) => new SeStringBuilder()
+        .AddText(filterType.ToString())
+        .AddText(": ")
+        .AddText(value.ToString())
+        .Build()
+        .EncodeWithNullTerminator();
 
-    private void OnTabAllClicked() {
-        selectedTab = BrowserSelectedTab.All;
+    private void OnTabFilterSelected(BrowserSelectedTab tab) {
+        selectedTab = tab;
         RefreshModificationList();
     }
 
-    private void OnTabEnabledClicked() {
-        selectedTab = BrowserSelectedTab.Enabled;
+    private void OnTypeFilterSelected(ModificationType type) {
+        selectedType = type is ModificationType.Hidden ? null : type;
         RefreshModificationList();
     }
 
-    private void OnTabDisabledClicked() {
-        selectedTab = BrowserSelectedTab.Disabled;
-        RefreshModificationList();
-    }
+    private static ReadOnlySeString GetTabLabel(BrowserSelectedTab tab) => tab switch {
+        BrowserSelectedTab.Enabled => Strings.ModificationBrowser_TabEnabled,
+        BrowserSelectedTab.Disabled => Strings.ModificationBrowser_TabDisabled,
+        BrowserSelectedTab.Errored => Strings.ModificationBrowser_TabErrored,
+        _ => Strings.ModificationBrowser_TabAll,
+    };
 
-    private void OnTabCategoryAllClicked() {
-        selectedCategory = BrowserSelectedCategory.All;
-        RefreshModificationList();
-    }
+    private static List<BrowserSelectedTab> GetStatusFilterOptions() => [
+        .. Enum.GetValues<BrowserSelectedTab>()
+            .Where(tab =>
+                tab is not BrowserSelectedTab.Errored ||
+                System.ModificationManager.LoadedModifications.Any(modification => modification.State.IsTrouble)
+            ),
+    ];
 
-    private void OnTabCategoryWindowClicked() {
-        selectedCategory = BrowserSelectedCategory.Window;
-        RefreshModificationList();
-    }
-
-    private void OnTabCategoryUiClicked() {
-        selectedCategory = BrowserSelectedCategory.Ui;
-        RefreshModificationList();
-    }
-
-    private void OnTabCategoryBehaviorClicked() {
-        selectedCategory = BrowserSelectedCategory.Behavior;
-        RefreshModificationList();
-    }
+    private static ReadOnlySeString GetTypeLabel(ModificationType type)
+        => type is ModificationType.Hidden ? Strings.ModificationBrowser_TabAll : type.Description;
 
     private void RefreshModificationList() {
         var modifications = GetModifications();
@@ -181,7 +188,7 @@ public class ModificationBrowserAddon : NativeAddon {
     private List<LoadedModification> GetModifications() => [
         .. System.ModificationManager.LoadedModifications
             .Where(ShouldShowByLoadedState)
-            .Where(ShouldShowByCategory)
+            .Where(ShouldShowByType)
             .Where(loadedModification => searchRegex is null || loadedModification.Modification.ModificationInfo.IsMatch(searchRegex))
             .OrderByDescending(loadedModification => loadedModification.Modification.ModificationInfo.Type is ModificationType.Debug)
             .ThenBy(loadedModification => {
@@ -191,24 +198,8 @@ public class ModificationBrowserAddon : NativeAddon {
             .ThenBy(loadedModification => loadedModification.Modification.ModificationInfo.DisplayName, StringComparer.OrdinalIgnoreCase),
     ];
 
-    private bool ShouldShowByCategory(LoadedModification loadedModification) => selectedCategory switch {
-        BrowserSelectedCategory.All
-            => true,
-
-        BrowserSelectedCategory.Window when loadedModification is {
-            Modification.ModificationInfo.Type: ModificationType.NewWindow or ModificationType.NewOverlay or ModificationType.Seasonal,
-        } => true,
-
-        BrowserSelectedCategory.Ui when loadedModification is {
-            Modification.ModificationInfo.Type: ModificationType.UserInterface or ModificationType.Seasonal,
-        } => true,
-
-        BrowserSelectedCategory.Behavior when loadedModification is {
-            Modification.ModificationInfo.Type: ModificationType.GameBehavior or ModificationType.Seasonal,
-        } => true,
-
-        _ => false,
-    };
+    private bool ShouldShowByType(LoadedModification loadedModification)
+        => selectedType is null || loadedModification.Modification.ModificationInfo.Type == selectedType;
 
     private bool ShouldShowByLoadedState(LoadedModification loadedModification) => selectedTab switch {
         BrowserSelectedTab.All
@@ -222,11 +213,28 @@ public class ModificationBrowserAddon : NativeAddon {
             State: LoadedState.Disabled,
         } => true,
 
+        BrowserSelectedTab.Errored when loadedModification is {
+            State.IsTrouble: true,
+        } => true,
+
         _ => false,
     };
 
     private void RefreshModificationState() {
-        listNode?.Update();
+        var hasErroredModifications = System.ModificationManager.LoadedModifications.Any(modification => modification.State.IsTrouble);
+        if (statusFilterNode is not null && statusFilterNode.Options.Contains(BrowserSelectedTab.Errored) != hasErroredModifications) {
+            statusFilterNode.Options = GetStatusFilterOptions();
+        }
+
+        if (!hasErroredModifications && selectedTab is BrowserSelectedTab.Errored) {
+            selectedTab = BrowserSelectedTab.All;
+            statusFilterNode?.SetValueSilent(selectedTab);
+            RefreshModificationList();
+        }
+        else {
+            listNode?.Update();
+        }
+
         moduleInfoNode?.RefreshModificationState();
     }
 }

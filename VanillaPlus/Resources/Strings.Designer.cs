@@ -2415,6 +2415,33 @@ namespace Resources {
                 return ResourceManager.GetString("ModificationBrowser_CategoryWindowTooltip", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Category.
+        /// </summary>
+        internal static string ModificationBrowser_FilterCategory {
+            get {
+                return ResourceManager.GetString("ModificationBrowser_FilterCategory", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Status.
+        /// </summary>
+        internal static string ModificationBrowser_FilterStatus {
+            get {
+                return ResourceManager.GetString("ModificationBrowser_FilterStatus", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Filter modifications.
+        /// </summary>
+        internal static string ModificationBrowser_FilterTitle {
+            get {
+                return ResourceManager.GetString("ModificationBrowser_FilterTitle", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///     Looks up a localized string similar to No Results Match Search.
@@ -2424,6 +2451,15 @@ namespace Resources {
                 return ResourceManager.GetString("ModificationBrowser_NoResults", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Modifications.
+        /// </summary>
+        internal static string ModificationBrowser_Modifications {
+            get {
+                return ResourceManager.GetString("ModificationBrowser_Modifications", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///     Looks up a localized string similar to Persist Search Between Sessions.
@@ -2431,6 +2467,15 @@ namespace Resources {
         internal static string ModificationBrowser_PersistSearchTooltip {
             get {
                 return ResourceManager.GetString("ModificationBrowser_PersistSearchTooltip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Reset filters.
+        /// </summary>
+        internal static string ModificationBrowser_ResetFilters {
+            get {
+                return ResourceManager.GetString("ModificationBrowser_ResetFilters", resourceCulture);
             }
         }
         
@@ -2449,6 +2494,15 @@ namespace Resources {
         internal static string ModificationBrowser_TabDisabled {
             get {
                 return ResourceManager.GetString("ModificationBrowser_TabDisabled", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Errored.
+        /// </summary>
+        internal static string ModificationBrowser_TabErrored {
+            get {
+                return ResourceManager.GetString("ModificationBrowser_TabErrored", resourceCulture);
             }
         }
         
@@ -3912,6 +3966,24 @@ namespace Resources {
             }
         }
         
+        /// <summary>
+        ///     Looks up a localized string similar to Inventory.
+        /// </summary>
+        internal static string ModificationType_Inventory {
+            get {
+                return ResourceManager.GetString("ModificationType_Inventory", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Map.
+        /// </summary>
+        internal static string ModificationType_Map {
+            get {
+                return ResourceManager.GetString("ModificationType_Map", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///     Looks up a localized string similar to Custom Native Overlay.
         /// </summary>
