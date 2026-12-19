@@ -131,6 +131,7 @@ public sealed class VanillaPlus : IAsyncDalamudPlugin {
 
             case ["resetseen"]:
                 System.SystemConfig.ViewedModifications.Clear();
+                System.SystemConfig.ViewedModifications.UnionWith(System.SystemConfig.EnabledModifications);
                 System.SystemConfig.Save();
                 IChatGui.Get().Print("All modifications have been marked as unseen.", "VanillaPlus");
                 break;
