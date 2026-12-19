@@ -46,7 +46,7 @@ public class FeatureNormalStateNode : ResNode {
     }
 
     public void SetNodeData(LoadedModification modification) {
-        titleTextNode.String = modification.Modification.ModificationInfo.DisplayName;
+        titleTextNode.String = FeatureListItem.GetDisplayName(modification);
 
         var authorList = string.Join(", ", modification.Modification.ModificationInfo.Authors);
         authorTextNode.String = Strings.Label_ModAuthorBy.Format(authorList);

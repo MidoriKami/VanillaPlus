@@ -128,6 +128,12 @@ public sealed class VanillaPlus : IAsyncDalamudPlugin {
                 IPluginLog.Get().Info($"Safemode is now {(System.SystemConfig.SafeMode ? "Enabled" : "Disabled")}");
                 System.SystemConfig.Save();
                 break;
+
+            case ["resetseen"]:
+                System.SystemConfig.ViewedModifications.Clear();
+                System.SystemConfig.Save();
+                IChatGui.Get().Print("All modifications have been marked as unseen.", "VanillaPlus");
+                break;
         }
     }
 }

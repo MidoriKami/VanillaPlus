@@ -1,3 +1,5 @@
+using System;
+using System.Diagnostics;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Controls.Builders;
 using KamiToolKit.Core.Enums;
@@ -19,6 +21,9 @@ public class ModuleInfoNode : ResNode, ILayoutFiller {
     private LayoutNode? layoutContainer;
     private ITabbedContentNode? tabbedContentNode;
     private ModuleInformationNode? moduleInformationNode;
+
+    private readonly Stopwatch informationViewTimer = new();
+    private bool informationTabSelected = true;
 
     private readonly TextNode selectOptionNoticeNode;
 
@@ -58,11 +63,16 @@ public class ModuleInfoNode : ResNode, ILayoutFiller {
         tabbedContentNode = null;
         moduleInformationNode = null;
 
+        informationTabSelected = modification is not null;
+        informationViewTimer.Reset();
+
         layoutContainer?.Dispose();
 
         selectOptionNoticeNode.IsVisible = modification is null;
 
         if (modification is null) return;
+
+        informationViewTimer.Start();
 
         layoutContainer = NativeUiBuilder.Create(buildAction => buildAction
             .TextCentered(modification.Modification.ModificationInfo.DisplayName, 14)
@@ -89,6 +99,14 @@ public class ModuleInfoNode : ResNode, ILayoutFiller {
     public void UpdateConfigUi()
         => modification?.Modification.UpdateConfigUi();
 
+    public bool TryMarkModificationSeen() {
+        if (modification is null) return false;
+        if (!informationTabSelected) return false;
+        if (informationViewTimer.Elapsed <= TimeSpan.FromSeconds(0.5f)) return false;
+
+        return System.SystemConfig.ViewedModifications.Add(modification.ClassName);
+    }
+
     private void BuildTabs(TabbedContentBuilder tabBar) {
         if (modification is null) return;
 
@@ -97,12 +115,22 @@ public class ModuleInfoNode : ResNode, ILayoutFiller {
         var methodInfo = modification.Modification.GetType().GetMethod(nameof(GameModification.BuildConfigUi));
         var hasCustomConfigUi = methodInfo is { IsVirtual: true } && methodInfo.DeclaringType != typeof(GameModification);
 
-        tabBar.AddTab("Information", BuildInformationTab);
+        tabBar.AddTab("Information", BuildInformationTab, onTabChanged: OnInformationTabSelected);
 
         if (hasCustomConfigUi) {
             tabBar.AddTab("Configuration", builder => builder
-                .BuildAction(modification.Modification.BuildConfigUi));
+                .BuildAction(modification.Modification.BuildConfigUi), onTabChanged: OnConfigurationTabSelected);
         }
+    }
+
+    private void OnInformationTabSelected() {
+        informationTabSelected = true;
+        informationViewTimer.Restart();
+    }
+
+    private void OnConfigurationTabSelected() {
+        informationTabSelected = false;
+        informationViewTimer.Reset();
     }
 
     private void BuildInformationTab(NodeBuilder nodeBuilder) {

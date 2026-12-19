@@ -43,6 +43,11 @@ public class ModificationBrowserAddon : NativeAddon {
     protected override unsafe void OnUpdate(AtkUnitBase* addon) {
         base.OnUpdate(addon);
 
+        if (moduleInfoNode?.TryMarkModificationSeen() is true) {
+            System.SystemConfig.Save();
+            listNode?.Update();
+        }
+
         moduleInfoNode?.UpdateConfigUi();
     }
 

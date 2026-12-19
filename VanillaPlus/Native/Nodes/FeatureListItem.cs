@@ -1,7 +1,9 @@
 using System.Numerics;
+using Dalamud.Game.Text.SeStringHandling;
 using KamiToolKit.Core.Interfaces;
 using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Nodes.Layout;
+using Lumina.Text.ReadOnly;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 
@@ -10,6 +12,18 @@ namespace VanillaPlus.Native.Nodes;
 public class FeatureListItem : ListItemNode<LoadedModification>, IListItemNode {
 
     public static float ItemHeight => 48.0f;
+
+    public static ReadOnlySeString GetDisplayName(LoadedModification modification) {
+        var displayName = modification.Modification.ModificationInfo.DisplayName;
+        if (System.SystemConfig.ViewedModifications.Contains(modification.ClassName)) return displayName;
+
+        return new SeStringBuilder()
+            .AddText(displayName)
+            .AddText(" ")
+            .AddIcon((BitmapFontIcon)70)
+            .Build()
+            .EncodeWithNullTerminator();
+    }
 
     private readonly FittedContentNode stateContentNode;
 

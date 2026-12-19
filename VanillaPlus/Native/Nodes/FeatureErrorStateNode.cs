@@ -55,7 +55,7 @@ public class FeatureErrorStateNode : ResNode {
     }
 
     public void SetNodeData(LoadedModification modification) {
-        titleTextNode.String = modification.Modification.ModificationInfo.DisplayName;
+        titleTextNode.String = FeatureListItem.GetDisplayName(modification);
 
         errorTextNode.String = modification.State.ErrorString;
 
