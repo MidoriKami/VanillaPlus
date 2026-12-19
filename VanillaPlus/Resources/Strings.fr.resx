@@ -630,6 +630,12 @@ Permet également de définir des valeurs min/max pour déclencher une alerte.</
 
 Estompe également les actions indisponibles à cause de la synchronisation de niveau.</value>
   </data>
+  <data name="ModificationDescription_DotDurationOnActions" xml:space="preserve">
+    <value>Shows the remaining duration of your damage-over-time effects on their corresponding hotbar actions for the current target.</value>
+  </data>
+  <data name="DoTHelper_LabelShowRemainingDotTimeAsRechargeTime" xml:space="preserve">
+    <value>Show numeric DoT countdown</value>
+  </data>
   <data name="ModificationDescription_FasterScroll" xml:space="preserve">
     <value>Augmente la vitesse de toutes les barres de défilement.</value>
   </data>
@@ -877,6 +883,9 @@ Cette modification corrige cela en déclenchant toujours le clic normal en plus 
   </data>
   <data name="ModificationDisplay_FadeUnavailableActions" xml:space="preserve">
     <value>Estomper les Actions Indisponibles</value>
+  </data>
+  <data name="ModificationDisplay_DotHelper" xml:space="preserve">
+    <value>DoT Helper</value>
   </data>
   <data name="ModificationDisplay_FasterScroll" xml:space="preserve">
     <value>Défilement Plus Rapide</value>

@@ -630,6 +630,12 @@
 
 同步降级导致不可用的动作也会变淡。</value>
   </data>
+  <data name="ModificationDescription_DotDurationOnActions" xml:space="preserve">
+    <value>Shows the remaining duration of your damage-over-time effects on their corresponding hotbar actions for the current target.</value>
+  </data>
+  <data name="DoTHelper_LabelShowRemainingDotTimeAsRechargeTime" xml:space="preserve">
+    <value>Show numeric DoT countdown</value>
+  </data>
   <data name="ModificationDescription_FasterScroll" xml:space="preserve">
     <value>提升所有滚动条的速度。</value>
   </data>
@@ -877,6 +883,9 @@
   </data>
   <data name="ModificationDisplay_FadeUnavailableActions" xml:space="preserve">
     <value>无法施放动作渐隐</value>
+  </data>
+  <data name="ModificationDisplay_DotHelper" xml:space="preserve">
+    <value>DoT Helper</value>
   </data>
   <data name="ModificationDisplay_FasterScroll" xml:space="preserve">
     <value>快速滚动条</value>
