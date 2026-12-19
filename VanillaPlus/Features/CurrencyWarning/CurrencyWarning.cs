@@ -99,7 +99,7 @@ public class CurrencyWarning : GameModification {
     private void BuildWarningSettingsTab(NodeBuilder builder) => builder
         .Spacer(10.0f)
         .RatioSplit([0.4f, 0.6f],
-            configure => configure.LayoutFill = LayoutFill.Both,
+            configure: configure => configure.LayoutFill = LayoutFill.Both,
             BuildListSection,
             BuildConfigSection);
 
@@ -137,7 +137,7 @@ public class CurrencyWarning : GameModification {
     private void BuildGeneralSettingsTab(NodeBuilder builder) => builder
         .Spacer(10.0f)
         .RatioSplit([0.5f, 0.5f],
-            configure => configure.LayoutFill = LayoutFill.Both,
+            configure: configure => configure.LayoutFill = LayoutFill.Both,
             BuildGeneralSection,
             BuildTargetValueSection);
 

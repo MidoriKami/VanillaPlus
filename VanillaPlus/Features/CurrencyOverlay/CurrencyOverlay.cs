@@ -89,7 +89,7 @@ public class CurrencyOverlay : GameModification {
     public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
         .Spacer(10.0f)
         .RatioSplit([0.4f, 0.6f],
-            configure => {
+            configure: configure => {
                 configure.LayoutFill = LayoutFill.Both;
             },
             BuildOptionList,

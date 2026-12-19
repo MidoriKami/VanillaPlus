@@ -75,7 +75,7 @@ public class TargetCastBarCountdown : GameModification {
 
         nodeBuilder
             .Row(Strings.NodeStyle_PositionLabel, positionBuilder => positionBuilder.RatioSplit([0.5f, 0.5f],
-                configure => configure.ShowSeparators = false,
+                configure: configure => configure.ShowSeparators = false,
                 leftSplit => leftSplit.InputInt((int)style.Position.X, int.MinValue, int.MaxValue, newValue => {
                     style.Position = style.Position with { X = newValue };
                     SaveStyle(style);

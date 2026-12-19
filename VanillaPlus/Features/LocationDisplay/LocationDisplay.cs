@@ -88,7 +88,7 @@ public class LocationDisplay : GameModification {
             .Spacer(1.0f)
             .Separator()
             .Spacer(4.0f)
-            .RatioSplit([0.72f, 0.28f], configureSplit => {
+            .RatioSplit([0.72f, 0.28f], configure: configureSplit => {
                 configureSplit.ShowSeparators = false;
             },
             inputBuilder => inputBuilder.InputText(
@@ -103,7 +103,7 @@ public class LocationDisplay : GameModification {
             .Spacer(1.0f)
             .Separator()
             .Spacer(4.0f)
-            .RatioSplit([0.72f, 0.28f], configureSplit => {
+            .RatioSplit([0.72f, 0.28f], configure: configureSplit => {
                 configureSplit.ShowSeparators = false;
             },
             inputBuilder => inputBuilder.InputText(

@@ -117,7 +117,7 @@ public class GearsetRedirect : GameModification {
                     listConfigure.ItemSpacing = 4.0f;
                 })
                 .RatioSplit([0.5f, 0.5f],
-                    ratioConfigure => ratioConfigure.ShowSeparators = false,
+                    configure: ratioConfigure => ratioConfigure.ShowSeparators = false,
                     left => left.TextButton("Add", OnAddRedirectionClicked),
                     right => right.TextButton("Remove", OnRemoveRedirectionClicked)),
             out gearsetConfigContainerNode, layoutConfigure => {
