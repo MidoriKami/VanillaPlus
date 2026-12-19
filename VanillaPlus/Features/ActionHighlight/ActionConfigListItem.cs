@@ -34,7 +34,9 @@ public class ActionConfigListItem : ListItemNode<Action>, IListItemNode {
                     ActionId = itemData.RowId,
                     ThresholdMs = config.PreAntTimeMs,
                 };
-                classJobConfig?.ActionSettings.Add(actionConfig);
+
+                var jobConfig = GetOrCreateClassJobConfig(classJob, config);
+                jobConfig.ActionSettings.Add(actionConfig);
             }
             config.Save();
         };
@@ -48,12 +50,26 @@ public class ActionConfigListItem : ListItemNode<Action>, IListItemNode {
                 actionConfig = new AntsActionSetting {
                     IsEnabled = false,
                     ActionId = itemData.RowId,
-                    ThresholdMs = config.PreAntTimeMs,
+                    ThresholdMs = newValue,
                 };
-                classJobConfig?.ActionSettings.Add(actionConfig);
+
+                var jobConfig = GetOrCreateClassJobConfig(classJob, config);
+                jobConfig.ActionSettings.Add(actionConfig);
             }
             config.Save();
         };
+    }
+
+    private static AntsClassJobConfig GetOrCreateClassJobConfig(ClassJob classJob, AntsConfig config) {
+        if (!config.ClassJobConfigs.Any(entry => entry.ClassJobId == classJob.RowId)) {
+            var classJobConfig = new AntsClassJobConfig {
+                ClassJobId = classJob.RowId,
+            };
+            config.ClassJobConfigs.Add(classJobConfig);
+            return classJobConfig;
+        }
+
+        return config.ClassJobConfigs.First(entry => entry.ClassJobId == classJob.RowId);
     }
 
     public ActionConfigListItem() {

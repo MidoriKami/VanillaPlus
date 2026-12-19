@@ -1,10 +1,11 @@
 using System;
 using System.IO;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
 using Dalamud.Plugin.Services;
-using Newtonsoft.Json.Linq;
 using VanillaPlus.Utilities;
 
 namespace VanillaPlus.Classes;
@@ -17,32 +18,52 @@ public abstract class GameModificationConfig<T> : ISavable where T : GameModific
         var configFileName = new T().FileName;
 
         IPluginLog.Get().Debug($"Loading Config {configFileName}.config.json");
-        var loadedConfig = await Config.LoadConfig<T>($"{configFileName}.config.json");
+        var configFile = new FileInfo(Path.Combine(Config.ConfigPath, $"{configFileName}.config.json"));
+        if (!configFile.Exists) return await Config.LoadConfig<T>($"{configFileName}.config.json");
 
+        return await TryLoadMigratedAsync(new T(), configFileName, configFile)
+               ?? await Config.LoadConfig<T>($"{configFileName}.config.json");
+    }
+
+    private static async Task<T?> TryLoadMigratedAsync(T instance, string configFileName, FileInfo configFile) {
         try {
-            var fileInfo = new FileInfo(Path.Combine(Config.ConfigPath, $"{configFileName}.config.json"));
-
-            // Means we didn't have a file until now, and therefore nothing needs to be migrated.
-            if (fileInfo is { Exists: false }) {
-                return loadedConfig;
+            var fileText = await File.ReadAllTextAsync(configFile.FullName);
+            var fileData = JsonNode.Parse(fileText) as JsonObject;
+            if (fileData is null) {
+                IPluginLog.Get().Error($"Failed to parse config file {configFileName}.config.json as JSON");
+                return null;
             }
 
-            var fileText = await File.ReadAllTextAsync(fileInfo.FullName);
-            var jObject = JObject.Parse(fileText);
-            var version = jObject[nameof(Version)]?.ToObject<int>();
+            var initialVersion = fileData[nameof(Version)]?.GetValue<int>() ?? 0;
+            var fileVersion = initialVersion;
+            var targetVersion = instance.Version;
 
-            // Note: This can only handle migrating one step, if v1 -> v2 -> v3 or more, migration is needed,
-            // then this would need to be reworked to loop through the versions and have a state based return.
-            if (loadedConfig.TryMigrateConfig(version, jObject)) {
-                IPluginLog.Get().Debug($"Successfully migrated $\"{configFileName}.config.json\" to {loadedConfig.Version}");
+            while (fileVersion < targetVersion) {
+                var previousVersion = fileVersion;
+                if (!instance.TryMigrateStep(ref fileVersion, fileData)
+                    || fileVersion <= previousVersion
+                    || fileVersion > targetVersion) {
+                    IPluginLog.Get().Error($"Failed to migrate config file {configFileName}.config.json from version {previousVersion}");
+                    return null;
+                }
+
+                fileData[nameof(Version)] = fileVersion;
+            }
+
+            var loadedConfig = fileData.Deserialize<T>(FileHelpers.SerializerOptions);
+            if (loadedConfig is null) return null;
+
+            if (initialVersion < targetVersion) {
+                IPluginLog.Get().Debug($"Successfully migrated {configFileName}.config.json from version {initialVersion} to version {targetVersion}");
                 await Config.SaveConfig(loadedConfig, $"{configFileName}.config.json");
             }
+
+            return loadedConfig;
         }
         catch (Exception e) {
             IPluginLog.Get().Error(e, $"Failed to migrate config file for {configFileName}, loading default config.");
+            return null;
         }
-
-        return loadedConfig;
     }
 
     private readonly SemaphoreSlim saveLock = new(1, 1);
@@ -86,10 +107,15 @@ public abstract class GameModificationConfig<T> : ISavable where T : GameModific
     [JsonIgnore] public Action? OnSave { get; set; }
 
     /// <summary>
-    /// Function for migrating old config values to new values.
+    /// Function for migrating old config values to new values. Increment <paramref name="fileVersion"/> after each successful step.
     /// </summary>
-    /// <param name="fileVersion">Number indicating current file version, null if saved before this system was added.</param>
-    /// <param name="jObject">The JSON properties of the loaded config file</param>
-    /// <returns>true to indicate migration success, false to indicate migration is not needed.</returns>
-    protected virtual bool TryMigrateConfig(int? fileVersion, JObject jObject) => false;
+    /// <param name="fileVersion">Number indicating the current file version. Defaults to 0 for files without a version.</param>
+    /// <param name="fileData">The JSON properties of the loaded config file.</param>
+    /// <returns>true if a migration step succeeded; false if no migration is available.</returns>
+    protected virtual bool TryMigrateStep(ref int fileVersion, JsonObject fileData) {
+        if (fileVersion != 0) return false;
+
+        fileVersion = 1;
+        return true;
+    }
 }

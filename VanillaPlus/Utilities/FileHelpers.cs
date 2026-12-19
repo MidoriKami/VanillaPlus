@@ -8,7 +8,7 @@ using Dalamud.Plugin.Services;
 namespace VanillaPlus.Utilities;
 
 public static class FileHelpers {
-    private static readonly JsonSerializerOptions SerializerOptions = new() {
+    internal static readonly JsonSerializerOptions SerializerOptions = new() {
         WriteIndented = true,
         IncludeFields = true,
     };

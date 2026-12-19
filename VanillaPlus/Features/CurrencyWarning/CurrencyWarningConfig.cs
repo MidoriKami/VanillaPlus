@@ -2,11 +2,13 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Numerics;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using Dalamud.Interface;
-using Newtonsoft.Json.Linq;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
+using VanillaPlus.Utilities;
 
 namespace VanillaPlus.Features.CurrencyWarning;
 
@@ -26,22 +28,25 @@ public class CurrencyWarningConfig : GameModificationConfig<CurrencyWarningConfi
 
     [JsonIgnore] public bool IsMoveable = false;
 
-    protected override bool TryMigrateConfig(int? fileVersion, JObject jObject) {
+    protected override bool TryMigrateStep(ref int fileVersion, JsonObject fileData) {
         switch (fileVersion) {
-            case null:
-                WarningSettings = jObject["WarningSettings"]?.Select(ParseOldWarningSetting).ToList() ?? [];
+            case 0:
+                var oldWarningSettings = fileData[nameof(WarningSettings)] as JsonArray;
+                var warningSettings = oldWarningSettings?.Select(ParseOldWarningSetting).ToList() ?? [];
+                fileData[nameof(WarningSettings)] = JsonSerializer.SerializeToNode(warningSettings, FileHelpers.SerializerOptions);
+                fileVersion = 1;
                 return true;
         }
 
-        return false;
+        return base.TryMigrateStep(ref fileVersion, fileData);
     }
 
-    private static CurrencyWarningSetting ParseOldWarningSetting(JToken token) {
-        var enableLowLimit = token["EnableLowLimit"]?.ToObject<bool>() ?? false;
-        var enableHighLimit = token["EnableHighLimit"]?.ToObject<bool>() ?? false;
-        var lowLimit = token["LowLimit"]?.ToObject<int>() ?? 0;
-        var highLimit = token["HighLimit"]?.ToObject<int>() ?? 0;
-        var itemId = token["ItemId"]?.ToObject<uint>() ?? 0;
+    private static CurrencyWarningSetting ParseOldWarningSetting(JsonNode? token) {
+        var enableLowLimit = token?["EnableLowLimit"]?.GetValue<bool>() ?? false;
+        var enableHighLimit = token?["EnableHighLimit"]?.GetValue<bool>() ?? false;
+        var lowLimit = token?["LowLimit"]?.GetValue<int>() ?? 0;
+        var highLimit = token?["HighLimit"]?.GetValue<int>() ?? 0;
+        var itemId = token?["ItemId"]?.GetValue<uint>() ?? 0;
 
         return new CurrencyWarningSetting {
             ItemId = itemId,

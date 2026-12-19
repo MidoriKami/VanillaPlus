@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Numerics;
+using System.Text.Json.Nodes;
 using Dalamud.Interface;
-using Newtonsoft.Json.Linq;
 using VanillaPlus.Classes;
 
 namespace VanillaPlus.Features.WindowBackground;
@@ -20,35 +20,34 @@ public class WindowBackgroundConfig : GameModificationConfig<WindowBackgroundCon
     public WindowBackgroundSetting GetSettings(string addonName)
         => Settings.First(setting => setting.AddonName == addonName);
 
-    protected override bool TryMigrateConfig(int? fileVersion, JObject jObject) {
+    protected override bool TryMigrateStep(ref int fileVersion, JsonObject fileData) {
         switch (fileVersion) {
-            case null or 0:
-                if (jObject["Settings"] is not JArray settingsArray) return false;
+            case 0:
+                if (fileData["Settings"] is not JsonArray settingsArray) return false;
 
                 foreach (var settingToken in settingsArray) {
+                    if (settingToken is not JsonObject setting) continue;
 
-                    if (settingToken is not JObject setting) continue;
+                    if (setting["Padding"] is JsonObject oldPadding) {
+                        var x = oldPadding["X"]?.GetValue<float>() ?? 15.0f;
+                        var y = oldPadding["Y"]?.GetValue<float>() ?? 15.0f;
 
-                    if (setting["Padding"] is JObject oldPadding) {
-                        var x = oldPadding["X"]?.Value<float>() ?? 15.0f;
-                        var y = oldPadding["Y"]?.Value<float>() ?? 15.0f;
-
-                        setting["PaddingVector"] = new JObject {
+                        setting["PaddingVector"] = new JsonObject {
                             ["X"] = x,
                             ["Y"] = y,
                             ["Z"] = x,
                             ["W"] = y,
                         };
 
-                        // Remove old property key
                         setting.Remove("Padding");
                     }
                 }
 
+                fileVersion = 1;
                 return true;
         }
 
-        return false;
+        return base.TryMigrateStep(ref fileVersion, fileData);
     }
 }
 

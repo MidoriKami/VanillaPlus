@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using Dalamud.Plugin.Services;
 using Lumina.Excel.Sheets;
-using Newtonsoft.Json.Linq;
 using VanillaPlus.Classes;
+using VanillaPlus.Utilities;
 using Action = Lumina.Excel.Sheets.Action;
 
 namespace VanillaPlus.Features.ActionHighlight;
@@ -23,14 +25,13 @@ public class AntsConfig : GameModificationConfig<AntsConfig> {
 
     public List<AntsClassJobConfig> ClassJobConfigs = [];
 
-    protected override bool TryMigrateConfig(int? fileVersion, JObject jObject) {
+    protected override bool TryMigrateStep(ref int fileVersion, JsonObject fileData) {
         switch (fileVersion) {
             case 1:
                 throw new NotSupportedException("Attempted to migrate a ActionHighlight config that was too old, only v2 -> v3 is currently supported.");
 
             case 2:
-                var actionSettingsObj = jObject["ActionSettings"]?.ToObject<JObject>();
-                if (actionSettingsObj is null) return false;
+                if (fileData["ActionSettings"] is not JsonObject actionSettingsObj) return false;
 
                 var classJobs = IDataManager.Get().GetExcelSheet<ClassJob>()
                     .Where(job => job is { RowId: not 0, Name.IsEmpty: false, IsCrafter: false, IsGatherer: false })
@@ -38,10 +39,10 @@ public class AntsConfig : GameModificationConfig<AntsConfig> {
 
                 List<AntsClassJobConfig> newEntries = [];
 
-                foreach (var property in actionSettingsObj.Properties()) {
-                    if (!uint.TryParse(property.Name, out var actionId)) continue;
+                foreach (var property in actionSettingsObj) {
+                    if (!uint.TryParse(property.Key, out var actionId)) continue;
 
-                    var actionSettings = property.Value.ToObject<AntsActionSetting>();
+                    var actionSettings = property.Value?.Deserialize<AntsActionSetting>(FileHelpers.SerializerOptions);
                     if (actionSettings is null) continue;
 
                     var action = IDataManager.Get().GetExcelSheet<Action>().GetRow(actionId);
@@ -53,11 +54,13 @@ public class AntsConfig : GameModificationConfig<AntsConfig> {
                     }
                 }
 
-                ClassJobConfigs = newEntries;
+                fileData.Remove("ActionSettings");
+                fileData[nameof(ClassJobConfigs)] = JsonSerializer.SerializeToNode(newEntries, FileHelpers.SerializerOptions);
+                fileVersion = 3;
                 return true;
         }
 
-        return false;
+        return base.TryMigrateStep(ref fileVersion, fileData);
     }
 
     private static void AddActionSetting(List<AntsClassJobConfig> entries, uint classJobId, AntsActionSetting source, uint actionId) {

@@ -1,7 +1,8 @@
 using System.Collections.Generic;
-using System.Linq;
-using Newtonsoft.Json.Linq;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using VanillaPlus.Classes;
+using VanillaPlus.Utilities;
 
 namespace VanillaPlus.Features.GearsetRedirect;
 
@@ -11,24 +12,33 @@ public class GearsetRedirectConfig : GameModificationConfig<GearsetRedirectConfi
 
     public List<GearsetRedirectionEntry> GearsetEntries = [];
 
-    protected override bool TryMigrateConfig(int? fileVersion, JObject jObject) {
+    protected override bool TryMigrateStep(ref int fileVersion, JsonObject fileData) {
         switch (fileVersion) {
             case 1:
-                GearsetEntries = jObject["Redirections"]?
-                    .ToObject<Dictionary<int, List<RedirectionConfig>>>()?
-                    .Select(ParseOldRedirectionEntry)
-                    .ToList() ?? [];
+                var oldRedirections = fileData["Redirections"] as JsonObject;
+                var newEntries = new List<GearsetRedirectionEntry>();
+                if (oldRedirections is not null) {
+                    foreach (var (key, value) in oldRedirections) {
+                        if (!int.TryParse(key, out var targetGearsetId)) continue;
 
+                        var redirections = value?.Deserialize<List<RedirectionConfig>>(FileHelpers.SerializerOptions);
+                        if (redirections is null) continue;
+
+                        newEntries.Add(new GearsetRedirectionEntry {
+                            TargetGearsetId = targetGearsetId,
+                            Redirections = redirections,
+                        });
+                    }
+                }
+
+                fileData.Remove("Redirections");
+                fileData[nameof(GearsetEntries)] = JsonSerializer.SerializeToNode(newEntries, FileHelpers.SerializerOptions);
+                fileVersion = 2;
                 return true;
         }
 
-        return false;
+        return base.TryMigrateStep(ref fileVersion, fileData);
     }
-
-    private static GearsetRedirectionEntry ParseOldRedirectionEntry(KeyValuePair<int, List<RedirectionConfig>> kvp) => new() {
-        TargetGearsetId = kvp.Key,
-        Redirections = kvp.Value,
-    };
 }
 
 /// <summary>
