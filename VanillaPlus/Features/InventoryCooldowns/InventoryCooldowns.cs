@@ -11,8 +11,7 @@ public class InventoryCooldowns : GameModification {
         DisplayName = Strings.ModificationDisplay_InventoryCooldowns,
         Description = Strings.ModificationDescription_InventoryCooldowns,
         ImageName = "InventoryCooldowns.png",
-        Type = ModificationType.UserInterface,
-        SubType = ModificationSubType.Inventory,
+        Type = ModificationType.Inventory,
         Authors = ["Haselnussbomber"],
     };
 

@@ -10,7 +10,6 @@ public class ModificationInfo {
     public required string Description { get; init; }
     public required string[] Authors { get; init; }
     public required ModificationType Type { get; init; }
-    public ModificationSubType? SubType { get; init; }
     public List<string> Tags { get; init; } = [];
     public string? DisabledReason { get; init; }
 
@@ -34,7 +33,6 @@ public class ModificationInfo {
         if (searchRegex.IsMatch(DisplayName)) return true;
         if (Authors.Any(searchRegex.IsMatch)) return true;
         if (searchRegex.IsMatch(Type.Description)) return true;
-        if (SubType is not null && searchRegex.IsMatch(SubType.Description)) return true;
         if (Tags.Any(searchRegex.IsMatch)) return true;
 
         return false;

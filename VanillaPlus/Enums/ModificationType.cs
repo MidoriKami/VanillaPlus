@@ -34,6 +34,18 @@ public enum ModificationType {
     GameBehavior,
 
     /// <summary>
+    /// Adds inventory-related features to the game
+    /// </summary>
+    [Description(nameof(Strings.ModificationType_Inventory))]
+    Inventory,
+
+    /// <summary>
+    /// Adds map-related features to the game
+    /// </summary>
+    [Description(nameof(Strings.ModificationType_Map))]
+    Map,
+
+    /// <summary>
     /// Adds a new native overlay to the game
     /// </summary>
     [Description(nameof(Strings.ModificationType_NewOverlay))]

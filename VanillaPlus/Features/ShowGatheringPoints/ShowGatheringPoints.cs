@@ -13,8 +13,7 @@ public class ShowGatheringPoints : GameModification {
         DisplayName = Strings.ModificationDisplay_ShowGatheringPoints,
         Description = Strings.ModificationDescription_ShowGatheringPoints,
         ImageName = "ShowGatheringPoint.png",
-        Type = ModificationType.UserInterface,
-        SubType = ModificationSubType.Map,
+        Type = ModificationType.Map,
         Authors = ["MidoriKami"],
         CompatibilityModule = new QuestAwayCompatabilityModule(),
     };

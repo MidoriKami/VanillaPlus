@@ -13,8 +13,7 @@ public class ShowEnemies : GameModification {
         DisplayName = Strings.ModificationDisplay_ShowEnemies,
         Description = Strings.ModificationDescription_ShowEnemies,
         ImageName = "ShowEnemies.png",
-        Type = ModificationType.UserInterface,
-        SubType = ModificationSubType.Map,
+        Type = ModificationType.Map,
         Authors = ["MidoriKami"],
         CompatibilityModule = new QuestAwayCompatabilityModule(),
     };

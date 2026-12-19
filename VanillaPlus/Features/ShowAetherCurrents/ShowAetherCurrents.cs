@@ -14,8 +14,7 @@ public class ShowAetherCurrents : GameModification {
         DisplayName = Strings.ModificationDisplay_ShowAetherCurrents,
         Description = Strings.ModificationDescription_ShowAetherCurrents,
         ImageName = "ShowAetherCurrents.png",
-        Type = ModificationType.UserInterface,
-        SubType = ModificationSubType.Map,
+        Type = ModificationType.Map,
         Authors = ["MidoriKami"],
         CompatibilityModule = new QuestAwayCompatabilityModule(),
     };

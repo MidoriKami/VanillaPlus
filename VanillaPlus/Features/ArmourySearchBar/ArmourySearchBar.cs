@@ -20,8 +20,7 @@ public class ArmourySearchBar : GameModification {
         DisplayName = Strings.ModificationDisplay_ArmourySearchBar,
         Description = Strings.ModificationDescription_ArmourySearchBar,
         ImageName = "ArmourySearchBar.png",
-        Type = ModificationType.UserInterface,
-        SubType = ModificationSubType.Inventory,
+        Type = ModificationType.Inventory,
         Authors = ["MidoriKami"],
         CompatibilityModule = new PluginCompatibilityModule("InventorySearchBar"),
     };

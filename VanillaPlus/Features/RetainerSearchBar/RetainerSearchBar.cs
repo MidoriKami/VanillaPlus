@@ -21,8 +21,7 @@ public class RetainerSearchBar : GameModification {
         DisplayName = Strings.ModificationDisplay_RetainerSearchBar,
         Description = Strings.ModificationDescription_RetainerSearchBar,
         ImageName = "RetainerSearchBar.png",
-        Type = ModificationType.UserInterface,
-        SubType = ModificationSubType.Inventory,
+        Type = ModificationType.Inventory,
         Authors = ["MidoriKami"],
         CompatibilityModule = new PluginCompatibilityModule("InventorySearchBar"),
     };

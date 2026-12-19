@@ -15,8 +15,7 @@ public class ShowAetherytesOnTop : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_ShowAetherytesOnTop,
         Description = Strings.ModificationDescription_ShowAetherytesOnTop,
-        Type = ModificationType.UserInterface,
-        SubType = ModificationSubType.Map,
+        Type = ModificationType.Map,
         Authors = ["MidoriKami"],
         CompatibilityModule = new QuestAwayCompatabilityModule(),
     };

@@ -13,8 +13,7 @@ public class ShowPlayersOnMap : GameModification {
         DisplayName = Strings.ModificationDisplay_ShowPlayers,
         Description = Strings.ModificationDescription_ShowPlayers,
         ImageName = "ShowPlayers.png",
-        Type = ModificationType.UserInterface,
-        SubType = ModificationSubType.Map,
+        Type = ModificationType.Map,
         Authors = ["MidoriKami"],
         CompatibilityModule = new QuestAwayCompatabilityModule(),
     };
