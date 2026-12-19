@@ -38,9 +38,12 @@ public class DutyPortalNameplateOffset : GameModification {
     private static unsafe void OnNamePlateUpdate(INamePlateUpdateContext context, IReadOnlyList<INamePlateUpdateHandler> handlers) {
         foreach (var handler in handlers) {
 
-            if (handler.GameObject is not { Address: not 0, ObjectKind: DalamudObjectKind.EventObj } validGameObject) continue;
+            if (handler.GameObject is not { Address: not 0, ObjectKind: DalamudObjectKind.EventObj } handlerGameObject) continue;
+            if (!handlerGameObject.IsValid()) continue;
 
-            var nativeObject = (EventObject*)validGameObject.Address;
+            var nativeObject = (EventObject*)handlerGameObject.Address;
+            if (nativeObject->EventHandler is null) continue;
+
             var eventHandler = nativeObject->EventHandler->GetEventId();
 
             if (eventHandler.ContentId is not EventHandlerContent.GimmickAccessor) continue;
