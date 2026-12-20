@@ -5,4 +5,5 @@ public enum BrowserSelectedTab {
     Enabled,
     Disabled,
     Errored,
+    Unseen,
 }

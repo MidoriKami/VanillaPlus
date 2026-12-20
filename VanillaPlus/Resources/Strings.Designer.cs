@@ -231,6 +231,24 @@ namespace Resources {
         }
         
         /// <summary>
+        ///     Looks up a localized string similar to [Teleport] .
+        /// </summary>
+        internal static string AethernetTeleport_ChatTag {
+            get {
+                return ResourceManager.GetString("AethernetTeleport_ChatTag", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///     Looks up a localized string similar to Teleporting to .
+        /// </summary>
+        internal static string AethernetTeleport_ChatTeleportingTo {
+            get {
+                return ResourceManager.GetString("AethernetTeleport_ChatTeleportingTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///     Looks up a localized string similar to Functions.
         /// </summary>
         internal static string BetterCursor_CategoryFunctions {
@@ -449,18 +467,18 @@ namespace Resources {
         /// <summary>
         ///     Looks up a localized string similar to Additional Height.
         /// </summary>
-        internal static string BiggerShops_AdditionalHeight {
+        internal static string BiggerListWindows_AdditionalHeight {
             get {
-                return ResourceManager.GetString("BiggerShops_AdditionalHeight", resourceCulture);
+                return ResourceManager.GetString("BiggerListWindows_AdditionalHeight", resourceCulture);
             }
         }
 
         /// <summary>
         ///     Looks up a localized string similar to Changes to the shop height only take effect after reopening the shop window..
         /// </summary>
-        internal static string BiggerShops_ReopenRequired {
+        internal static string BiggerListWindows_ReopenRequired {
             get {
-                return ResourceManager.GetString("BiggerShops_ReopenRequired", resourceCulture);
+                return ResourceManager.GetString("BiggerListWindows_ReopenRequired", resourceCulture);
             }
         }
         
@@ -2604,6 +2622,15 @@ namespace Resources {
                 return ResourceManager.GetString("ModificationBrowser_TabErrored", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Unseen.
+        /// </summary>
+        internal static string ModificationBrowser_TabUnseen {
+            get {
+                return ResourceManager.GetString("ModificationBrowser_TabUnseen", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///     Looks up a localized string similar to Vanilla Plus Modification Browser.
@@ -2611,6 +2638,15 @@ namespace Resources {
         internal static string ModificationBrowser_Title {
             get {
                 return ResourceManager.GetString("ModificationBrowser_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///     Looks up a localized string similar to Teleports you to the main aetheryte when clicking on an aethernet from the game map..
+        /// </summary>
+        internal static string ModificationDescription_AethernetTeleport {
+            get {
+                return ResourceManager.GetString("ModificationDescription_AethernetTeleport", resourceCulture);
             }
         }
         
@@ -2662,6 +2698,15 @@ namespace Resources {
         }
         
         /// <summary>
+        ///     Looks up a localized string similar to Adds numeric hotkeys to retainer list for quick selection..
+        /// </summary>
+        internal static string ModificationDescription_BetterRetainerList {
+            get {
+                return ResourceManager.GetString("ModificationDescription_BetterRetainerList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///     Looks up a localized string similar to Allows you to select one of multiple sentences via number..
         /// </summary>
         internal static string ModificationDescription_BetterSelectString {
@@ -2685,6 +2730,15 @@ namespace Resources {
         internal static string ModificationDescription_BetterUltimateRaidFinder {
             get {
                 return ResourceManager.GetString("ModificationDescription_BetterUltimateRaidFinder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///     Looks up a localized string similar to Enlarges various windows with lists vertically..
+        /// </summary>
+        internal static string ModificationDescription_BiggerListWindows {
+            get {
+                return ResourceManager.GetString("ModificationDescription_BiggerListWindows", resourceCulture);
             }
         }
         
@@ -2741,6 +2795,15 @@ namespace Resources {
         internal static string ModificationDescription_CurrencyOverlay {
             get {
                 return ResourceManager.GetString("ModificationDescription_CurrencyOverlay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///     Looks up a localized string similar to Prevents the map from opening centered on the player when using aethernets..
+        /// </summary>
+        internal static string ModificationDescription_DisableAethernetCentering {
+            get {
+                return ResourceManager.GetString("ModificationDescription_DisableAethernetCentering", resourceCulture);
             }
         }
         
@@ -3059,6 +3122,15 @@ namespace Resources {
         }
         
         /// <summary>
+        ///     Looks up a localized string similar to After viewing an items price history, sets the sell price of that item -1 when selling..
+        /// </summary>
+        internal static string ModificationDescription_MarketUndercut {
+            get {
+                return ResourceManager.GetString("ModificationDescription_MarketUndercut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///     Looks up a localized string similar to Indicates which Mini Cactpot spots you should reveal next..
         /// </summary>
         internal static string ModificationDescription_MiniCactpotHelper {
@@ -3196,6 +3268,15 @@ namespace Resources {
         internal static string ModificationDescription_SelectNextLootItem {
             get {
                 return ResourceManager.GetString("ModificationDescription_SelectNextLootItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///     Looks up a localized string similar to Adds a checkmark icon to the signs window to indicate if a sign is already active on someone..
+        /// </summary>
+        internal static string ModificationDescription_ShowActiveSigns {
+            get {
+                return ResourceManager.GetString("ModificationDescription_ShowActiveSigns", resourceCulture);
             }
         }
         
@@ -3346,6 +3427,15 @@ namespace Resources {
         }
         
         /// <summary>
+        ///     Looks up a localized string similar to Aethernet Teleport.
+        /// </summary>
+        internal static string ModificationDisplay_AethernetTeleport {
+            get {
+                return ResourceManager.GetString("ModificationDisplay_AethernetTeleport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///     Looks up a localized string similar to Aetherwell Progress.
         /// </summary>
         internal static string ModificationDisplay_AetherwellProgress {
@@ -3391,6 +3481,15 @@ namespace Resources {
         }
         
         /// <summary>
+        ///     Looks up a localized string similar to Better Retainer List.
+        /// </summary>
+        internal static string ModificationDisplay_BetterRetainerList {
+            get {
+                return ResourceManager.GetString("ModificationDisplay_BetterRetainerList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///     Looks up a localized string similar to Better Select String.
         /// </summary>
         internal static string ModificationDisplay_BetterSelectString {
@@ -3414,6 +3513,15 @@ namespace Resources {
         internal static string ModificationDisplay_BetterUltimateRaidFinder {
             get {
                 return ResourceManager.GetString("ModificationDisplay_BetterUltimateRaidFinder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///     Looks up a localized string similar to Bigger List Windows.
+        /// </summary>
+        internal static string ModificationDisplay_BiggerListWindows {
+            get {
+                return ResourceManager.GetString("ModificationDisplay_BiggerListWindows", resourceCulture);
             }
         }
         
@@ -3468,6 +3576,15 @@ namespace Resources {
         internal static string ModificationDisplay_CurrencyOverlay {
             get {
                 return ResourceManager.GetString("ModificationDisplay_CurrencyOverlay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///     Looks up a localized string similar to Disable Aethernet Centering.
+        /// </summary>
+        internal static string ModificationDisplay_DisableAethernetCentering {
+            get {
+                return ResourceManager.GetString("ModificationDisplay_DisableAethernetCentering", resourceCulture);
             }
         }
         
@@ -3778,6 +3895,15 @@ namespace Resources {
         }
         
         /// <summary>
+        ///     Looks up a localized string similar to Market Undercut.
+        /// </summary>
+        internal static string ModificationDisplay_MarketUndercut {
+            get {
+                return ResourceManager.GetString("ModificationDisplay_MarketUndercut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///     Looks up a localized string similar to Mini Cactpot Helper.
         /// </summary>
         internal static string ModificationDisplay_MiniCactpotHelper {
@@ -3909,6 +4035,15 @@ namespace Resources {
         internal static string ModificationDisplay_SelectNextLootItem {
             get {
                 return ResourceManager.GetString("ModificationDisplay_SelectNextLootItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///     Looks up a localized string similar to Show Active Signs.
+        /// </summary>
+        internal static string ModificationDisplay_ShowActiveSigns {
+            get {
+                return ResourceManager.GetString("ModificationDisplay_ShowActiveSigns", resourceCulture);
             }
         }
         

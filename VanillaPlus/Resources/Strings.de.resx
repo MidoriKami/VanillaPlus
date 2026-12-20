@@ -1893,5 +1893,10 @@ Must hold shift while right clicking to nav up.</value>
   </data>
   <data name="AethernetTeleport_ChatTeleportingTo" xml:space="preserve">
     <value>Teleporting to </value>
+  <data name="BiggerListWindows_AdditionalHeight" xml:space="preserve">
+      <value>Additional Height</value>
+    </data>
+  <data name="ModificationBrowser_TabUnseen" xml:space="preserve">
+    <value>Unseen</value>
   </data>
 </root>

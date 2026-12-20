@@ -136,7 +136,9 @@ public class ModificationManager : IAsyncDisposable {
 
             IPluginLog.Get().Info($"Successfully Enabled {modification.ClassName}");
 
-            if (System.SystemConfig.EnabledModifications.Add(modification.ClassName)) {
+            var wasMarkedAsViewed = System.SystemConfig.ViewedModifications.Add(modification.ClassName);
+            var wasAddedToEnabledList = System.SystemConfig.EnabledModifications.Add(modification.ClassName);
+            if (wasMarkedAsViewed || wasAddedToEnabledList) {
                 await System.SystemConfig.Save();
             }
         }

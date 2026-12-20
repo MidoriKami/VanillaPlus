@@ -13,8 +13,8 @@ namespace VanillaPlus.Features.BetterRetainerList;
 
 public class BetterRetainerList : GameModification {
     public override ModificationInfo ModificationInfo => new() {
-        DisplayName = "Better Retainer List",
-        Description = "Adds numeric hotkeys to retainer list for quick selection.",
+        DisplayName = Strings.ModificationDisplay_BetterRetainerList,
+        Description = Strings.ModificationDescription_BetterRetainerList,
         Type = ModificationType.GameBehavior,
         Authors = ["MidoriKami"],
     };

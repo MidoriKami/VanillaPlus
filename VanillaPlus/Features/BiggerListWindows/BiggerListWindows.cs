@@ -11,17 +11,19 @@ using KamiToolKit.Services.Controllers;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 
-namespace VanillaPlus.Features.BiggerShops;
+namespace VanillaPlus.Features.BiggerListWindows;
 
-public class BiggerShops : GameModification {
+public class BiggerListWindows : GameModification {
     public override ModificationInfo ModificationInfo => new() {
-        DisplayName = "Bigger Shops",
-        Description = "Enlarges various shop windows vertically.",
+        DisplayName = Strings.ModificationDisplay_BiggerListWindows,
+        Description = Strings.ModificationDescription_BiggerListWindows,
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami"],
     };
 
-    private readonly HashSet<string> shopAddonNames = ["ShopExchangeItem", "Shop", "GrandCompanySupplyList"];
+    private readonly HashSet<string> shopAddonNames = [
+        "ShopExchangeItem", "Shop", "GrandCompanySupplyList", "InclusionShop", "SalvageItemSelector",
+    ];
 
     private unsafe delegate void RebuildRendererNodesDelegate(AtkComponentList* thisPtr, short newNodeCount, uint categoryNodeId, uint rendererNodeId);
 
@@ -29,10 +31,10 @@ public class BiggerShops : GameModification {
     private RebuildRendererNodesDelegate? rebuildRendererNodes;
 
     private DynamicAddonController? addonController;
-    private BiggerShopsConfig? config;
+    private BiggerListWindowsConfig? config;
 
     public override async Task OnEnableAsync() {
-        config = await BiggerShopsConfig.Load();
+        config = await BiggerListWindowsConfig.Load();
 
         await IGameInteropProvider.Get().InitializeFromAttributesAsync(this);
 
@@ -59,12 +61,12 @@ public class BiggerShops : GameModification {
 
     public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
         .Spacer(10.0f)
-        .InputIntRow(Strings.BiggerShops_AdditionalHeight, config?.AdditionalHeight ?? 300, 0, 4000, newValue => {
+        .InputIntRow(Strings.BiggerListWindows_AdditionalHeight, config?.AdditionalHeight ?? 300, 0, 4000, newValue => {
             config?.AdditionalHeight = newValue;
             config?.Save();
         })
         .Spacer(10.0f)
-        .TextCentered(Strings.BiggerShops_ReopenRequired);
+        .TextCentered(Strings.BiggerListWindows_ReopenRequired);
 
     private unsafe void OnShopPreSetup(AtkUnitBase* addon) {
         if (config is null) return;
@@ -130,6 +132,8 @@ public class BiggerShops : GameModification {
                 addon->GetComponentById<AtkComponentTreeList>(23),
                 addon->GetComponentById<AtkComponentTreeList>(24),
             ],
+            "InclusionShop" => [ addon->GetComponentById<AtkComponentTreeList>(19) ],
+            "SalvageItemSelector" => [ addon->GetComponentById<AtkComponentTreeList>(12) ],
             _ => throw new ArgumentOutOfRangeException($"{addon->NameString}'s GetShopList entry was not defined."),
         };
     }

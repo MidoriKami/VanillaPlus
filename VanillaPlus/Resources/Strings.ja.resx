@@ -1896,5 +1896,10 @@ VanillaPlus 版を使用するには、Hasel Tweaks でその機能を無効に�
   </data>
   <data name="AethernetTeleport_ChatTeleportingTo" xml:space="preserve">
     <value>Teleporting to </value>
+  <data name="BiggerListWindows_AdditionalHeight" xml:space="preserve">
+      <value>Additional Height</value>
+    </data>
+  <data name="ModificationBrowser_TabUnseen" xml:space="preserve">
+    <value>Unseen</value>
   </data>
 </root>

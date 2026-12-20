@@ -156,6 +156,7 @@ public class ModificationBrowserAddon : NativeAddon {
         BrowserSelectedTab.Enabled => Strings.ModificationBrowser_TabEnabled,
         BrowserSelectedTab.Disabled => Strings.ModificationBrowser_TabDisabled,
         BrowserSelectedTab.Errored => Strings.ModificationBrowser_TabErrored,
+        BrowserSelectedTab.Unseen => Strings.ModificationBrowser_TabUnseen,
         _ => Strings.ModificationBrowser_TabAll,
     };
 
@@ -222,6 +223,9 @@ public class ModificationBrowserAddon : NativeAddon {
             State.IsTrouble: true,
         } => true,
 
+        BrowserSelectedTab.Unseen when !System.SystemConfig.ViewedModifications.Contains(loadedModification.ClassName)
+            => true,
+
         _ => false,
     };
 
@@ -237,7 +241,12 @@ public class ModificationBrowserAddon : NativeAddon {
             RefreshModificationList();
         }
         else {
-            listNode?.Update();
+            if (selectedTab is BrowserSelectedTab.Unseen) {
+                listNode?.Options = GetModifications();
+            }
+            else {
+                listNode?.Update();
+            }
         }
 
         moduleInfoNode?.RefreshModificationState();
