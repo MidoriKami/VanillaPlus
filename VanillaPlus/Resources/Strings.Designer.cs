@@ -445,6 +445,24 @@ namespace Resources {
                 return ResourceManager.GetString("BiggerConfigWindows_SystemConfigAdditionalSize", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Additional Height.
+        /// </summary>
+        internal static string BiggerShops_AdditionalHeight {
+            get {
+                return ResourceManager.GetString("BiggerShops_AdditionalHeight", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Changes to the shop height only take effect after reopening the shop window..
+        /// </summary>
+        internal static string BiggerShops_ReopenRequired {
+            get {
+                return ResourceManager.GetString("BiggerShops_ReopenRequired", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///     Looks up a localized string similar to Save Preset.

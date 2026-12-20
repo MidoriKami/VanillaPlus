@@ -1349,6 +1349,12 @@ This game modification fixes it by always triggering the normal mouse click in a
     <data name="BiggerConfigWindows_CharacterConfigAdditionalSize" xml:space="preserve">
       <value>Character Config Additional Size</value>
     </data>
+    <data name="BiggerShops_AdditionalHeight" xml:space="preserve">
+      <value>Additional Height</value>
+    </data>
+    <data name="BiggerShops_ReopenRequired" xml:space="preserve">
+      <value>Changes to the shop height only take effect after reopening the shop window.</value>
+    </data>
     <data name="MSQProgressBar_DisplayName" xml:space="preserve">
       <value>MSQ Progress Percent</value>
     </data>
