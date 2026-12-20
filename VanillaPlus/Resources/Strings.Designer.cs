@@ -463,7 +463,7 @@ namespace Resources {
                 return ResourceManager.GetString("BiggerConfigWindows_SystemConfigAdditionalSize", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///     Looks up a localized string similar to Additional Height.
         /// </summary>
@@ -472,7 +472,7 @@ namespace Resources {
                 return ResourceManager.GetString("BiggerListWindows_AdditionalHeight", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///     Looks up a localized string similar to Changes to the shop height only take effect after reopening the shop window..
         /// </summary>
@@ -2622,7 +2622,7 @@ namespace Resources {
                 return ResourceManager.GetString("ModificationBrowser_TabErrored", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///     Looks up a localized string similar to Unseen.
         /// </summary>
