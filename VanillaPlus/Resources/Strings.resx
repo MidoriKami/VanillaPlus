@@ -1604,6 +1604,9 @@ This game modification fixes it by always triggering the normal mouse click in a
   <data name="ModificationBrowser_TabErrored" xml:space="preserve">
     <value>Errored</value>
   </data>
+  <data name="ModificationBrowser_TabUnseen" xml:space="preserve">
+    <value>Unseen</value>
+  </data>
   <data name="ModificationBrowser_CategoryWindow" xml:space="preserve">
     <value>Window</value>
   </data>

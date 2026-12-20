@@ -2604,6 +2604,15 @@ namespace Resources {
                 return ResourceManager.GetString("ModificationBrowser_TabErrored", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Unseen.
+        /// </summary>
+        internal static string ModificationBrowser_TabUnseen {
+            get {
+                return ResourceManager.GetString("ModificationBrowser_TabUnseen", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///     Looks up a localized string similar to Vanilla Plus Modification Browser.
