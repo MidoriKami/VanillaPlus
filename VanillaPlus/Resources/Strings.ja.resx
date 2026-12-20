@@ -1349,6 +1349,12 @@ VanillaPlus 版を使用するには、Simple Tweaks でその機能を無効に
   <data name="BiggerConfigWindows_CharacterConfigAdditionalSize" xml:space="preserve">
       <value>キャラクターコンフィグの追加サイズ</value>
     </data>
+  <data name="BiggerListWindows_AdditionalHeight" xml:space="preserve">
+      <value>Additional Height</value>
+    </data>
+  <data name="BiggerListWindows_ReopenRequired" xml:space="preserve">
+      <value>Changes to the shop height only take effect after reopening the shop window.</value>
+    </data>
   <data name="MSQProgressBar_DisplayName" xml:space="preserve">
       <value>メインクエスト進捗率</value>
     </data>
@@ -1598,6 +1604,9 @@ VanillaPlus 版を使用するには、Simple Tweaks でその機能を無効に
   <data name="ModificationBrowser_TabErrored" xml:space="preserve">
     <value>Errored</value>
   </data>
+  <data name="ModificationBrowser_TabUnseen" xml:space="preserve">
+    <value>Unseen</value>
+  </data>
   <data name="ModificationBrowser_CategoryWindow" xml:space="preserve">
     <value>ウィンドウ</value>
   </data>
@@ -1846,6 +1855,47 @@ VanillaPlus 版を使用するには、Hasel Tweaks でその機能を無効に�
   <data name="ModificationDescription_BetterUltimateRaidFinder" xml:space="preserve">
     <value>Hides the matching requirements, purpose, and practice phase selections in the Ultimate Raids tab to make room for the duty list.</value>
   </data>
+  <data name="ModificationDisplay_AethernetTeleport" xml:space="preserve">
+    <value>Aethernet Teleport</value>
+  </data>
+  <data name="ModificationDescription_AethernetTeleport" xml:space="preserve">
+    <value>Teleports you to the main aetheryte when clicking on an aethernet from the game map.</value>
+  </data>
+  <data name="ModificationDisplay_BetterRetainerList" xml:space="preserve">
+    <value>Better Retainer List</value>
+  </data>
+  <data name="ModificationDescription_BetterRetainerList" xml:space="preserve">
+    <value>Adds numeric hotkeys to retainer list for quick selection.</value>
+  </data>
+  <data name="ModificationDisplay_BiggerListWindows" xml:space="preserve">
+    <value>Bigger List Windows</value>
+  </data>
+  <data name="ModificationDescription_BiggerListWindows" xml:space="preserve">
+    <value>Enlarges various windows with lists vertically.</value>
+  </data>
+  <data name="ModificationDisplay_DisableAethernetCentering" xml:space="preserve">
+    <value>Disable Aethernet Centering</value>
+  </data>
+  <data name="ModificationDescription_DisableAethernetCentering" xml:space="preserve">
+    <value>Prevents the map from opening centered on the player when using aethernets.</value>
+  </data>
+  <data name="ModificationDisplay_MarketUndercut" xml:space="preserve">
+    <value>Market Undercut</value>
+  </data>
+  <data name="ModificationDescription_MarketUndercut" xml:space="preserve">
+    <value>After viewing an items price history, sets the sell price of that item -1 when selling.</value>
+  </data>
+  <data name="ModificationDisplay_ShowActiveSigns" xml:space="preserve">
+    <value>Show Active Signs</value>
+  </data>
+  <data name="ModificationDescription_ShowActiveSigns" xml:space="preserve">
+    <value>Adds a checkmark icon to the signs window to indicate if a sign is already active on someone.</value>
+  </data>
+  <data name="AethernetTeleport_ChatTag" xml:space="preserve">
+    <value>[Teleport] </value>
+  </data>
+  <data name="AethernetTeleport_ChatTeleportingTo" xml:space="preserve">
+    <value>Teleporting to </value>
   <data name="BiggerListWindows_AdditionalHeight" xml:space="preserve">
       <value>Additional Height</value>
     </data>
