@@ -11,17 +11,19 @@ using KamiToolKit.Services.Controllers;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 
-namespace VanillaPlus.Features.BiggerShops;
+namespace VanillaPlus.Features.BiggerListWindows;
 
-public class BiggerShops : GameModification {
+public class BiggerListWindows : GameModification {
     public override ModificationInfo ModificationInfo => new() {
-        DisplayName = "Bigger Shops",
-        Description = "Enlarges various shop windows vertically.",
+        DisplayName = "Bigger List Windows",
+        Description = "Enlarges various windows with lists vertically.",
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami"],
     };
 
-    private readonly HashSet<string> shopAddonNames = ["ShopExchangeItem", "Shop", "GrandCompanySupplyList"];
+    private readonly HashSet<string> shopAddonNames = [
+        "ShopExchangeItem", "Shop", "GrandCompanySupplyList", "InclusionShop", "SalvageItemSelector",
+    ];
 
     private unsafe delegate void RebuildRendererNodesDelegate(AtkComponentList* thisPtr, short newNodeCount, uint categoryNodeId, uint rendererNodeId);
 
@@ -29,10 +31,10 @@ public class BiggerShops : GameModification {
     private RebuildRendererNodesDelegate? rebuildRendererNodes;
 
     private DynamicAddonController? addonController;
-    private BiggerShopsConfig? config;
+    private BiggerListWindowsConfig? config;
 
     public override async Task OnEnableAsync() {
-        config = await BiggerShopsConfig.Load();
+        config = await BiggerListWindowsConfig.Load();
 
         await IGameInteropProvider.Get().InitializeFromAttributesAsync(this);
 
@@ -130,6 +132,8 @@ public class BiggerShops : GameModification {
                 addon->GetComponentById<AtkComponentTreeList>(23),
                 addon->GetComponentById<AtkComponentTreeList>(24),
             ],
+            "InclusionShop" => [ addon->GetComponentById<AtkComponentTreeList>(19) ],
+            "SalvageItemSelector" => [ addon->GetComponentById<AtkComponentTreeList>(12) ],
             _ => throw new ArgumentOutOfRangeException($"{addon->NameString}'s GetShopList entry was not defined."),
         };
     }
