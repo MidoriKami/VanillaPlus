@@ -1349,10 +1349,10 @@ Cette modification corrige cela en déclenchant toujours le clic normal en plus 
   <data name="BiggerConfigWindows_CharacterConfigAdditionalSize" xml:space="preserve">
       <value>Taille supplémentaire de la configuration personnage</value>
     </data>
-  <data name="BiggerShops_AdditionalHeight" xml:space="preserve">
+  <data name="BiggerListWindows_AdditionalHeight" xml:space="preserve">
       <value>Additional Height</value>
     </data>
-  <data name="BiggerShops_ReopenRequired" xml:space="preserve">
+  <data name="BiggerListWindows_ReopenRequired" xml:space="preserve">
       <value>Changes to the shop height only take effect after reopening the shop window.</value>
     </data>
   <data name="MSQProgressBar_DisplayName" xml:space="preserve">
@@ -1603,6 +1603,9 @@ Cette modification corrige cela en déclenchant toujours le clic normal en plus 
   </data>
   <data name="ModificationBrowser_TabErrored" xml:space="preserve">
     <value>Errored</value>
+  </data>
+  <data name="ModificationBrowser_TabUnseen" xml:space="preserve">
+    <value>Unseen</value>
   </data>
   <data name="ModificationBrowser_CategoryWindow" xml:space="preserve">
     <value>Fenêtre</value>
