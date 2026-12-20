@@ -55,7 +55,8 @@ public class DoTHelper : GameModification {
         var gameVersion = IDataManager.Get().GameData.Repositories.TryGetValue("ffxiv", out var repository) ? repository.Version : string.Empty;
         if (string.IsNullOrWhiteSpace(gameVersion) || !string.Equals(data.GameVersion, gameVersion, StringComparison.Ordinal)) {
             data.GameVersion = gameVersion;
-            data.LearnedStatuses = [];
+            data.ActionStatuses = [];
+            data.StatusDurations = [];
             await data.Save();
         }
 
@@ -158,19 +159,23 @@ public class DoTHelper : GameModification {
 
             var adjustedActionId = ActionManager.Instance()->GetAdjustedActionId(actionId);
 
-            var remainingTime = 0.0f;
+            if (!data.ActionStatuses.TryGetValue(adjustedActionId, out var statusIds)) continue;
+
+            var remainingTime = float.MaxValue;
             var duration = 0.0f;
-            foreach (var learnedStatus in data.LearnedStatuses) {
-                if (learnedStatus.Value.ActionId != adjustedActionId) continue;
-                if (learnedStatus.Value.Duration <= 0.0f) continue;
-                if (!activeStatuses.TryGetValue(learnedStatus.Key, out var statusRemainingTime)) continue;
-                if (statusRemainingTime <= remainingTime) continue;
+            foreach (var statusId in statusIds) {
+                if (!data.StatusDurations.TryGetValue(statusId, out var statusDuration)) continue;
+                if (statusDuration <= 0.0f) continue;
+                if (!activeStatuses.TryGetValue(statusId, out var statusRemainingTime)) continue;
+                if (statusRemainingTime <= 0.0f) continue;
+                if (statusRemainingTime >= remainingTime) continue;
 
                 remainingTime = statusRemainingTime;
-                duration = learnedStatus.Value.Duration;
+                duration = statusDuration;
             }
 
             if (duration <= 0.0f) continue;
+            if (Math.Abs(remainingTime - float.MaxValue) < 0.01f) continue;
 
             var remainingPercent = Math.Clamp((int)Math.Round(remainingTime / duration * 100.0f), 0, 100);
 
@@ -245,13 +250,24 @@ public class DoTHelper : GameModification {
         if (!IsDamageOverTimeStatus(statusId)) return;
         if (data is null) return;
 
-        if (data.LearnedStatuses.TryGetValue(statusId, out var knownStatus) && knownStatus.ActionId == actionId) return;
+        if (!data.ActionStatuses.TryGetValue(actionId, out var actionStatuses)) {
+            actionStatuses = [];
+            data.ActionStatuses[actionId] = actionStatuses;
+        }
 
+        var associationAdded = actionStatuses.Add(statusId);
         var learnedDuration = Math.Max(1.0f, (float)Math.Ceiling(remainingTime));
-        data.LearnedStatuses[statusId] = new LearnedStatusData(actionId, learnedDuration);
+        var durationUpdated = !data.StatusDurations.TryGetValue(statusId, out var knownDuration) || learnedDuration > knownDuration;
+        if (!durationUpdated && !associationAdded) return;
+
+        if (durationUpdated) {
+            data.StatusDurations[statusId] = learnedDuration;
+        }
+
+        var storedDuration = data.StatusDurations[statusId];
         data.Save();
 
-        IPluginLog.Get().Debug($"Learned DoT status {statusId} from action {actionId} with duration {learnedDuration} seconds.");
+        IPluginLog.Get().Debug($"Learned DoT status {statusId} from action {actionId} with duration {storedDuration} seconds.");
     }
 
     private bool IsDamageOverTimeStatus(uint statusId) {

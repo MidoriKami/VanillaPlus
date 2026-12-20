@@ -7,7 +7,6 @@ public class DoTHelperData : GameModificationData<DoTHelperData> {
     protected override string FileName => "DoTHelper";
 
     public string GameVersion = string.Empty;
-    public Dictionary<uint, LearnedStatusData> LearnedStatuses = [];
+    public Dictionary<uint, HashSet<uint>> ActionStatuses = [];
+    public Dictionary<uint, float> StatusDurations = [];
 }
-
-public readonly record struct LearnedStatusData(uint ActionId, float Duration);
