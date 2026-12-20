@@ -630,6 +630,12 @@ VanillaPlus 版を使用するには、Simple Tweaks でその機能を無効に
 
 レベルシンクで使用不可になったアクションもフェードします。</value>
   </data>
+  <data name="ModificationDescription_DotDurationOnActions" xml:space="preserve">
+    <value>Shows the remaining duration of your damage-over-time effects on their corresponding hotbar actions for the current target.</value>
+  </data>
+  <data name="DoTHelper_LabelShowRemainingDotTimeAsRechargeTime" xml:space="preserve">
+    <value>Show numeric DoT countdown</value>
+  </data>
   <data name="ModificationDescription_FasterScroll" xml:space="preserve">
     <value>すべてのスクロールバー速度を上げます。</value>
   </data>
@@ -877,6 +883,9 @@ VanillaPlus 版を使用するには、Simple Tweaks でその機能を無効に
   </data>
   <data name="ModificationDisplay_FadeUnavailableActions" xml:space="preserve">
     <value>使用不可アクションフェード</value>
+  </data>
+  <data name="ModificationDisplay_DotHelper" xml:space="preserve">
+    <value>DoT Helper</value>
   </data>
   <data name="ModificationDisplay_FasterScroll" xml:space="preserve">
     <value>高速スクロール</value>
