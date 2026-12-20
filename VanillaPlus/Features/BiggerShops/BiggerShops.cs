@@ -113,9 +113,9 @@ public class BiggerShops : GameModification {
             if (renderer is null) continue;
 
             var rendererHeight = renderer->OwnerNode->AtkResNode.Height;
-            if (rendererHeight == 0) continue;
+            if (rendererHeight is 0) continue;
 
-            var requiredCapacity = Math.Min(short.MaxValue, Math.Max(8, (int)Math.Ceiling((double)targetHeight / rendererHeight) + 2));
+            var requiredCapacity = targetHeight / rendererHeight + 2;
             if (category.NodeCount >= requiredCapacity) continue;
 
             rebuildRendererNodes?.Invoke((AtkComponentList*)list, (short)requiredCapacity, 0, 0);
