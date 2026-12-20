@@ -61,12 +61,12 @@ public class BiggerListWindows : GameModification {
 
     public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
         .Spacer(10.0f)
-        .InputIntRow(Strings.BiggerShops_AdditionalHeight, config?.AdditionalHeight ?? 300, 0, 4000, newValue => {
+        .InputIntRow(Strings.BiggerListWindows_AdditionalHeight, config?.AdditionalHeight ?? 300, 0, 4000, newValue => {
             config?.AdditionalHeight = newValue;
             config?.Save();
         })
         .Spacer(10.0f)
-        .TextCentered(Strings.BiggerShops_ReopenRequired);
+        .TextCentered(Strings.BiggerListWindows_ReopenRequired);
 
     private unsafe void OnShopPreSetup(AtkUnitBase* addon) {
         if (config is null) return;

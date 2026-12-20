@@ -1843,4 +1843,7 @@
   <data name="ModificationDescription_BetterUltimateRaidFinder" xml:space="preserve">
     <value>在“绝境战”标签页中隐藏匹配条件、目的和指定练习阶段，以便为副本列表腾出空间。</value>
   </data>
+  <data name="BiggerListWindows_AdditionalHeight" xml:space="preserve">
+      <value>Additional Height</value>
+    </data>
 </root>

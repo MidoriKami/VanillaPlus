@@ -449,18 +449,18 @@ namespace Resources {
         /// <summary>
         ///     Looks up a localized string similar to Additional Height.
         /// </summary>
-        internal static string BiggerShops_AdditionalHeight {
+        internal static string BiggerListWindows_AdditionalHeight {
             get {
-                return ResourceManager.GetString("BiggerShops_AdditionalHeight", resourceCulture);
+                return ResourceManager.GetString("BiggerListWindows_AdditionalHeight", resourceCulture);
             }
         }
 
         /// <summary>
         ///     Looks up a localized string similar to Changes to the shop height only take effect after reopening the shop window..
         /// </summary>
-        internal static string BiggerShops_ReopenRequired {
+        internal static string BiggerListWindows_ReopenRequired {
             get {
-                return ResourceManager.GetString("BiggerShops_ReopenRequired", resourceCulture);
+                return ResourceManager.GetString("BiggerListWindows_ReopenRequired", resourceCulture);
             }
         }
         
