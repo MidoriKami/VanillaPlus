@@ -15,8 +15,8 @@ namespace VanillaPlus.Features.BiggerListWindows;
 
 public class BiggerListWindows : GameModification {
     public override ModificationInfo ModificationInfo => new() {
-        DisplayName = "Bigger List Windows",
-        Description = "Enlarges various windows with lists vertically.",
+        DisplayName = Strings.ModificationDisplay_BiggerListWindows,
+        Description = Strings.ModificationDescription_BiggerListWindows,
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami"],
     };
