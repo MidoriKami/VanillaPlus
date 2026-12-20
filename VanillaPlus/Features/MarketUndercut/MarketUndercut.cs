@@ -12,8 +12,8 @@ namespace VanillaPlus.Features.MarketUndercut;
 
 public class MarketUndercut : GameModification {
     public override ModificationInfo ModificationInfo => new() {
-        DisplayName = "Market Undercut",
-        Description = "After viewing an items price history, sets the sell price of that item -1 when selling.",
+        DisplayName = Strings.ModificationDisplay_MarketUndercut,
+        Description = Strings.ModificationDescription_MarketUndercut,
         Type = ModificationType.GameBehavior,
         Authors = ["MidoriKami"],
     };

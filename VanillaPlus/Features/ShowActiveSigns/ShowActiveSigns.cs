@@ -11,8 +11,8 @@ namespace VanillaPlus.Features.ShowActiveSigns;
 
 public class ShowActiveSigns : GameModification {
     public override ModificationInfo ModificationInfo => new() {
-        DisplayName = "Show Active Signs",
-        Description = "Adds a checkmark icon to the signs window to indicate if a sign is already active on someone.",
+        DisplayName = Strings.ModificationDisplay_ShowActiveSigns,
+        Description = Strings.ModificationDescription_ShowActiveSigns,
         ImageName = "ActiveSigns.png",
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami"],

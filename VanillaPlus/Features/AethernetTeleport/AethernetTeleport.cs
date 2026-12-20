@@ -17,8 +17,8 @@ namespace VanillaPlus.Features.AethernetTeleport;
 
 public class AethernetTeleport : GameModification {
     public override ModificationInfo ModificationInfo => new() {
-        DisplayName = "Aethernet Teleport",
-        Description = "Teleports you to the main aetheryte when clicking on an aethernet from the game map.",
+        DisplayName = Strings.ModificationDisplay_AethernetTeleport,
+        Description = Strings.ModificationDescription_AethernetTeleport,
         Type = ModificationType.GameBehavior,
         Authors = ["MidoriKami"],
         CompatibilityModule = new PluginCompatibilityModule("Mappy"),
@@ -73,9 +73,9 @@ public class AethernetTeleport : GameModification {
                     .Append("[VanillaPlus] ")
                     .PopColorType()
                     .PushColorType(62)
-                    .Append("[Teleport] ")
+                    .Append(Strings.AethernetTeleport_ChatTag)
                     .PopColorType()
-                    .Append("Teleporting to ")
+                    .Append(Strings.AethernetTeleport_ChatTeleportingTo)
                     .PushColorType(576)
                     .Append(mainAetheryte.Value.PlaceName.Value.Name.ToString())
                     .PopColorType()

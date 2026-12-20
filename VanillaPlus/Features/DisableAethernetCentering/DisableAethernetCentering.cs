@@ -9,8 +9,8 @@ namespace VanillaPlus.Features.DisableAethernetCentering;
 
 public class DisableAethernetCentering : GameModification {
     public override ModificationInfo ModificationInfo => new() {
-        DisplayName = "Disable Aethernet Centering",
-        Description = "Prevents the map from opening centered on the player when using aethernets.",
+        DisplayName = Strings.ModificationDisplay_DisableAethernetCentering,
+        Description = Strings.ModificationDescription_DisableAethernetCentering,
         Type = ModificationType.GameBehavior,
         Authors = ["MidoriKami"],
     };
