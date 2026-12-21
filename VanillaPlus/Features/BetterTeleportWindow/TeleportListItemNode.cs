@@ -53,6 +53,8 @@ public class TeleportListItemNode : ListItemNode<IAetheryteEntry>, IListItemNode
         if (IsDisposed) return;
 
         renameCancellationSource.Cancel();
+        renameCancellationSource.Dispose();
+        contextMenu.Dispose();
 
         base.Dispose(isNativeDestructor);
     }

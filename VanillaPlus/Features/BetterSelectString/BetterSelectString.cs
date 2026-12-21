@@ -65,7 +65,7 @@ public class BetterSelectString : GameModification {
         await selectStringListController.DisposeAsyncSafe();
         selectStringListController = null;
 
-        await selectStringListController.DisposeAsyncSafe();
+        await selectStringController.DisposeAsyncSafe();
         selectStringController = null;
     }
 

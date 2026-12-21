@@ -24,6 +24,9 @@ public class ZoneWatcher : IDisposable {
     public void Dispose() {
         IClientState.Get().Login -= OnLogin;
         IClientState.Get().ZoneInit -= OnZoneInit;
+
+        tokenSource.Cancel();
+        tokenSource.Dispose();
     }
 
     public ZoneExit GetClosestExit(Vector3 target, out Vector3 closestPoint) {
