@@ -118,37 +118,37 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Common_Icon" xml:space="preserve">
-    <value>Icon</value>
+    <value>Icône</value>
   </data>
   <data name="Common_SortOptionAlphabetical" xml:space="preserve">
-    <value>Alphabetical</value>
+    <value>Alphabétique</value>
   </data>
   <data name="Common_Visibility" xml:space="preserve">
-    <value>Visibility</value>
+    <value>Visibilité</value>
   </data>
   <data name="Common_Color" xml:space="preserve">
-    <value>Color</value>
+    <value>Couleur</value>
   </data>
   <data name="Common_Toggles" xml:space="preserve">
-    <value>Toggles</value>
+    <value>Boutons</value>
   </data>
   <data name="Common_Settings" xml:space="preserve">
-    <value>Settings</value>
+    <value>Paramètres</value>
   </data>
   <data name="Button_SavePreset" xml:space="preserve">
     <value>Sauvegarder le Préréglage</value>
   </data>
   <data name="Changelog_BrowserTitle" xml:space="preserve">
-    <value>Vanilla Plus Changelog Browser</value>
+    <value>Journal Modifications Vanilla Plus</value>
   </data>
   <data name="Changelog_ButtonLabel" xml:space="preserve">
-    <value>Changelog</value>
+    <value>Journal des Modifications</value>
   </data>
   <data name="Changelog_TitleFormat" xml:space="preserve">
-    <value>{0} Changelog</value>
+    <value> {0} Journal des Modifications</value>
   </data>
   <data name="CommandHelp_OpenBrowser" xml:space="preserve">
-    <value>Open Game Modification Browser</value>
+    <value>Ouvre le Navigateur de Modifications du Jeu</value>
   </data>
   <data name="ConfigCategory_Animations" xml:space="preserve">
     <value>Animations</value>
@@ -262,28 +262,28 @@
     <value>Par {0}</value>
   </data>
   <data name="ModificationBrowser_Title" xml:space="preserve">
-    <value>Vanilla Plus Modification Browser</value>
+    <value>Navigateur de Modifications de Vanilla Plus</value>
   </data>
   <data name="ModificationType_Debug" xml:space="preserve">
     <value>Débogage</value>
   </data>
   <data name="ModificationType_NewWindow" xml:space="preserve">
-    <value>Custom Window</value>
+    <value>Fenêtre personnalisée</value>
   </data>
   <data name="ModificationType_UserInterface" xml:space="preserve">
-    <value>UI Tweaks</value>
+    <value>Fonctionnalités d'Interface</value>
   </data>
   <data name="ModificationType_GameBehavior" xml:space="preserve">
-    <value>Gameplay Tweaks</value>
+    <value>Réglages des fonctionnalités</value>
   </data>
   <data name="ModificationType_Inventory" xml:space="preserve">
-    <value>Inventory</value>
+    <value>Inventaire</value>
   </data>
   <data name="ModificationType_Map" xml:space="preserve">
-    <value>Map</value>
+    <value>Carte</value>
   </data>
   <data name="ModificationType_NewOverlay" xml:space="preserve">
-    <value>Custom Overlay</value>
+    <value>Affichage personnalisé</value>
   </data>
   <data name="ModificationDescription_DisableTitleScreenMovie" xml:space="preserve">
     <value>Empêche la lecture de la cinématique d'introduction sur l'écran titre.</value>
@@ -310,10 +310,10 @@
     <value>Ne pas Utiliser de Préréglage</value>
   </data>
   <data name="Common_SearchPlaceholder" xml:space="preserve">
-    <value>Search . . .</value>
+    <value>Recherche...</value>
   </data>
   <data name="Common_SelectionPrompt" xml:space="preserve">
-    <value>Please select an option on the left</value>
+    <value>Veuillez sélectionner une option à gauche</value>
   </data>
   <data name="Title_MiniCactpotConfig" xml:space="preserve">
     <value>Configuration de l'Aide au Mini Cactpot</value>
@@ -631,10 +631,10 @@ Permet également de définir des valeurs min/max pour déclencher une alerte.</
 Estompe également les actions indisponibles à cause de la synchronisation de niveau.</value>
   </data>
   <data name="ModificationDescription_DotDurationOnActions" xml:space="preserve">
-    <value>Shows the remaining duration of your damage-over-time effects on their corresponding hotbar actions for the current target.</value>
+    <value>Affiche la durée restante de vos effets de dégâts répétés sur les actions correspondantes de la barre d'action pour la cible actuelle.</value>
   </data>
   <data name="DoTHelper_LabelShowRemainingDotTimeAsRechargeTime" xml:space="preserve">
-    <value>Show numeric DoT countdown</value>
+    <value>Afficher le compte à rebours numérique des DoT</value>
   </data>
   <data name="ModificationDescription_FasterScroll" xml:space="preserve">
     <value>Augmente la vitesse de toutes les barres de défilement.</value>
@@ -690,7 +690,7 @@ Cette modification corrige cela en déclenchant toujours le clic normal en plus 
     <value>Configuration des Raccourcis</value>
   </data>
   <data name="AddonConfig_KeybindLabel" xml:space="preserve">
-    <value>Enable Keybind</value>
+    <value>Activer le raccourci clavier</value>
   </data>
   <data name="Common_Disable" xml:space="preserve">
     <value>Désactiver</value>
@@ -702,7 +702,7 @@ Cette modification corrige cela en déclenchant toujours le clic normal en plus 
     <value>Changer le Raccourci</value>
   </data>
   <data name="AddonConfig_CurrentKeybindFormat" xml:space="preserve">
-    <value>Current shortcut: {0}</value>
+    <value>Raccourci actuel : {0}</value>
   </data>
   <data name="AddonConfig_WindowSizeLabel" xml:space="preserve">
     <value>Taille de Fenêtre</value>
@@ -885,7 +885,7 @@ Cette modification corrige cela en déclenchant toujours le clic normal en plus 
     <value>Estomper les Actions Indisponibles</value>
   </data>
   <data name="ModificationDisplay_DotHelper" xml:space="preserve">
-    <value>DoT Helper</value>
+    <value>Aide DoT</value>
   </data>
   <data name="ModificationDisplay_FasterScroll" xml:space="preserve">
     <value>Défilement Plus Rapide</value>
@@ -987,7 +987,7 @@ Cette modification corrige cela en déclenchant toujours le clic normal en plus 
     <value>Désactiver en Roulette Épopée</value>
   </data>
   <data name="ForcedCutsceneSounds_MuteOnTitle" xml:space="preserve">
-    <value>Mute Master on Title Screen</value>
+    <value>Couper le son maître à l'écran du titre</value>
   </data>
   <data name="ForcedCutsceneSounds_RestoreMuteState" xml:space="preserve">
     <value>Restaurer l'État Muet après Cinématiques</value>
@@ -1080,7 +1080,7 @@ Cette modification corrige cela en déclenchant toujours le clic normal en plus 
     <value>Mode Mort ou Vif</value>
   </data>
   <data name="ResourceBarPercentages_ShowDecimalsBelowHundred" xml:space="preserve">
-    <value>Show Decimals Only Below 100%</value>
+    <value>Afficher les décimales seulement en dessous de 100%</value>
   </data>
   <data name="ResourceBarPercentages_ShowOnParameterWidget" xml:space="preserve">
     <value>Afficher sur le Widget de Paramètres</value>
@@ -1350,10 +1350,10 @@ Cette modification corrige cela en déclenchant toujours le clic normal en plus 
       <value>Taille supplémentaire de la configuration personnage</value>
     </data>
   <data name="BiggerListWindows_AdditionalHeight" xml:space="preserve">
-      <value>Additional Height</value>
+      <value>Hauteur supplémentaire</value>
     </data>
   <data name="BiggerListWindows_ReopenRequired" xml:space="preserve">
-      <value>Changes to the shop height only take effect after reopening the shop window.</value>
+      <value>Les modifications de la hauteur de la boutique ne prennent effet qu'après la réouverture de la boutique.</value>
     </data>
   <data name="MSQProgressBar_DisplayName" xml:space="preserve">
       <value>Pourcentage Progression MSQ</value>
@@ -1602,10 +1602,10 @@ Cette modification corrige cela en déclenchant toujours le clic normal en plus 
     <value>Désactivé</value>
   </data>
   <data name="ModificationBrowser_TabErrored" xml:space="preserve">
-    <value>Errored</value>
+    <value>Erreur</value>
   </data>
   <data name="ModificationBrowser_TabUnseen" xml:space="preserve">
-    <value>Unseen</value>
+    <value>Non lu</value>
   </data>
   <data name="ModificationBrowser_CategoryWindow" xml:space="preserve">
     <value>Fenêtre</value>
@@ -1632,16 +1632,16 @@ Cette modification corrige cela en déclenchant toujours le clic normal en plus 
     <value>Modifications</value>
   </data>
   <data name="ModificationBrowser_FilterTitle" xml:space="preserve">
-    <value>Filter modifications</value>
+    <value>Filtrer les modifications</value>
   </data>
   <data name="ModificationBrowser_FilterStatus" xml:space="preserve">
-    <value>Status</value>
+    <value>État</value>
   </data>
   <data name="ModificationBrowser_FilterCategory" xml:space="preserve">
     <value>Type</value>
   </data>
   <data name="ModificationBrowser_ResetFilters" xml:space="preserve">
-    <value>Reset filters</value>
+    <value>Réinitialiser les filtres</value>
   </data>
   <data name="ModificationBrowser_NoResults" xml:space="preserve">
     <value>Votre recherche n'a donné aucun résultat</value>
@@ -1853,45 +1853,45 @@ Vous devez maintenir la touche Maj enfoncée tout en cliquant avec le bouton dro
     <value>Hides the matching requirements, purpose, and practice phase selections in the Ultimate Raids tab to make room for the duty list.</value>
   </data>
   <data name="ModificationDisplay_AethernetTeleport" xml:space="preserve">
-    <value>Aethernet Teleport</value>
+    <value>Téléportation Éthérite</value>
   </data>
   <data name="ModificationDescription_AethernetTeleport" xml:space="preserve">
-    <value>Teleports you to the main aetheryte when clicking on an aethernet from the game map.</value>
+    <value>Vous téléporte à l'éthérite principale en cliquant sur une éthérite à partir de la carte de jeu.</value>
   </data>
   <data name="ModificationDisplay_BetterRetainerList" xml:space="preserve">
-    <value>Better Retainer List</value>
+    <value>Liste Servants Améliorée</value>
   </data>
   <data name="ModificationDescription_BetterRetainerList" xml:space="preserve">
-    <value>Adds numeric hotkeys to retainer list for quick selection.</value>
+    <value>Ajoute des raccourcis numériques à la liste de servants pour une sélection rapide.</value>
   </data>
   <data name="ModificationDisplay_BiggerListWindows" xml:space="preserve">
-    <value>Bigger List Windows</value>
+    <value>Fenêtres de configuration plus grande</value>
   </data>
   <data name="ModificationDescription_BiggerListWindows" xml:space="preserve">
-    <value>Enlarges various windows with lists vertically.</value>
+    <value>Agrandit verticalement diverses fenêtres contenant des listes.</value>
   </data>
   <data name="ModificationDisplay_DisableAethernetCentering" xml:space="preserve">
-    <value>Disable Aethernet Centering</value>
+    <value>Désactiver Centrage Éthérite Urbaine</value>
   </data>
   <data name="ModificationDescription_DisableAethernetCentering" xml:space="preserve">
-    <value>Prevents the map from opening centered on the player when using aethernets.</value>
+    <value>Empêche la carte de s'ouvrir centrée sur le joueur lors de l'utilisation des éthérites urbaines.</value>
   </data>
   <data name="ModificationDisplay_MarketUndercut" xml:space="preserve">
-    <value>Market Undercut</value>
+    <value>Undercut Marché</value>
   </data>
   <data name="ModificationDescription_MarketUndercut" xml:space="preserve">
-    <value>After viewing an items price history, sets the sell price of that item -1 when selling.</value>
+    <value>Après avoir consulté l'historique des prix d'un objet, fixe le prix de vente de cet objet -1 lors de la vente.</value>
   </data>
   <data name="ModificationDisplay_ShowActiveSigns" xml:space="preserve">
-    <value>Show Active Signs</value>
+    <value>Affiche les signes actifs</value>
   </data>
   <data name="ModificationDescription_ShowActiveSigns" xml:space="preserve">
-    <value>Adds a checkmark icon to the signs window to indicate if a sign is already active on someone.</value>
+    <value>Ajoute une icône de coche à la fenêtre de signes pour indiquer si un signe est déjà actif sur quelqu'un.</value>
   </data>
   <data name="AethernetTeleport_ChatTag" xml:space="preserve">
-    <value>[Teleport] </value>
+    <value>[Téléportations] </value>
   </data>
   <data name="AethernetTeleport_ChatTeleportingTo" xml:space="preserve">
-    <value>Teleporting to </value>
+    <value>Téléportation à </value>
   </data>
 </root>
