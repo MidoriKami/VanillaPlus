@@ -268,22 +268,22 @@
     <value>调试</value>
   </data>
   <data name="ModificationType_NewWindow" xml:space="preserve">
-    <value>Custom Window</value>
+    <value>自定义窗口</value>
   </data>
   <data name="ModificationType_UserInterface" xml:space="preserve">
-    <value>UI Tweaks</value>
+    <value>UI 调整</value>
   </data>
   <data name="ModificationType_GameBehavior" xml:space="preserve">
-    <value>Gameplay Tweaks</value>
+    <value>游戏性调整</value>
   </data>
   <data name="ModificationType_Inventory" xml:space="preserve">
-    <value>Inventory</value>
+    <value>背包</value>
   </data>
   <data name="ModificationType_Map" xml:space="preserve">
-    <value>Map</value>
+    <value>地图</value>
   </data>
   <data name="ModificationType_NewOverlay" xml:space="preserve">
-    <value>Custom Overlay</value>
+    <value>自定义悬浮窗</value>
   </data>
   <data name="ModificationDescription_DisableTitleScreenMovie" xml:space="preserve">
     <value>阻止标题界面闲置一段时间后播放PV动画。</value>
@@ -631,10 +631,10 @@
 同步降级导致不可用的动作也会变淡。</value>
   </data>
   <data name="ModificationDescription_DotDurationOnActions" xml:space="preserve">
-    <value>Shows the remaining duration of your damage-over-time effects on their corresponding hotbar actions for the current target.</value>
+    <value>在对应热键栏技能上显示当前目标持续伤害效果的剩余时间。</value>
   </data>
   <data name="DoTHelper_LabelShowRemainingDotTimeAsRechargeTime" xml:space="preserve">
-    <value>Show numeric DoT countdown</value>
+    <value>显示持续伤害倒计时数字</value>
   </data>
   <data name="ModificationDescription_FasterScroll" xml:space="preserve">
     <value>提升所有滚动条的速度。</value>
@@ -885,7 +885,7 @@
     <value>无法施放动作渐隐</value>
   </data>
   <data name="ModificationDisplay_DotHelper" xml:space="preserve">
-    <value>DoT Helper</value>
+    <value>持续伤害助手</value>
   </data>
   <data name="ModificationDisplay_FasterScroll" xml:space="preserve">
     <value>快速滚动条</value>
@@ -1350,10 +1350,10 @@
       <value>角色设置额外尺寸</value>
     </data>
   <data name="BiggerListWindows_AdditionalHeight" xml:space="preserve">
-      <value>Additional Height</value>
+      <value>额外高度</value>
     </data>
   <data name="BiggerListWindows_ReopenRequired" xml:space="preserve">
-      <value>Changes to the shop height only take effect after reopening the shop window.</value>
+      <value>商店高度修改仅在重新打开商店窗口后生效。</value>
     </data>
   <data name="MSQProgressBar_DisplayName" xml:space="preserve">
       <value>主线任务进度百分比</value>
@@ -1602,10 +1602,10 @@
     <value>已禁用</value>
   </data>
   <data name="ModificationBrowser_TabErrored" xml:space="preserve">
-    <value>Errored</value>
+    <value>错误</value>
   </data>
   <data name="ModificationBrowser_TabUnseen" xml:space="preserve">
-    <value>Unseen</value>
+    <value>未发现</value>
   </data>
   <data name="ModificationBrowser_CategoryWindow" xml:space="preserve">
     <value>窗口</value>
@@ -1629,19 +1629,19 @@
     <value>保持搜索内容</value>
   </data>
   <data name="ModificationBrowser_Modifications" xml:space="preserve">
-    <value>Modifications</value>
+    <value>修改项</value>
   </data>
   <data name="ModificationBrowser_FilterTitle" xml:space="preserve">
-    <value>Filter modifications</value>
+    <value>筛选修改项</value>
   </data>
   <data name="ModificationBrowser_FilterStatus" xml:space="preserve">
-    <value>Status</value>
+    <value>状态</value>
   </data>
   <data name="ModificationBrowser_FilterCategory" xml:space="preserve">
-    <value>Type</value>
+    <value>类型</value>
   </data>
   <data name="ModificationBrowser_ResetFilters" xml:space="preserve">
-    <value>Reset filters</value>
+    <value>重置筛选</value>
   </data>
   <data name="ModificationBrowser_NoResults" xml:space="preserve">
     <value>没有搜索结果</value>
@@ -1853,45 +1853,45 @@
     <value>在“绝境战”标签页中隐藏匹配条件、目的和指定练习阶段，以便为副本列表腾出空间。</value>
   </data>
   <data name="ModificationDisplay_AethernetTeleport" xml:space="preserve">
-    <value>Aethernet Teleport</value>
+    <value>以太网传送</value>
   </data>
   <data name="ModificationDescription_AethernetTeleport" xml:space="preserve">
-    <value>Teleports you to the main aetheryte when clicking on an aethernet from the game map.</value>
+    <value>从游戏地图点击以太网时，传送至主以太之光。</value>
   </data>
   <data name="ModificationDisplay_BetterRetainerList" xml:space="preserve">
-    <value>Better Retainer List</value>
+    <value>雇员列表优化</value>
   </data>
   <data name="ModificationDescription_BetterRetainerList" xml:space="preserve">
-    <value>Adds numeric hotkeys to retainer list for quick selection.</value>
+    <value>为雇员列表添加数字快捷键，方便快速选择。</value>
   </data>
   <data name="ModificationDisplay_BiggerListWindows" xml:space="preserve">
-    <value>Bigger List Windows</value>
+    <value>列表窗口放大</value>
   </data>
   <data name="ModificationDescription_BiggerListWindows" xml:space="preserve">
-    <value>Enlarges various windows with lists vertically.</value>
+    <value>纵向放大各类列表窗口。</value>
   </data>
   <data name="ModificationDisplay_DisableAethernetCentering" xml:space="preserve">
-    <value>Disable Aethernet Centering</value>
+    <value>禁用以太网传送居中</value>
   </data>
   <data name="ModificationDescription_DisableAethernetCentering" xml:space="preserve">
-    <value>Prevents the map from opening centered on the player when using aethernets.</value>
+    <value>使用以太网传送时，阻止地图以玩家为中心打开。</value>
   </data>
   <data name="ModificationDisplay_MarketUndercut" xml:space="preserve">
-    <value>Market Undercut</value>
+    <value>市场压价</value>
   </data>
   <data name="ModificationDescription_MarketUndercut" xml:space="preserve">
-    <value>After viewing an items price history, sets the sell price of that item -1 when selling.</value>
+    <value>查看物品价格历史后，出售时自动将该物品售价设为最低价减 1。</value>
   </data>
   <data name="ModificationDisplay_ShowActiveSigns" xml:space="preserve">
-    <value>Show Active Signs</value>
+    <value>显示激活的标点</value>
   </data>
   <data name="ModificationDescription_ShowActiveSigns" xml:space="preserve">
-    <value>Adds a checkmark icon to the signs window to indicate if a sign is already active on someone.</value>
+    <value>为标点窗口添加勾选图标，用于显示该标点是否已标记到某人身上。</value>
   </data>
   <data name="AethernetTeleport_ChatTag" xml:space="preserve">
-    <value>[Teleport] </value>
+    <value>[传送] </value>
   </data>
   <data name="AethernetTeleport_ChatTeleportingTo" xml:space="preserve">
-    <value>Teleporting to </value>
+    <value>正在传送至 </value>
   </data>
 </root>
