@@ -9,6 +9,9 @@ using VanillaPlus.Enums;
 namespace VanillaPlus.Features.BetterUltimateRaidFinder;
 
 public class BetterUltimateRaidFinder : GameModification {
+    private const short BaseVisibleRowsCount = 6;
+    private const short AdjustedVisibleRowsCount = 8; // this is limited by AddonRaidFinder._entries array size
+
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_BetterUltimateRaidFinder,
         Description = Strings.ModificationDescription_BetterUltimateRaidFinder,
@@ -21,17 +24,34 @@ public class BetterUltimateRaidFinder : GameModification {
     private AddonController<AddonRaidFinder>? raidFinderController;
 
     private ushort additionalHeight;
+    private bool initialized;           // guard for cases where plugin/mod is enabled when addon is visible
+    private bool listExpanded;
 
     public override async Task OnEnableAsync() {
         unsafe {
             raidFinderController = new AddonController<AddonRaidFinder> {
                 AddonName = "RaidFinder",
+                OnPreSetup = PreSetupRaidFinder,
                 OnPreRefresh = RefreshRaidFinder,
                 OnFinalize = FinalizeRaidFinder,
             };
         }
+        initialized = false;
+        listExpanded = false;
 
         await raidFinderController.EnableAsync();
+    }
+
+    private unsafe void PreSetupRaidFinder(AddonRaidFinder* addon) {
+        var listComponent = addon->AtkUnitBase.GetComponentById<AtkComponentList>(46);
+        if (listComponent is null) return;
+
+        // calling SetVisibleRowCount after Setup is not enough, new renderer nodes would never be initialized
+        // below will create necessary amount of renderer nodes, and they will be later initialized in SetupRenderer during Setup
+        // renderer nodes need one extra element over visibleRowsCount to handle scrolling
+        listComponent->RebuildRendererNodes(AdjustedVisibleRowsCount + 1);
+        initialized = true;
+        listExpanded = false;
     }
 
     public override async Task OnDisableAsync() {
@@ -39,8 +59,8 @@ public class BetterUltimateRaidFinder : GameModification {
         raidFinderController = null;
     }
 
-    // Note: This might backfire if there's a way to trigger multiple refreshes on the same tab...
     private unsafe void RefreshRaidFinder(AddonRaidFinder* addon) {
+        if (!initialized) return;
         if (addon->SelectedTab is 3) {
             TogglePartVisibility(addon, false);
             ResizeList(addon, true);
@@ -52,6 +72,7 @@ public class BetterUltimateRaidFinder : GameModification {
     }
 
     private unsafe void FinalizeRaidFinder(AddonRaidFinder* addon) {
+        if (!initialized) return;
         if (addon->SelectedTab is 3) {
             TogglePartVisibility(addon, false);
             ResizeList(addon, true);
@@ -60,6 +81,8 @@ public class BetterUltimateRaidFinder : GameModification {
             TogglePartVisibility(addon, true);
             ResizeList(addon, false);
         }
+        initialized = false;
+        listExpanded = false;
     }
 
     private unsafe void ResizeList(AddonRaidFinder* addon, bool shouldIncreaseSize) {
@@ -72,18 +95,23 @@ public class BetterUltimateRaidFinder : GameModification {
         var listNode = listComponent->OwnerNode;
 
         if (shouldIncreaseSize) {
+            if (listExpanded) return;
+            listExpanded = true;
             var listBottom = listNode->AtkResNode.Bounds.Bottom;
             var disclaimerTop = dutyDisclaimerNode->AtkResNode.Bounds.Top;
 
             additionalHeight = (ushort) (disclaimerTop - listBottom - 8.0f);
 
-            listNode->AtkResNode.Size += new Vector2(0.0f, additionalHeight);
+            listComponent->SetSize(listNode->AtkResNode.Width, (ushort)(listNode->AtkResNode.Height + additionalHeight));
+            listComponent->SetVisibleRowCount(AdjustedVisibleRowsCount);
         }
         else {
-            listNode->AtkResNode.Size -= new Vector2(0.0f, additionalHeight);
-        }
+            if (!listExpanded) return;
+            listExpanded = false;
 
-        addon->AtkUnitBase.RefreshSize();
+            listComponent->SetSize(listNode->AtkResNode.Width, (ushort)(listNode->AtkResNode.Height - additionalHeight));
+            listComponent->SetVisibleRowCount(BaseVisibleRowsCount);
+        }
     }
 
     private static unsafe void TogglePartVisibility(AddonRaidFinder* addon, bool isVisible) {
