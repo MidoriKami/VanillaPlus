@@ -16,6 +16,7 @@ public class BetterUltimateRaidFinder : GameModification {
         Type = ModificationType.UserInterface,
         Authors = ["anomek"],
         Tags = ["Duty Finder"],
+        DisabledReason = "MidoriKami broke it, but is too busy to fix it at the moment. Will return soon.",
     };
 
     private AddonController<AddonRaidFinder>? raidFinderController;
