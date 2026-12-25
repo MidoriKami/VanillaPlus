@@ -3,7 +3,6 @@ using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.System.Input;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Core.Enums;
 using KamiToolKit.Services.Timelines;
 using KamiToolKit.UI.Overlays.UiOverlay;
 using KamiToolKit.UI.Nodes;
@@ -12,7 +11,6 @@ namespace VanillaPlus.Features.BetterCursor;
 
 public unsafe class CursorImageNode : OverlayNode {
 
-    public override OverlayLayer OverlayLayer => OverlayLayer.Foreground;
     public override bool HideWithNativeUi => false;
 
     public required BetterCursorConfig Config { get; set; }

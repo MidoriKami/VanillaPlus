@@ -5,7 +5,6 @@ using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Core.Enums;
 using KamiToolKit.Services.Timelines;
 using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Overlays.UiOverlay;
@@ -16,7 +15,7 @@ namespace VanillaPlus.Features.CurrencyWarning;
 public record WarningInfo(uint IconId, string Name, long Count, bool IsHigh, int Limit);
 
 public unsafe class CurrencyWarningOverlayNode : OverlayNode {
-    public override OverlayLayer OverlayLayer => OverlayLayer.BehindUserInterface;
+
     private readonly IconImageNode iconNode;
 
     public required CurrencyWarningConfig Config {

@@ -3,7 +3,6 @@ using System.Numerics;
 using System.Threading.Tasks;
 using Dalamud.Plugin.Services;
 using KamiToolKit.Controls.Builders;
-using KamiToolKit.UI.Overlays.UiOverlay;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 
@@ -18,25 +17,18 @@ public class BetterCursor : GameModification {
         Type = ModificationType.UserInterface,
     };
 
-    private OverlayController? overlayController;
     private BetterCursorConfig? config;
+    private CursorImageNode? overlayNode;
 
     public override async Task OnEnableAsync() {
         config = await BetterCursorConfig.Load();
 
-        overlayController = new OverlayController();
-        await overlayController.EnableAsync();
-
-        await IFramework.Get().Run(() => {
-            overlayController.AddNode(new CursorImageNode {
-                Config = config,
-            });
-        });
+        await INativeOverlayProvider.Get().AddNodeAsync(() => overlayNode = new CursorImageNode { Config = config }, 12);
     }
 
     public override async Task OnDisableAsync() {
-        await overlayController.DisposeAsyncSafe();
-        overlayController = null;
+        await INativeOverlayProvider.Get().DisposeNodeAsync(overlayNode, 12);
+        overlayNode = null;
 
         config = null;
     }

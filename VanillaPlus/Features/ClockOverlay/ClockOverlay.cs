@@ -6,7 +6,6 @@ using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Controls.Builders;
 using KamiToolKit.UI;
-using KamiToolKit.UI.Overlays.UiOverlay;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 
@@ -22,30 +21,25 @@ public class ClockOverlay : GameModification {
     };
 
     private ClockOverlayConfig? config;
-    private OverlayController? overlayController;
+    private ClockOverlayNode? overlayNode;
 
     public override async Task OnEnableAsync() {
         config = await ClockOverlayConfig.Load();
 
-        overlayController = new OverlayController();
-        await overlayController.EnableAsync();
-
-        await IFramework.Get().Run(() => {
-            overlayController.AddNode(new ClockOverlayNode {
-                Config = config,
-                Size = new Vector2(150.0f, 30.0f),
-                Position = config.Position,
-                OnMoveComplete = thisNode => {
-                    config.Position = thisNode.Position;
-                    config.Save();
-                },
-            });
-        });
+        await INativeOverlayProvider.Get().AddNodeAsync(() => overlayNode = new ClockOverlayNode {
+            Config = config,
+            Size = new Vector2(150.0f, 30.0f),
+            Position = config.Position,
+            OnMoveComplete = thisNode => {
+                config.Position = thisNode.Position;
+                config.Save();
+            },
+        }, 4);
     }
 
     public override async Task OnDisableAsync() {
-        await overlayController.DisposeAsyncSafe();
-        overlayController = null;
+        await INativeOverlayProvider.Get().DisposeNodeAsync(overlayNode, 4);
+        overlayNode = null;
 
         config = null;
     }

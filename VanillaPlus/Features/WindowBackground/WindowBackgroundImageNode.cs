@@ -1,15 +1,12 @@
 using System.Numerics;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Core.Enums;
 using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Overlays.UiOverlay;
 
 namespace VanillaPlus.Features.WindowBackground;
 
 public unsafe class WindowBackgroundImageNode : OverlayNode {
-
-    public override OverlayLayer OverlayLayer => OverlayLayer.Background;
 
     public required WindowBackgroundSetting Settings { get; init; }
 

@@ -1,14 +1,12 @@
 using System;
 using FFXIVClientStructs.FFXIV.Client.System.Framework;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Core.Enums;
 using KamiToolKit.UI.Overlays.UiOverlay;
 using KamiToolKit.UI.Nodes;
 
 namespace VanillaPlus.Features.ClockOverlay;
 
 public class ClockOverlayNode : OverlayNode {
-    public override OverlayLayer OverlayLayer => OverlayLayer.BehindUserInterface;
 
     private readonly TextNode timeNode;
     public required ClockOverlayConfig Config { get; init; }

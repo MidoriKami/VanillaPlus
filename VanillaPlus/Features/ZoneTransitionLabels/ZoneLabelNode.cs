@@ -2,7 +2,6 @@ using System.Numerics;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game.Character;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Core.Enums;
 using KamiToolKit.UI;
 using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Overlays.UiOverlay;
@@ -11,8 +10,6 @@ using VanillaPlus.Utilities;
 namespace VanillaPlus.Features.ZoneTransitionLabels;
 
 public class ZoneLabelNode : OverlayNode {
-
-    public override OverlayLayer OverlayLayer => OverlayLayer.Background;
 
     private readonly BackgroundTextNode labelNode;
     private readonly ImGuiImageNode imageNode;

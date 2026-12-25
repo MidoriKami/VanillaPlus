@@ -17,7 +17,6 @@ using KamiToolKit.Services.Controllers;
 using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Nodes.Components;
 using KamiToolKit.UI.Nodes.Layout;
-using KamiToolKit.UI.Overlays.UiOverlay;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 
@@ -36,7 +35,6 @@ public class WindowBackground : GameModification {
     private WindowBackgroundConfig? config;
 
     private DynamicAddonController? dynamicAddonController;
-    private OverlayController? overlayController;
     private List<WindowBackgroundImageNode>? backgroundImageNodes;
 
     private ListNode<WindowBackgroundSetting, WindowBackgroundSettingListItemNode>? configListNode;
@@ -53,9 +51,6 @@ public class WindowBackground : GameModification {
 
         config = await WindowBackgroundConfig.Load();
 
-        overlayController = new OverlayController();
-        await overlayController.EnableAsync();
-
         unsafe {
             dynamicAddonController = new DynamicAddonController {
                 AddonNames = [
@@ -71,11 +66,14 @@ public class WindowBackground : GameModification {
     }
 
     public override async Task OnDisableAsync() {
-        await overlayController.DisposeAsyncSafe();
-        overlayController = null;
-
         await dynamicAddonController.DisposeAsyncSafe();
         dynamicAddonController = null;
+
+        foreach (var node in backgroundImageNodes ?? []) {
+            await INativeOverlayProvider.Get().DisposeNodeAsync(node, 2);
+        }
+        backgroundImageNodes?.Clear();
+        backgroundImageNodes = null;
 
         config = null;
     }
@@ -247,7 +245,6 @@ public class WindowBackground : GameModification {
     private unsafe void AttachNode(AtkUnitBase* addon) {
         if (config is null) return;
         if (backgroundImageNodes is null) return;
-        if (overlayController is null) return;
 
         var newNode = new WindowBackgroundImageNode {
             Position = -new Vector2(15.0f, 15.0f),
@@ -262,7 +259,7 @@ public class WindowBackground : GameModification {
         }
         else {
             newNode.IsOverlayNode = true;
-            overlayController.AddNode(newNode);
+            INativeOverlayProvider.Get().AddNode(newNode, 2);
         }
 
         backgroundImageNodes.Add(newNode);
@@ -283,11 +280,10 @@ public class WindowBackground : GameModification {
 
     private unsafe void DetachNode(AtkUnitBase* addon) {
         if (backgroundImageNodes is null) return;
-        if (overlayController is null) return;
 
         foreach (var node in backgroundImageNodes.Where(node => node.Settings.AddonName == addon->NameString)) {
             if (node.IsOverlayNode) {
-                overlayController.RemoveNode(node);
+                INativeOverlayProvider.Get().RemoveNode(node, 2);
             }
 
             node.Dispose();

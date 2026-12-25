@@ -11,7 +11,6 @@ using KamiToolKit.Data.ListItemNodes;
 using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Nodes.Components;
 using KamiToolKit.UI.Nodes.Layout;
-using KamiToolKit.UI.Overlays.UiOverlay;
 using Lumina.Excel.Sheets;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
@@ -29,7 +28,6 @@ public class CurrencyOverlay : GameModification {
 
     private CurrencyOverlayConfig? config;
 
-    private OverlayController? overlayController;
     private List<CurrencyOverlayNode>? currencyNodes;
 
     // Controls
@@ -58,21 +56,24 @@ public class CurrencyOverlay : GameModification {
 
         currencyNodes = [];
 
-        overlayController = new OverlayController();
-        await overlayController.EnableAsync();
+        foreach (var currencySetting in config.Currencies) {
 
-        await IFramework.Get().Run(() => {
-            foreach (var currencySetting in config.Currencies) {
+            // Each overlay gets added one frame after another, this might make the feature take a long time to initialize
+            // if the user has a lot of currencies added. Might consider doing them all at once if people complain.
+            await INativeOverlayProvider.Get().AddNodeAsync(() => {
                 var newCurrencyNode = BuildCurrencyNode(currencySetting);
                 currencyNodes.Add(newCurrencyNode);
-                overlayController.AddNode(newCurrencyNode);
-            }
-        });
+                return newCurrencyNode;
+            }, 4);
+        }
     }
 
     public override async Task OnDisableAsync() {
-        await overlayController.DisposeAsyncSafe();
-        overlayController = null;
+        foreach (var currencyNode in currencyNodes ?? []) {
+            await INativeOverlayProvider.Get().DisposeNodeAsync(currencyNode, 4);
+        }
+        currencyNodes?.Clear();
+        currencyNodes = null;
 
         config = null;
     }
@@ -226,7 +227,6 @@ public class CurrencyOverlay : GameModification {
         try {
             if (config is null) return;
             if (currencyNodes is null) return;
-            if (overlayController is null) return;
 
             var searchResult = await CurrencySearchAddon.ShowAsync(CancellationToken);
             if (searchResult is null) return;
@@ -249,7 +249,7 @@ public class CurrencyOverlay : GameModification {
                     config.Currencies.Add(newCurrencyOption);
                     var newCurrencyNode = BuildCurrencyNode(newCurrencyOption);
                     currencyNodes.Add(newCurrencyNode);
-                    overlayController.AddNode(newCurrencyNode);
+                    INativeOverlayProvider.Get().AddNode(newCurrencyNode, 13);
                 }
 
                 config.Save();
@@ -268,7 +268,8 @@ public class CurrencyOverlay : GameModification {
         var targetNode = currencyNodes?.FirstOrDefault(node => node.Currency == selectedConfig);
         if (targetNode is not null) {
             targetNode.DisableEditMode(NodeEditMode.Move | NodeEditMode.Resize);
-            overlayController?.RemoveNode(targetNode);
+            INativeOverlayProvider.Get().RemoveNode(targetNode, 13);
+            targetNode.Dispose();
             currencyNodes?.Remove(targetNode);
         }
 
