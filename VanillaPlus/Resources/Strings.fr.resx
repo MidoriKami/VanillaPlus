@@ -1850,7 +1850,7 @@ Vous devez maintenir la touche Maj enfoncée tout en cliquant avec le bouton dro
     <value>Better Ultimate Raid Finder</value>
   </data>
   <data name="ModificationDescription_BetterUltimateRaidFinder" xml:space="preserve">
-    <value>Hides the matching requirements, purpose, and practice phase selections in the Ultimate Raids tab to make room for the duty list.</value>
+    <value>Restructures the Raid Finder to show more duties at once.</value>
   </data>
   <data name="ModificationDisplay_AethernetTeleport" xml:space="preserve">
     <value>Téléportation Éthérite</value>
