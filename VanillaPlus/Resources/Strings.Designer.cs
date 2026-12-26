@@ -2725,7 +2725,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///     Looks up a localized string similar to Hides the matching requirements, purpose, and practice phase selections in the Ultimate Raids tab to make room for the duty list..
+        ///     Looks up a localized string similar to Restructures the Raid Finder to show more duties at once..
         /// </summary>
         internal static string ModificationDescription_BetterUltimateRaidFinder {
             get {
