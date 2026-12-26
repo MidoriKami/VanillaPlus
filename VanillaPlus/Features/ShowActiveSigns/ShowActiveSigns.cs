@@ -13,6 +13,7 @@ public class ShowActiveSigns : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_ShowActiveSigns,
         Description = Strings.ModificationDescription_ShowActiveSigns,
+        ImageName = "ActiveSigns.png",
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami"],
     };

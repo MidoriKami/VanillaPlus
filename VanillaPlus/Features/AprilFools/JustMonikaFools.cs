@@ -15,21 +15,13 @@ namespace VanillaPlus.Features.AprilFools;
 /// </summary>
 public class JustMonikaFools : FoolsModule {
     private class MonikaAddon : NativeAddon {
-        private readonly string? imagePath;
-
-        public MonikaAddon(string? imagePath) {
-            this.imagePath = imagePath;
-        }
-
         protected override unsafe void OnSetup(AtkUnitBase* addon, Span<AtkValue> atkValueSpan) {
             base.OnSetup(addon, atkValueSpan);
-
-            if (imagePath is null) return;
 
             new ImGuiImageNode {
                 Position = ContentStartPosition,
                 Size = ContentSize,
-                TexturePath = imagePath,
+                TexturePath = Assets.GetAssetPath("justmonika.png"),
                 FitTexture = true,
             }.AttachNode(this);
         }
@@ -40,23 +32,16 @@ public class JustMonikaFools : FoolsModule {
     public override bool IsEnabledByConfig
         => Config.JustMonika;
 
-    protected override async Task OnEnable() {
-        string? imagePath;
-        try {
-            imagePath = await RemoteImageAssetManager.GetRuntimeImagePathAsync(nameof(AprilFools), "justmonika.png");
-        }
-        catch (Exception exception) {
-            IPluginLog.Get().Warning(exception, "Unable to prepare the Just Monika image.");
-            imagePath = null;
-        }
-
-        monikaAddon = new MonikaAddon(imagePath) {
+    protected override Task OnEnable() {
+        monikaAddon = new MonikaAddon {
             InternalName = "JustMonika",
             Title = "Just Monika",
             Size = new Vector2(650.0f, 350.0f),
         };
 
         IClientState.Get().TerritoryChanged += OnTerritoryChanged;
+
+        return Task.CompletedTask;
     }
 
     protected override async Task OnDisable() {

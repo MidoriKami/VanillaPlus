@@ -19,6 +19,7 @@ public class FauxHollowsHelper : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_FauxHollowsHelper,
         Description = Strings.ModificationDescription_FauxHollowsHelper,
+        ImageName = "FauxHollowsHelper.png",
         Authors = ["daemitus", "MidoriKami", "Glorou", "JoshuaEN", "MapleRecall"],
         Type = ModificationType.UserInterface,
         Tags = [

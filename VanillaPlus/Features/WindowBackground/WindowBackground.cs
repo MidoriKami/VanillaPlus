@@ -26,6 +26,7 @@ public class WindowBackground : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_WindowBackground,
         Description = Strings.ModificationDescription_WindowBackground,
+        ImageName = "WindowBackgrounds.png",
         Authors = ["MidoriKami"],
         Type = ModificationType.UserInterface,
         CompatibilityModule = new SimpleTweaksCompatibilityModule("UiAdjustments@DutyListBackground"),

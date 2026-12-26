@@ -15,6 +15,7 @@ public class FateListWindow : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_FateListWindow,
         Description = Strings.ModificationDescription_FateListWindow,
+        ImageName = "FateListWindow.png",
         Type = ModificationType.NewWindow,
         Authors = ["MidoriKami"],
     };

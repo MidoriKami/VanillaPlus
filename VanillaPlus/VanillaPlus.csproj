@@ -23,6 +23,10 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <Content Include="Assets\**\*.png" CopyToOutputDirectory="Always"/>
+    </ItemGroup>
+
+    <ItemGroup>
       <EmbeddedResource Update="Resources\Strings.resx">
         <Generator>ResXFileCodeGenerator</Generator>
         <LastGenOutput>Strings.Designer.cs</LastGenOutput>

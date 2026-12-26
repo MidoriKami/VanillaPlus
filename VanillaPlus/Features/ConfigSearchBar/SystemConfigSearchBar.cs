@@ -16,6 +16,7 @@ public class SystemConfigSearchBar : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_SystemConfigSearchBar,
         Description = Strings.ModificationDescription_SystemConfigSearchBar,
+        ImageName = "SystemConfigSearchBar.png",
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami"],
     };

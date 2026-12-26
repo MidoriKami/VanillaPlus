@@ -12,6 +12,7 @@ public class FadeLootButton : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_FadeLootButton,
         Description = Strings.ModificationDescription_FadeLootButton,
+        ImageName = "FadeLootButton.png",
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami"],
     };

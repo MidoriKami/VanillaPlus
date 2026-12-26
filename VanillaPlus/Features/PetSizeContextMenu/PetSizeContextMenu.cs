@@ -12,6 +12,7 @@ public class PetSizeContextMenu : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_PetSizeContextMenu,
         Description = Strings.ModificationDescription_PetSizeContextMenu,
+        ImageName = "PetSizeContextMenu.png",
         Authors = ["MidoriKami"],
         Type = ModificationType.GameBehavior,
     };

@@ -19,6 +19,7 @@ public class LocationDisplay : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_LocationDisplay,
         Description = Strings.ModificationDescription_LocationDisplay,
+        ImageName = "LocationDisplay.png",
         Authors = ["MidoriKami"],
         Type = ModificationType.UserInterface,
         CompatibilityModule = new PluginCompatibilityModule("WhereAmIAgain"),

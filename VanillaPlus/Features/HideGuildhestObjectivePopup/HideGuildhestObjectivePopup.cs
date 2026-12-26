@@ -12,6 +12,7 @@ public class HideGuildhestObjectivePopup : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_HideGuildhestObjectivePopup,
         Description = Strings.ModificationDescription_HideGuildhestObjectivePopup,
+        ImageName = "HideGuildhestObjective.png",
         Authors = ["MidoriKami"],
         Type = ModificationType.GameBehavior,
         CompatibilityModule = new SimpleTweaksCompatibilityModule("UiAdjustments@HideGuildhestObjectivePopup"),

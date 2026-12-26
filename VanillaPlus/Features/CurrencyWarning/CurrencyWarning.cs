@@ -24,6 +24,7 @@ public class CurrencyWarning : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.CurrencyWarning_DisplayName,
         Description = Strings.CurrencyWarning_Description,
+        ImageName = "CurrencyWarning.png",
         Type = ModificationType.NewOverlay,
         Authors = ["Zeffuro"],
     };

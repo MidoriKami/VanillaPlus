@@ -12,6 +12,7 @@ public class BetterCursor : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_BetterCursor,
         Description = Strings.ModificationDescription_BetterCursor,
+        ImageName = "BetterCursor.png",
         Authors = ["MidoriKami"],
         Type = ModificationType.UserInterface,
     };

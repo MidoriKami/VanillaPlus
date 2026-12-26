@@ -15,6 +15,7 @@ public class BetterSelectString : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_BetterSelectString,
         Description = Strings.ModificationDescription_BetterSelectString,
+        ImageName = "BetterSelectString.png",
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami"],
     };

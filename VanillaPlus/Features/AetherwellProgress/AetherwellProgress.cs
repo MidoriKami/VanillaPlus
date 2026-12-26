@@ -18,6 +18,7 @@ public class AetherwellProgress : GameModification {
         Description = Strings.ModificationDescription_AetherwellProgress,
         Type = ModificationType.UserInterface,
         Authors = ["salanth357"],
+        ImageName = "AetherwellProgress.png",
     };
 
     private readonly Vector2 baseUv = new(0.0f, 276.0f);

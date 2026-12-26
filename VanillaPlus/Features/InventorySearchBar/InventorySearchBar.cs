@@ -22,6 +22,7 @@ public class InventorySearchBar : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_InventorySearchBar,
         Description = Strings.ModificationDescription_InventorySearchBar,
+        ImageName = "InventorySearchBar.png",
         Type = ModificationType.Inventory,
         Authors = ["MidoriKami"],
         CompatibilityModule = new PluginCompatibilityModule("InventorySearchBar"),

@@ -15,6 +15,7 @@ public class RecentlyLootedWindow : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_RecentlyLootedWindow,
         Description = Strings.ModificationDescription_RecentlyLootedWindow,
+        ImageName = "RecentlyLootedWindow.png",
         Type = ModificationType.NewWindow,
         Authors = ["MidoriKami"],
     };

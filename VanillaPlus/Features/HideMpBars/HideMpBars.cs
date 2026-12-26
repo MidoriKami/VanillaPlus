@@ -15,6 +15,7 @@ public class HideMpBars : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_HideMpBars,
         Description = Strings.ModificationDescription_HideMpBars,
+        ImageName = "HideMpBars.png",
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami"],
         Tags = ["Party List"],

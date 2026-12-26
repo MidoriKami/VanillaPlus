@@ -12,6 +12,7 @@ public class ShowEnemies : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_ShowEnemies,
         Description = Strings.ModificationDescription_ShowEnemies,
+        ImageName = "ShowEnemies.png",
         Type = ModificationType.Map,
         Authors = ["MidoriKami"],
         CompatibilityModule = new QuestAwayCompatabilityModule(),

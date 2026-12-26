@@ -20,6 +20,7 @@ public class FadeUnavailableActions : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_FadeUnavailableActions,
         Description = Strings.ModificationDescription_FadeUnavailableActions,
+        ImageName = "FadeUnavailableActions.png",
         Authors = ["MidoriKami"],
         Type = ModificationType.UserInterface,
         CompatibilityModule = new SimpleTweaksCompatibilityModule("UiAdjustments@FadeUnavailableActions", "1.14.0.2"),

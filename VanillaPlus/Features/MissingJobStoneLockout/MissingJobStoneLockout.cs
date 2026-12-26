@@ -19,6 +19,7 @@ public class MissingJobStoneLockout : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_MissingJobStoneLockout,
         Description = Strings.ModificationDescription_MissingJobStoneLockout,
+        ImageName = "MissingJobStone.png",
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami", "KazWolfe"],
         Tags = ["Duty Finder"],

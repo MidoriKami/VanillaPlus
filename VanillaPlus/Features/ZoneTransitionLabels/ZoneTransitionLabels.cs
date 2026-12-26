@@ -10,6 +10,7 @@ public class ZoneTransitionLabels : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_ZoneTransitionLabels,
         Description = Strings.ModificationDescription_ZoneTransitionLabels,
+        ImageName = "ZoneTransitionLabels/ZoneTransitionLabels.png",
         Type = ModificationType.NewOverlay,
         Authors = ["Abyeon"],
     };
