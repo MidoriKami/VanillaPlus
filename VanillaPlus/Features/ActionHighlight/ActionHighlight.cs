@@ -23,7 +23,6 @@ public class ActionHighlight : GameModification {
         Type = ModificationType.UserInterface,
         Authors = ["attickdoor", "Zeffuro"],
         CompatibilityModule = new PluginCompatibilityModule("AbilityAnts"),
-        ImageName = "ActionHighlight.png",
         IsExperimental = true,
     };
 

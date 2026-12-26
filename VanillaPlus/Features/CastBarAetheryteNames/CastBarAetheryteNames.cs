@@ -16,7 +16,6 @@ public class CastBarAetheryteNames : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_CastBarAetheryteNames,
         Description = Strings.ModificationDescription_CastBarAetheryteNames,
-        ImageName = "CastBarAetheryteNames.png",
         Authors = ["Haselnussbomber"],
         Type = ModificationType.GameBehavior,
         CompatibilityModule = new HaselTweaksCompatibilityModule("CastBarAetheryteNames"),

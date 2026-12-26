@@ -15,7 +15,6 @@ public class ClockOverlay : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ClockOverlay_Title,
         Description = Strings.ClockOverlay_Description,
-        ImageName = "ClockOverlay.png",
         Type = ModificationType.NewOverlay,
         Authors = ["Zeffuro"],
     };

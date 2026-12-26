@@ -20,7 +20,6 @@ public class MiniCactpotHelper : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_MiniCactpotHelper,
         Description = Strings.ModificationDescription_MiniCactpotHelper,
-        ImageName = "MiniCactpotHelper.png",
         Authors = ["MidoriKami"],
         Type = ModificationType.UserInterface,
         CompatibilityModule = new PluginCompatibilityModule("MiniCactpotSolver"),

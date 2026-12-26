@@ -12,7 +12,6 @@ public class ShowTreasureChests : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_ShowTreasureChests,
         Description = Strings.ModificationDescription_ShowTreasureChests,
-        ImageName = "ShowTreasureChests.png",
         Type = ModificationType.Map,
         Authors = ["MidoriKami"],
         CompatibilityModule = new QuestAwayCompatabilityModule(),

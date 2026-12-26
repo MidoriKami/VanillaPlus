@@ -1,4 +1,7 @@
+using System;
 using System.Numerics;
+using System.Threading;
+using System.Threading.Tasks;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game.Character;
 using FFXIVClientStructs.FFXIV.Component.GUI;
@@ -11,13 +14,20 @@ namespace VanillaPlus.Features.ZoneTransitionLabels;
 
 public class ZoneLabelNode : OverlayNode {
 
+    private readonly CancellationTokenSource cancellationSource;
+    private readonly CancellationToken cancellationToken;
     private readonly BackgroundTextNode labelNode;
     private readonly ImGuiImageNode imageNode;
-
     private readonly ZoneWatcher watcher;
+    private string? cityIconPath;
+    private string? overworldIconPath;
+    private string? housingIconPath;
+    private string? currentIconPath;
 
     public ZoneLabelNode(ZoneWatcher zoneWatcher) {
         watcher = zoneWatcher;
+        cancellationSource = new CancellationTokenSource();
+        cancellationToken = cancellationSource.Token;
 
         labelNode = new BackgroundTextNode {
             TextColor = ColorHelper.GetColor(1),
@@ -29,11 +39,22 @@ public class ZoneLabelNode : OverlayNode {
 
         imageNode = new ImGuiImageNode {
             Position = new Vector2(-30.0f, 0.0f),
-            TexturePath = Assets.GetAssetPath("ZoneTransitionLabels/OverworldIcon.png"),
             Size = new Vector2(20.0f, 20.0f),
             FitTexture = true,
+            IsVisible = false,
         };
         imageNode.AttachNode(this);
+
+        _ = PreloadIconPathsAsync();
+    }
+
+    protected override void Dispose(bool isNativeDestructor) {
+        if (IsDisposed) return;
+
+        cancellationSource.Cancel();
+        cancellationSource.Dispose();
+
+        base.Dispose(isNativeDestructor);
     }
 
     protected override void OnSizeChanged() {
@@ -104,15 +125,45 @@ public class ZoneLabelNode : OverlayNode {
 
             Size = new Vector2(labelNode.TextNode.GetTextDrawSize(false).X + Height * 2.0f, Height);
             Origin = Size / 2.0f;
+        }
 
-            imageNode.TexturePath = exit.TerritoryType.Value.TerritoryIntendedUse.RowId switch {
-                0 => Assets.GetAssetPath("ZoneTransitionLabels/CityIcon.png"),      // City
-                1 => Assets.GetAssetPath("ZoneTransitionLabels/OverworldIcon.png"), // Overworld
-                13 => Assets.GetAssetPath("ZoneTransitionLabels/HousingIcon.png"),  // Housing ward
-                _ => Assets.GetAssetPath("ZoneTransitionLabels/OverworldIcon.png"),  // Shouldn't occur, but just in case
-            };
+        var targetIconPath = exit.TerritoryType.Value.TerritoryIntendedUse.RowId switch {
+            0 => cityIconPath,      // City
+            1 => overworldIconPath, // Overworld
+            13 => housingIconPath,  // Housing ward
+            _ => overworldIconPath, // Shouldn't occur, but just in case
+        };
+
+        if (targetIconPath is null) {
+            currentIconPath = null;
+            imageNode.IsVisible = false;
+        }
+        else if (!string.Equals(currentIconPath, targetIconPath, StringComparison.Ordinal)) {
+            currentIconPath = targetIconPath;
+            imageNode.TexturePath = targetIconPath;
+            imageNode.IsVisible = true;
         }
 
         return true;
+    }
+
+    private async Task PreloadIconPathsAsync() {
+        try {
+            var cityPath = await RemoteImageAssetManager.GetRuntimeImagePathAsync(nameof(ZoneTransitionLabels), "CityIcon.png", cancellationToken);
+            var overworldPath = await RemoteImageAssetManager.GetRuntimeImagePathAsync(nameof(ZoneTransitionLabels), "OverworldIcon.png", cancellationToken);
+            var housingPath = await RemoteImageAssetManager.GetRuntimeImagePathAsync(nameof(ZoneTransitionLabels), "HousingIcon.png", cancellationToken);
+
+            await IFramework.Get().Run(() => {
+                if (IsDisposed || cancellationToken.IsCancellationRequested) return;
+                cityIconPath = cityPath;
+                overworldIconPath = overworldPath;
+                housingIconPath = housingPath;
+            }, cancellationToken);
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) {
+        }
+        catch (Exception exception) {
+            IPluginLog.Get().Warning(exception, "Unable to prepare the zone transition icons.");
+        }
     }
 }

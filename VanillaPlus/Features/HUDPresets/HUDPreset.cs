@@ -18,7 +18,6 @@ public class HUDPresets : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_HUDPresets,
         Description = Strings.ModificationDescription_HUDPresets,
-        ImageName = "HUDPresets.png",
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami"],
         IsExperimental = true,

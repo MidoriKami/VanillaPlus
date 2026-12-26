@@ -9,7 +9,6 @@ public class BiggerConfigWindows : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.BiggerConfigWindows_DisplayName,
         Description = Strings.BiggerConfigWindows_Description,
-        ImageName = "BiggerConfigWindows.png",
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami"],
     };

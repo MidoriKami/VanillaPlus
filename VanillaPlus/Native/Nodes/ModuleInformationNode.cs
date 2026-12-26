@@ -1,6 +1,5 @@
 using System;
 using System.Numerics;
-using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Core.Enums;
 using KamiToolKit.Core.Layout;
 using KamiToolKit.Core.Primitives;
@@ -34,16 +33,7 @@ internal sealed class ModuleInformationNode : ResNode, ILayoutFiller {
             warningNode = new ModuleWarningNode(Strings.ModuleInfo_ExperimentalLabel, Strings.Tooltip_ExperimentalFeature);
         }
 
-        detailNode = gameModification.ImageName is not null
-            ? new ImageDescriptionNode(loadedModification)
-            : new TextNode {
-                AlignmentType = AlignmentType.Center,
-                TextFlags = TextFlags.WordWrap | TextFlags.MultiLine,
-                FontSize = 14,
-                LineSpacing = 22,
-                FontType = FontType.Axis,
-                String = gameModification.Description,
-            };
+        detailNode = new ImageDescriptionNode(loadedModification);
         detailNode.AttachNode(this);
 
         warningNode?.AttachNode(this);

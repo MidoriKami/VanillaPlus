@@ -21,7 +21,6 @@ public class CurrencyOverlay : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_CurrencyOverlay,
         Description = Strings.ModificationDescription_CurrencyOverlay,
-        ImageName = "CurrencyOverlay.png",
         Type = ModificationType.NewOverlay,
         Authors = ["MidoriKami"],
     };

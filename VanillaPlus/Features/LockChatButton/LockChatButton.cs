@@ -15,7 +15,6 @@ public class LockChatButton : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_LockChatButton,
         Description = Strings.ModificationDescription_LockChatButton,
-        ImageName = "LockChatButton.png",
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami"],
     };

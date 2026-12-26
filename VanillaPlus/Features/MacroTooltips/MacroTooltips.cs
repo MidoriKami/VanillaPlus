@@ -17,7 +17,6 @@ public class MacroTooltips : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_MacroTooltips,
         Description = Strings.ModificationDescription_MacroTooltips,
-        ImageName = "MacroTooltips.png",
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami"],
     };

@@ -12,7 +12,6 @@ public class BetterUltimateRaidFinder : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_BetterUltimateRaidFinder,
         Description = Strings.ModificationDescription_BetterUltimateRaidFinder,
-        ImageName = "BetterUltimateRaidFinder.png",
         Type = ModificationType.UserInterface,
         Authors = ["anomek"],
         Tags = ["Duty Finder"],

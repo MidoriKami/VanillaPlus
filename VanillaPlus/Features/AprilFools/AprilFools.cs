@@ -14,7 +14,6 @@ public class AprilFools : GameModification {
         Type = ModificationType.Seasonal,
         Authors = ["Evil MidoriKami"],
         CompatibilityModule = new AprilFoolsCompatabilityModule(),
-        ImageName = "AprilFools.png",
         IsExperimental = true,
     };
 
