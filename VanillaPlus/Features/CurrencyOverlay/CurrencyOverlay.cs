@@ -249,7 +249,7 @@ public class CurrencyOverlay : GameModification {
                     config.Currencies.Add(newCurrencyOption);
                     var newCurrencyNode = BuildCurrencyNode(newCurrencyOption);
                     currencyNodes.Add(newCurrencyNode);
-                    INativeOverlayProvider.Get().AddNode(newCurrencyNode, 13);
+                    INativeOverlayProvider.Get().AddNode(newCurrencyNode, 4);
                 }
 
                 config.Save();
@@ -268,7 +268,7 @@ public class CurrencyOverlay : GameModification {
         var targetNode = currencyNodes?.FirstOrDefault(node => node.Currency == selectedConfig);
         if (targetNode is not null) {
             targetNode.DisableEditMode(NodeEditMode.Move | NodeEditMode.Resize);
-            INativeOverlayProvider.Get().RemoveNode(targetNode, 13);
+            INativeOverlayProvider.Get().RemoveNode(targetNode, 4);
             targetNode.Dispose();
             currencyNodes?.Remove(targetNode);
         }
