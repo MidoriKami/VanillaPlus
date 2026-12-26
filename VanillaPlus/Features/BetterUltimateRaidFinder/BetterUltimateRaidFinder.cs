@@ -1,5 +1,7 @@
 using System.Numerics;
 using System.Threading.Tasks;
+using Dalamud.Plugin.Services;
+using Dalamud.Utility.Signatures;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Services.Controllers;
@@ -16,18 +18,23 @@ public class BetterUltimateRaidFinder : GameModification {
         Type = ModificationType.UserInterface,
         Authors = ["anomek"],
         Tags = ["Duty Finder"],
-        DisabledReason = "MidoriKami broke it, but is too busy to fix it at the moment. Will return soon.",
     };
+
+    private unsafe delegate void RebuildRendererNodesDelegate(AtkComponentList* thisPtr, short newNodeCount, uint categoryNodeId, uint rendererNodeId);
+
+    [Signature("40 53 56 57 41 55 41 56 48 83 EC ?? 33 FF")]
+    private RebuildRendererNodesDelegate? rebuildRendererNodes;
 
     private AddonController<AddonRaidFinder>? raidFinderController;
 
-    private ushort additionalHeight;
-
     public override async Task OnEnableAsync() {
+        await IGameInteropProvider.Get().InitializeFromAttributesAsync(this);
+
         unsafe {
             raidFinderController = new AddonController<AddonRaidFinder> {
                 AddonName = "RaidFinder",
-                OnPreRefresh = RefreshRaidFinder,
+                OnPreSetup = SetupRaidFinder,
+                OnPostSetup = PostSetupRaidFinder,
                 OnFinalize = FinalizeRaidFinder,
             };
         }
@@ -38,74 +45,102 @@ public class BetterUltimateRaidFinder : GameModification {
     public override async Task OnDisableAsync() {
         await raidFinderController.DisposeAsyncSafe();
         raidFinderController = null;
+
+        rebuildRendererNodes = null;
     }
 
-    // Note: This might backfire if there's a way to trigger multiple refreshes on the same tab...
-    private unsafe void RefreshRaidFinder(AddonRaidFinder* addon) {
-        if (addon->SelectedTab is 3) {
-            TogglePartVisibility(addon, false);
-            ResizeList(addon, true);
-        }
-        else {
-            TogglePartVisibility(addon, true);
-            ResizeList(addon, false);
-        }
-    }
+    private unsafe void SetupRaidFinder(AddonRaidFinder* addon) {
+        var textBoxNode = addon->AtkUnitBase.GetNodeById<AtkResNode>(60);
+        if (textBoxNode is null) return;
 
-    private unsafe void FinalizeRaidFinder(AddonRaidFinder* addon) {
-        if (addon->SelectedTab is 3) {
-            TogglePartVisibility(addon, false);
-            ResizeList(addon, true);
-        }
-        else {
-            TogglePartVisibility(addon, true);
-            ResizeList(addon, false);
-        }
-    }
+        textBoxNode->Visible = false;
 
-    private unsafe void ResizeList(AddonRaidFinder* addon, bool shouldIncreaseSize) {
-        var dutyDisclaimerNode = addon->AtkUnitBase.GetNodeById<AtkComponentNode>(60);
-        if (dutyDisclaimerNode is null) return;
-
-        var listComponent = addon->AtkUnitBase.GetComponentById<AtkComponentList>(46);
-        if (listComponent is null) return;
-
-        var listNode = listComponent->OwnerNode;
-
-        if (shouldIncreaseSize) {
-            var listBottom = listNode->AtkResNode.Bounds.Bottom;
-            var disclaimerTop = dutyDisclaimerNode->AtkResNode.Bounds.Top;
-
-            additionalHeight = (ushort) (disclaimerTop - listBottom - 8.0f);
-
-            listNode->AtkResNode.Size += new Vector2(0.0f, additionalHeight);
-        }
-        else {
-            listNode->AtkResNode.Size -= new Vector2(0.0f, additionalHeight);
-        }
-
-        addon->AtkUnitBase.RefreshSize();
-    }
-
-    private static unsafe void TogglePartVisibility(AddonRaidFinder* addon, bool isVisible) {
         var nineGridNode = addon->AtkUnitBase.GetNodeById<AtkNineGridNode>(47);
         if (nineGridNode is not null) {
-            nineGridNode->AtkResNode.Visible = isVisible;
+            nineGridNode->AtkResNode.Position += new Vector2(0.0f, textBoxNode->Size.Y);
         }
 
         var matchingRequirementsSectionNode = addon->AtkUnitBase.GetNodeById<AtkResNode>(48);
         if (matchingRequirementsSectionNode is not null) {
-            matchingRequirementsSectionNode->Visible = isVisible;
+            matchingRequirementsSectionNode->Position += new Vector2(0.0f, textBoxNode->Size.Y);
         }
 
         var purposeSectionNode = addon->AtkUnitBase.GetNodeById<AtkResNode>(52);
         if (purposeSectionNode is not null) {
-            purposeSectionNode->Visible = isVisible;
+            purposeSectionNode->Position += new Vector2(0.0f, textBoxNode->Size.Y);
         }
 
         var practiceSectionNode = addon->AtkUnitBase.GetNodeById<AtkResNode>(56);
         if (practiceSectionNode is not null) {
-            practiceSectionNode->Visible = isVisible;
+            practiceSectionNode->Position += new Vector2(0.0f, textBoxNode->Size.Y);
+        }
+
+        var listComponent = addon->AtkUnitBase.GetComponentById<AtkComponentList>(46);
+        if (listComponent is not null) {
+
+            ResizeRenderNodeLists(listComponent, (ushort)(listComponent->OwnerNode->AtkResNode.Height + textBoxNode->Size.Y));
+        }
+    }
+
+    private unsafe void PostSetupRaidFinder(AddonRaidFinder* addon) {
+        var textBoxNode = addon->AtkUnitBase.GetNodeById<AtkResNode>(60);
+        if (textBoxNode is null) return;
+
+        var listComponent = addon->AtkUnitBase.GetComponentById<AtkComponentList>(46);
+        if (listComponent is not null) {
+
+            var ownerNodeSize = listComponent->OwnerNode->AtkResNode.Size;
+            listComponent->SetSize((ushort)ownerNodeSize.X, (ushort)(ownerNodeSize.Y + textBoxNode->Size.Y));
+        }
+    }
+
+    private unsafe void FinalizeRaidFinder(AddonRaidFinder* addon) {
+        var textBoxNode = addon->AtkUnitBase.GetNodeById<AtkResNode>(60);
+        if (textBoxNode is null) return;
+
+        textBoxNode->Visible = true;
+
+        var nineGridNode = addon->AtkUnitBase.GetNodeById<AtkNineGridNode>(47);
+        if (nineGridNode is not null) {
+            nineGridNode->AtkResNode.Position -= new Vector2(0.0f, textBoxNode->Size.Y);
+        }
+
+        var matchingRequirementsSectionNode = addon->AtkUnitBase.GetNodeById<AtkResNode>(48);
+        if (matchingRequirementsSectionNode is not null) {
+            matchingRequirementsSectionNode->Position -= new Vector2(0.0f, textBoxNode->Size.Y);
+        }
+
+        var purposeSectionNode = addon->AtkUnitBase.GetNodeById<AtkResNode>(52);
+        if (purposeSectionNode is not null) {
+            purposeSectionNode->Position -= new Vector2(0.0f, textBoxNode->Size.Y);
+        }
+
+        var practiceSectionNode = addon->AtkUnitBase.GetNodeById<AtkResNode>(56);
+        if (practiceSectionNode is not null) {
+            practiceSectionNode->Position -= new Vector2(0.0f, textBoxNode->Size.Y);
+        }
+
+        var listComponent = addon->AtkUnitBase.GetComponentById<AtkComponentList>(46);
+        if (listComponent is not null) {
+
+            var ownerNodeSize = listComponent->OwnerNode->AtkResNode.Size;
+            listComponent->SetSize((ushort)ownerNodeSize.X, (ushort)(ownerNodeSize.Y - textBoxNode->Size.Y));
+        }
+    }
+
+    private unsafe void ResizeRenderNodeLists(AtkComponentList* list, ushort targetHeight) {
+        for (var index = 0; index < list->NumCategoryRenderers; ++index) {
+            var category = list->CategoryItemRendererList[index];
+            var renderer = category.AtkComponentListItemRenderer;
+            if (renderer is null) continue;
+
+            var rendererHeight = renderer->OwnerNode->AtkResNode.Height;
+            if (rendererHeight is 0) continue;
+
+            var requiredCapacity = targetHeight / rendererHeight + 2;
+            if (category.NodeCount >= requiredCapacity) continue;
+
+            rebuildRendererNodes?.Invoke(list, (short)requiredCapacity, 0, 0);
         }
     }
 }
