@@ -50,12 +50,11 @@ internal sealed class ImageDescriptionNode : ResNode {
 
         previousImageButton = CreateGalleryButton(-90.0f, () => ChangeSelectedImage(-1));
         previousImageButton.AttachNode(imageContainerNode);
+        previousImageButton.IsVisible = imagePaths.Count > 1;
 
         nextImageButton = CreateGalleryButton(90.0f, () => ChangeSelectedImage(1));
         nextImageButton.AttachNode(imageContainerNode);
-
-        previousImageButton.IsEnabled = imagePaths.Count > 1;
-        nextImageButton.IsEnabled = imagePaths.Count > 1;
+        nextImageButton.IsVisible = imagePaths.Count > 1;
 
         description.String = modification.Modification.ModificationInfo.Description;
 
@@ -79,7 +78,7 @@ internal sealed class ImageDescriptionNode : ResNode {
         imageContainerNode.Size = imageAreaSize;
         imageContainerNode.Position = new Vector2(16.0f, 16.0f);
 
-        var viewportInset = previousImageButton.Size.X + 8.0f;
+        var viewportInset = previousImageButton.IsVisible ? previousImageButton.Size.X + 8.0f : 0.0f;
         var imageViewportPosition = new Vector2(viewportInset, 0.0f);
         var imageViewportSize = new Vector2(Math.Max(0.0f, imageAreaSize.X - viewportInset * 2.0f), imageAreaSize.Y);
 
