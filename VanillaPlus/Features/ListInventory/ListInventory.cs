@@ -15,7 +15,6 @@ public class ListInventory : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_ListInventory,
         Description = Strings.ModificationDescription_ListInventory,
-        ImageName = "ListInventory.png",
         Type = ModificationType.NewWindow,
         Authors = ["MidoriKami"],
     };

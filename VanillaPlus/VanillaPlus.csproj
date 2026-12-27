@@ -24,6 +24,12 @@
 
     <ItemGroup>
         <Content Include="Assets\**\*.png" CopyToOutputDirectory="Always"/>
+        <Content Include="Features\**\Images\*.png"
+                 TargetPath="Assets\%(RelativeDir)%(Filename)%(Extension)"
+                 CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="Features\**\Icons\*.png"
+                 TargetPath="Assets\%(RelativeDir)%(Filename)%(Extension)"
+                 CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
 
     <ItemGroup>
@@ -40,5 +46,10 @@
         <AutoGen>True</AutoGen>
         <DependentUpon>Strings.resx</DependentUpon>
       </Compile>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Features\BetterQuestMapLink\images\" />
+      <Folder Include="Features\BetterRetainerList\images\" />
     </ItemGroup>
 </Project>

@@ -15,7 +15,6 @@ public class DutyPortalNameplateOffset : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_DutyPortalNameplateOffset,
         Description = Strings.ModificationDescription_DutyPortalNameplateOffset,
-        ImageName = "DutyPortalNameplateOffset.png",
         Type = ModificationType.UserInterface,
         Authors = ["Epinephren"],
     };

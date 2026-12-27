@@ -23,7 +23,6 @@ public class EnhancedLootWindow : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_EnhancedLootWindow,
         Description = Strings.ModificationDescription_EnhancedLootWindow,
-        ImageName = "EnhancedLootWindow.png",
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami"],
         CompatibilityModule = new SimpleTweaksCompatibilityModule("UiAdjustments@LootWindowDuplicateUniqueItemIndicator"),

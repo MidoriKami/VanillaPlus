@@ -7,6 +7,7 @@ using KamiToolKit.Core.Primitives;
 using KamiToolKit.UI.Nodes;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
+using VanillaPlus.Utilities;
 
 namespace VanillaPlus.Native.Nodes;
 
@@ -34,8 +35,9 @@ internal sealed class ModuleInformationNode : ResNode, ILayoutFiller {
             warningNode = new ModuleWarningNode(Strings.ModuleInfo_ExperimentalLabel, Strings.Tooltip_ExperimentalFeature);
         }
 
-        detailNode = gameModification.ImageName is not null
-            ? new ImageDescriptionNode(loadedModification)
+        var imagePaths = Assets.GetModificationImagePaths(loadedModification.Modification.GetType());
+        detailNode = imagePaths.Length > 0
+            ? new ImageDescriptionNode(loadedModification, imagePaths)
             : new TextNode {
                 AlignmentType = AlignmentType.Center,
                 TextFlags = TextFlags.WordWrap | TextFlags.MultiLine,

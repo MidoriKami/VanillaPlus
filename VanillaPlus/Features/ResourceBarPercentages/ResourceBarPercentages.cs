@@ -16,7 +16,6 @@ public class ResourceBarPercentages : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_ResourceBarPercentages,
         Description = Strings.ModificationDescription_ResourceBarPercentages,
-        ImageName = "ResourcePercentages.png",
         Type = ModificationType.UserInterface,
         Authors = ["Zeffuro"],
         Tags = ["Party List", "Parameter Bars"],

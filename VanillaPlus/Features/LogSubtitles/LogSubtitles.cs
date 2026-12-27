@@ -16,7 +16,6 @@ public class LogSubtitles : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_LogSubtitles,
         Description = Strings.ModificationDescription_LogSubtitles,
-        ImageName = "LogSubtitles.png",
         Type = ModificationType.GameBehavior,
         Authors = ["beerpsi"],
     };

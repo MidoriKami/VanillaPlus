@@ -11,7 +11,6 @@ public class ReverseCharacterPanel : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_ReverseCharacterPanel,
         Description = Strings.ModificationDescription_ReverseCharacterPanel,
-        ImageName = "ReverseCharacterPanel.png",
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami"],
     };

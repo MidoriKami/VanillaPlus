@@ -26,7 +26,6 @@ public class InstancedWaymarks : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_InstancedWaymarks,
         Description = Strings.ModificationDescription_InstancedWaymarks,
-        ImageName = "InstanceWaymarks.png",
         Type = ModificationType.GameBehavior,
         Authors = ["MidoriKami"],
         CompatibilityModule = new PluginCompatibilityModule("WaymarkPresetPlugin", "MemoryMarker"),

@@ -14,7 +14,6 @@ public class MacroLineNumbers : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_MacroLineNumbers,
         Description = Strings.ModificationDescription_MacroLineNumbers,
-        ImageName = "MacroLineNumbers.png",
         Type = ModificationType.UserInterface,
         Authors = ["MidoriKami"],
     };

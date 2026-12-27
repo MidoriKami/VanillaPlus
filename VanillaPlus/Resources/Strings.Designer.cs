@@ -3261,9 +3261,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///     Looks up a localized string similar to Automatically advance to the next loot item after clicking Need, Greed, or Pass.
-        ///
-        ///Note: this modification does not automatically roll on loot..
+        ///     Looks up a localized string similar to Automatically advance to the next loot item after clicking Need, Greed, or Pass..
         /// </summary>
         internal static string ModificationDescription_SelectNextLootItem {
             get {

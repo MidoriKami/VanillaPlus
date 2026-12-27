@@ -10,7 +10,6 @@ public class BetterTeleportWindow : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_BetterTeleportWindow,
         Description = Strings.ModificationDescription_BetterTeleportWindow,
-        ImageName = "BetterTeleportWindow.png",
         Type = ModificationType.NewWindow,
         Authors = [ "MidoriKami" ],
     };

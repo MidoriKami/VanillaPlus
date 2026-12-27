@@ -24,7 +24,6 @@ public class WondrousTailsProbabilities : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.ModificationDisplay_WondrousTailsProbabilities,
         Description = Strings.ModificationDescription_WondrousTailsProbabilities,
-        ImageName = "WondrousTailsProbabilities.png",
         Authors = ["MidoriKami"],
         Type = ModificationType.UserInterface,
         CompatibilityModule = new PluginCompatibilityModule("WondrousTailsSolver"),

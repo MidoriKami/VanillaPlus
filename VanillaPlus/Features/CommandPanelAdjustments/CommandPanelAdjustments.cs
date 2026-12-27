@@ -13,7 +13,6 @@ public class CommandPanelAdjustments : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = Strings.QuickPanelAdjustments_DisplayName,
         Description = Strings.QuickPanelAdjustments_Description,
-        ImageName = "QuickPanelAdjustments.png",
         Type = ModificationType.UserInterface,
         Authors = ["Pixis Lepus"],
     };

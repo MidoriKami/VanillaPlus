@@ -29,7 +29,7 @@ public class ZoneLabelNode : OverlayNode {
 
         imageNode = new ImGuiImageNode {
             Position = new Vector2(-30.0f, 0.0f),
-            TexturePath = Assets.GetAssetPath("ZoneTransitionLabels/OverworldIcon.png"),
+            TexturePath = Assets.GetAssetPath("Features/ZoneTransitionLabels/Icons/OverworldIcon.png"),
             Size = new Vector2(20.0f, 20.0f),
             FitTexture = true,
         };
@@ -106,10 +106,10 @@ public class ZoneLabelNode : OverlayNode {
             Origin = Size / 2.0f;
 
             imageNode.TexturePath = exit.TerritoryType.Value.TerritoryIntendedUse.RowId switch {
-                0 => Assets.GetAssetPath("ZoneTransitionLabels/CityIcon.png"),      // City
-                1 => Assets.GetAssetPath("ZoneTransitionLabels/OverworldIcon.png"), // Overworld
-                13 => Assets.GetAssetPath("ZoneTransitionLabels/HousingIcon.png"),  // Housing ward
-                _ => Assets.GetAssetPath("ZoneTransitionLabels/OverworldIcon.png"),  // Shouldn't occur, but just in case
+                0 => Assets.GetAssetPath("Features/ZoneTransitionLabels/Icons/CityIcon.png"),      // City
+                1 => Assets.GetAssetPath("Features/ZoneTransitionLabels/Icons/OverworldIcon.png"), // Overworld
+                13 => Assets.GetAssetPath("Features/ZoneTransitionLabels/Icons/HousingIcon.png"),  // Housing ward
+                _ => Assets.GetAssetPath("Features/ZoneTransitionLabels/Icons/OverworldIcon.png"),  // Shouldn't occur, but just in case
             };
         }
 

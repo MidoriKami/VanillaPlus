@@ -1,23 +1,30 @@
 using System;
+using System.Collections.Generic;
 using System.Numerics;
 using System.Threading.Tasks;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.Components;
 using VanillaPlus.Classes;
-using VanillaPlus.Utilities;
 
 namespace VanillaPlus.Native.Nodes;
 
 internal sealed class ImageDescriptionNode : ResNode {
-
     private readonly ResNode imageContainerNode;
     private readonly ImGuiImageNode imageNode;
     private readonly BorderNineGridNode frameNode;
     private readonly TextNode description;
-    private Vector2 textureSize;
+    private readonly TextureButtonNode previousImageButton;
+    private readonly TextureButtonNode nextImageButton;
 
-    public ImageDescriptionNode(LoadedModification modification) {
+    private readonly IReadOnlyList<string> imagePaths;
+    private int selectedImageIndex;
+    private int imageLoadVersion;
+
+    public ImageDescriptionNode(LoadedModification modification, IReadOnlyList<string> imagePaths) {
+        this.imagePaths = imagePaths;
+
         description = new TextNode {
             AlignmentType = AlignmentType.TopLeft,
             TextFlags = TextFlags.WordWrap | TextFlags.MultiLine,
@@ -27,38 +34,36 @@ internal sealed class ImageDescriptionNode : ResNode {
         };
         description.AttachNode(this);
 
-        imageContainerNode = new ResNode {
-            IsVisible = false,
-        };
+        imageContainerNode = new ResNode();
         imageContainerNode.AttachNode(this);
 
-        imageNode = new ImGuiImageNode();
+        imageNode = new ImGuiImageNode {
+            IsVisible = false,
+        };
         imageNode.AttachNode(imageContainerNode);
 
         frameNode = new BorderNineGridNode {
             Offsets = new Vector4(40.0f),
+            IsVisible = false,
         };
         frameNode.AttachNode(imageContainerNode);
 
+        previousImageButton = CreateGalleryButton(-90.0f, () => ChangeSelectedImage(-1));
+        previousImageButton.AttachNode(imageContainerNode);
+
+        nextImageButton = CreateGalleryButton(90.0f, () => ChangeSelectedImage(1));
+        nextImageButton.AttachNode(imageContainerNode);
+
+        previousImageButton.IsEnabled = imagePaths.Count > 1;
+        nextImageButton.IsEnabled = imagePaths.Count > 1;
+
         description.String = modification.Modification.ModificationInfo.Description;
 
-        if (modification.Modification.ModificationInfo.ImageName is { } imageName) {
-            Task.Run(async () => {
-                var texture = await ITextureProvider.Get().GetFromFile(Assets.GetAssetPath(imageName)).RentAsync();
-                await IFramework.Get().Run(() => {
-                    if (IsDisposed) return;
-
-                    imageNode.LoadTexture(texture);
-
-                    textureSize = texture.Size;
-                    imageNode.TextureSize = textureSize;
-
-                    UpdateLayout();
-
-                    imageContainerNode.IsVisible = true;
-                });
-            });
+        if (imagePaths.Count > 0) {
+            _ = LoadImageAsync(imagePaths[0], ++imageLoadVersion);
         }
+
+        UpdateLayout();
     }
 
     protected override void OnSizeChanged() {
@@ -74,28 +79,77 @@ internal sealed class ImageDescriptionNode : ResNode {
         imageContainerNode.Size = imageAreaSize;
         imageContainerNode.Position = new Vector2(16.0f, 16.0f);
 
-        var imageSize = imageAreaSize;
-        if (textureSize is { X: > 0.0f, Y: > 0.0f } && imageAreaSize is { X: > 0.0f, Y: > 0.0f }) {
-            var scale = Math.Min(imageAreaSize.X / textureSize.X, imageAreaSize.Y / textureSize.Y);
+        var viewportInset = previousImageButton.Size.X + 8.0f;
+        var imageViewportPosition = new Vector2(viewportInset, 0.0f);
+        var imageViewportSize = new Vector2(Math.Max(0.0f, imageAreaSize.X - viewportInset * 2.0f), imageAreaSize.Y);
 
-            imageSize = textureSize * scale;
+        var buttonY = Math.Max(0.0f, (imageAreaSize.Y - previousImageButton.Size.Y) / 2.0f);
+        previousImageButton.Position = new Vector2(0.0f, buttonY);
+        nextImageButton.Position = new Vector2(Math.Max(0.0f, imageAreaSize.X - nextImageButton.Size.X), buttonY);
+
+        var textureSize = imageNode.TextureSize;
+        if (imageNode.IsVisible && textureSize is { X: > 0.0f, Y: > 0.0f } && imageViewportSize is { X: > 0.0f, Y: > 0.0f }) {
+            var scale = Math.Min(imageViewportSize.X / textureSize.X, imageViewportSize.Y / textureSize.Y);
+
+            var imageSize = textureSize * scale;
 
             imageNode.Size = textureSize;
             imageNode.Scale = new Vector2(scale);
 
-            imageNode.Position = (imageContainerNode.Size - imageSize) / 2.0f;
-        }
-        else {
-            imageNode.Size = imageContainerNode.Size;
-            imageNode.Scale = Vector2.One;
+            imageNode.Position = imageViewportPosition + (imageViewportSize - imageSize) / 2.0f;
 
-            imageNode.Position = Vector2.Zero;
+            frameNode.Size = imageSize + new Vector2(32.0f, 32.0f);
+            frameNode.Position = imageNode.Position - new Vector2(16.0f, 16.0f);
         }
-
-        frameNode.Size = imageSize + new Vector2(32.0f, 32.0f);
-        frameNode.Position = imageNode.Position - new Vector2(16.0f, 16.0f);
 
         description.Size = new Vector2(Math.Max(0.0f, Width - 64.0f), Math.Max(0.0f, Height - sectionHeight - 16.0f));
         description.Position = new Vector2(32.0f, sectionHeight + 16.0f);
+    }
+
+    private static TextureButtonNode CreateGalleryButton(float rotationDegrees, Action onClick) {
+        var imageSize = new Vector2(48.0f, 28.0f);
+        var button = new TextureButtonNode {
+            Size = new Vector2(48.0f),
+            TexturePath = "ui/uld/ActionBar_hr1.tex",
+            TextureCoordinates = Vector2.Zero,
+            TextureSize = imageSize,
+            OnClick = onClick,
+        };
+
+        button.RotationDegrees = rotationDegrees;
+        button.Origin = button.Size / 2.0f;
+        button.ImageNode.Size = imageSize;
+        button.ImageNode.Position = (button.Size - imageSize) / 2.0f;
+
+        return button;
+    }
+
+    private void ChangeSelectedImage(int direction) {
+        if (imagePaths.Count < 2 || IsDisposed) return;
+
+        selectedImageIndex = (selectedImageIndex + direction + imagePaths.Count) % imagePaths.Count;
+        var loadVersion = ++imageLoadVersion;
+        _ = LoadImageAsync(imagePaths[selectedImageIndex], loadVersion);
+    }
+
+    private async Task LoadImageAsync(string imagePath, int loadVersion) {
+        try {
+            var texture = await ITextureProvider.Get().GetFromFile(imagePath).RentAsync();
+            await IFramework.Get().Run(() => {
+                if (IsDisposed || loadVersion != imageLoadVersion) {
+                    texture.Dispose();
+                    return;
+                }
+
+                imageNode.LoadTexture(texture);
+                imageNode.TextureSize = texture.Size;
+                imageNode.IsVisible = true;
+                frameNode.IsVisible = true;
+                UpdateLayout();
+            });
+        }
+        catch (Exception exception) {
+            IPluginLog.Get().Warning(exception, "Unable to load modification preview image.");
+        }
     }
 }
