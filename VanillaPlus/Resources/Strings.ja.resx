@@ -530,9 +530,7 @@ VanillaPlus 版を使用するには、Simple Tweaks でその機能を無効に
     <value>マップ上にすべての風脈の泉を表示します。</value>
   </data>
   <data name="ModificationDescription_SelectNextLootItem" xml:space="preserve">
-    <value>Need/Greed/Passを押したあと自動で次の戦利品にフォーカスします。
-
-※自動でロットは行いません。</value>
+    <value>Automatically advance to the next loot item after clicking Need, Greed, or Pass.</value>
   </data>
   <data name="ModificationDescription_SaddlebagSearchBar" xml:space="preserve">
     <value>チョコボかばんに検索欄を追加します。</value>
