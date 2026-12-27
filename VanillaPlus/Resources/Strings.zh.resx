@@ -530,9 +530,7 @@
     <value>在地图上显示所有可获取的风脉泉。</value>
   </data>
   <data name="ModificationDescription_SelectNextLootItem" xml:space="preserve">
-    <value>点击需求/贪婪/放弃后自动切换到下一条战利品。
-
-注意：此功能不会自动掷点。</value>
+    <value>Automatically advance to the next loot item after clicking Need, Greed, or Pass.</value>
   </data>
   <data name="ModificationDescription_SaddlebagSearchBar" xml:space="preserve">
     <value>在陆行鸟鞍囊窗口添加搜索栏。</value>
@@ -1850,7 +1848,7 @@
     <value>更好的绝境战搜索器</value>
   </data>
   <data name="ModificationDescription_BetterUltimateRaidFinder" xml:space="preserve">
-    <value>在“绝境战”标签页中隐藏匹配条件、目的和指定练习阶段，以便为副本列表腾出空间。</value>
+    <value>Restructures the Raid Finder to show more duties at once.</value>
   </data>
   <data name="ModificationDisplay_AethernetTeleport" xml:space="preserve">
     <value>以太网传送</value>
