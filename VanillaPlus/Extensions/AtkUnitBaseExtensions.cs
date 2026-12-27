@@ -11,16 +11,26 @@ public record CallbackHandlerInfo(AgentId AgentId, ulong EventKind);
 
 public static unsafe class AtkUnitBaseExtensions {
     extension(ref AtkUnitBase addon) {
-        public T* GetNodeById<T>(uint nodeId) where T : unmanaged => addon.UldManager.SearchNodeById<T>(nodeId);
+        public T* GetNodeById<T>(uint nodeId) where T : unmanaged
+            => addon.UldManager.SearchNodeById<T>(nodeId);
 
-        public T* GetComponentById<T>(uint nodeId) where T : unmanaged => (T*)addon.GetComponentByNodeId(nodeId);
+        public T* GetComponentById<T>(uint nodeId) where T : unmanaged
+            => (T*)addon.GetComponentByNodeId(nodeId);
 
-        public bool IsFocused => addon.GetIsFocused();
+        public bool IsFocused
+            => addon.GetIsFocused();
 
-        public void SubscribeStringArrayData(StringArrayType arrayType) => addon.SubscribeAtkArrayData(0, (byte)arrayType);
-        public void UnsubscribeStringArrayData(StringArrayType arrayType) => addon.UnsubscribeAtkArrayData(0, (byte)arrayType);
-        public void SubscribeNumberArrayData(NumberArrayType arrayType) => addon.SubscribeAtkArrayData(1, (byte)arrayType);
-        public void UnsubscribeNumberArrayData(NumberArrayType arrayType) => addon.UnsubscribeAtkArrayData(1, (byte)arrayType);
+        public void SubscribeStringArrayData(StringArrayType arrayType)
+            => addon.SubscribeAtkArrayData(0, (byte)arrayType);
+
+        public void UnsubscribeStringArrayData(StringArrayType arrayType)
+            => addon.UnsubscribeAtkArrayData(0, (byte)arrayType);
+
+        public void SubscribeNumberArrayData(NumberArrayType arrayType)
+            => addon.SubscribeAtkArrayData(1, (byte)arrayType);
+
+        public void UnsubscribeNumberArrayData(NumberArrayType arrayType)
+            => addon.UnsubscribeAtkArrayData(1, (byte)arrayType);
 
         /// <summary>
         /// Sends a generic event with no additional data.
