@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using VanillaPlus.Classes;
 
-namespace VanillaPlus.Features.DotDurationOnActions;
+namespace VanillaPlus.Features.DoTHelper;
 
 public class DoTHelperData : GameModificationData<DoTHelperData> {
     protected override string FileName => "DoTHelper";

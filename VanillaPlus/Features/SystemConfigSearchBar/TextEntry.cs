@@ -2,7 +2,7 @@ using System.Numerics;
 using System.Text.RegularExpressions;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 
-namespace VanillaPlus.Features.ConfigSearchBar;
+namespace VanillaPlus.Features.SystemConfigSearchBar;
 
 public unsafe class TextEntry {
     public required string Text { get; init; }

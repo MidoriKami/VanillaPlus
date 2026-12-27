@@ -1,7 +1,7 @@
 using System.Numerics;
 using VanillaPlus.Classes;
 
-namespace VanillaPlus.Features.QuickPanelAdjustments;
+namespace VanillaPlus.Features.CommandPanelAdjustments;
 
 public class QuickPanelAdjustmentsConfig : GameModificationConfig<QuickPanelAdjustmentsConfig> {
     protected override string FileName => "QuickPanelAdjustments";

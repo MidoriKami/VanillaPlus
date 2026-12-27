@@ -3,7 +3,7 @@ using System.Numerics;
 using Dalamud.Interface;
 using VanillaPlus.Classes;
 
-namespace VanillaPlus.Features.ConfigSearchBar;
+namespace VanillaPlus.Features.SystemConfigSearchBar;
 
 public class ConfigSearchBarConfig : GameModificationConfig<ConfigSearchBarConfig> {
     protected override string FileName => "ConfigSearchBar";

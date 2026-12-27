@@ -6,11 +6,11 @@ using Dalamud.Interface;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Controls.Builders;
 using KamiToolKit.Services.Controllers;
+using KamiToolKit.UI.Nodes.Components;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
-using KamiToolKit.UI.Nodes.Components;
 
-namespace VanillaPlus.Features.ConfigSearchBar;
+namespace VanillaPlus.Features.SystemConfigSearchBar;
 
 public class SystemConfigSearchBar : GameModification {
     public override ModificationInfo ModificationInfo => new() {

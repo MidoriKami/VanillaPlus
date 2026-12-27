@@ -1,6 +1,6 @@
 using VanillaPlus.Classes;
 
-namespace VanillaPlus.Features.DotDurationOnActions;
+namespace VanillaPlus.Features.DoTHelper;
 
 public class DoTHelperConfig : GameModificationConfig<DoTHelperConfig> {
     protected override string FileName => "DoTHelper";

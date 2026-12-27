@@ -18,7 +18,7 @@ using VanillaPlus.Enums;
 using static FFXIVClientStructs.FFXIV.Client.UI.Misc.RaptureHotbarModule.HotbarUIIntermediate;
 using Status = Lumina.Excel.Sheets.Status;
 
-namespace VanillaPlus.Features.DotDurationOnActions;
+namespace VanillaPlus.Features.DoTHelper;
 
 public class DoTHelper : GameModification {
     public override ModificationInfo ModificationInfo => new() {

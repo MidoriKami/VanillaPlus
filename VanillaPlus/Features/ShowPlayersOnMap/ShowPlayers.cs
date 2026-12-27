@@ -6,7 +6,7 @@ using KamiToolKit.UI.Overlays.MapOverlay;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 
-namespace VanillaPlus.Features.ShowPlayers;
+namespace VanillaPlus.Features.ShowPlayersOnMap;
 
 public class ShowPlayersOnMap : GameModification {
     public override ModificationInfo ModificationInfo => new() {

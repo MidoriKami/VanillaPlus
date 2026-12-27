@@ -5,7 +5,7 @@ using FFXIVClientStructs.FFXIV.Client.Game.Object;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using KamiToolKit.UI.Overlays.MapOverlay;
 
-namespace VanillaPlus.Features.ShowPlayers;
+namespace VanillaPlus.Features.ShowPlayersOnMap;
 
 public sealed unsafe class PlayerMapMarker : MapMarkerNode {
     public required int PlayerIndex { get; init; }

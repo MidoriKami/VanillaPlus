@@ -7,7 +7,7 @@ using KamiToolKit.Services.Controllers;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 
-namespace VanillaPlus.Features.QuickPanelAdjustments;
+namespace VanillaPlus.Features.CommandPanelAdjustments;
 
 public class CommandPanelAdjustments : GameModification {
     public override ModificationInfo ModificationInfo => new() {

@@ -8,7 +8,7 @@ using KamiToolKit.Controls.Builders;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 
-namespace VanillaPlus.Features.SuppressDialogAdvance;
+namespace VanillaPlus.Features.SuppressDialogueAdvance;
 
 public class SuppressDialogueAdvance : GameModification {
     public override ModificationInfo ModificationInfo => new() {

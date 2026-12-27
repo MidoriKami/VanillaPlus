@@ -8,15 +8,15 @@ using Dalamud.Interface;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Controls.Builders;
-using KamiToolKit.Services.Controllers;
 using KamiToolKit.Core.Enums;
+using KamiToolKit.Services.Controllers;
+using KamiToolKit.UI.Nodes.Components;
 using Lumina.Excel.Sheets;
 using Lumina.Extensions;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
-using KamiToolKit.UI.Nodes.Components;
 
-namespace VanillaPlus.Features.MSQProgressPercent;
+namespace VanillaPlus.Features.MSQProgressBar;
 
 public class MSQProgressBar : GameModification {
     public override ModificationInfo ModificationInfo => new() {

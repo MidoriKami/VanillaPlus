@@ -6,7 +6,7 @@ using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Core.Enums;
 using KamiToolKit.UI.Nodes.Simplified;
 
-namespace VanillaPlus.Features.ConfigSearchBar;
+namespace VanillaPlus.Features.SystemConfigSearchBar;
 
 public unsafe class TabEntry : IDisposable {
     private readonly ConfigSearchBarConfig config;

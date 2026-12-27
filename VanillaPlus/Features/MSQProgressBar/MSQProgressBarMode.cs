@@ -1,6 +1,6 @@
 using System.ComponentModel;
 
-namespace VanillaPlus.Features.MSQProgressPercent;
+namespace VanillaPlus.Features.MSQProgressBar;
 
 public enum MSQProgressBarMode {
     [Description("Entire Game")]

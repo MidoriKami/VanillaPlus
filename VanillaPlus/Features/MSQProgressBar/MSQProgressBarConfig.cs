@@ -3,7 +3,7 @@ using System.Numerics;
 using Dalamud.Interface;
 using VanillaPlus.Classes;
 
-namespace VanillaPlus.Features.MSQProgressPercent;
+namespace VanillaPlus.Features.MSQProgressBar;
 
 public class MSQProgressBarConfig : GameModificationConfig<MSQProgressBarConfig> {
     protected override string FileName => "MSQProgressBar";
