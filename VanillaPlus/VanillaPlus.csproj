@@ -47,9 +47,4 @@
         <DependentUpon>Strings.resx</DependentUpon>
       </Compile>
     </ItemGroup>
-
-    <ItemGroup>
-      <Folder Include="Features\BetterQuestMapLink\images\" />
-      <Folder Include="Features\BetterRetainerList\images\" />
-    </ItemGroup>
 </Project>
