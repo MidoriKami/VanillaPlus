@@ -21,7 +21,7 @@ public class JustMonikaFools : FoolsModule {
             new ImGuiImageNode {
                 Position = ContentStartPosition,
                 Size = ContentSize,
-                TexturePath = Assets.GetAssetPath("justmonika.png"),
+                TexturePath = Assets.GetAssetPath("Features/AprilFools/Resources/JustMonika.png"),
                 FitTexture = true,
             }.AttachNode(this);
         }
