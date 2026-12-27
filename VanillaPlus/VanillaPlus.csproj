@@ -26,9 +26,11 @@
         <Content Include="Features\**\Images\*.png"
                  TargetPath="Assets\%(RelativeDir)%(Filename)%(Extension)"
                  CopyToOutputDirectory="PreserveNewest" />
+
         <Content Include="Features\**\Icons\*.png"
                  TargetPath="Assets\%(RelativeDir)%(Filename)%(Extension)"
                  CopyToOutputDirectory="PreserveNewest" />
+
         <Content Include="Features\**\Resources\*.png"
                  TargetPath="Assets\%(RelativeDir)%(Filename)%(Extension)"
                  CopyToOutputDirectory="PreserveNewest" />
