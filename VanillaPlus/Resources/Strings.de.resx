@@ -530,9 +530,7 @@ Examples: Cast Bar, Target Health Bar, Inventory Widget, Todo List.</value>
     <value>Shows all available aether currents on the map.</value>
   </data>
   <data name="ModificationDescription_SelectNextLootItem" xml:space="preserve">
-    <value>Automatically advance to the next loot item after clicking Need, Greed, or Pass.
-
-Note: this modification does not automatically roll on loot.</value>
+    <value>Automatically advance to the next loot item after clicking Need, Greed, or Pass.</value>
   </data>
   <data name="ModificationDescription_SaddlebagSearchBar" xml:space="preserve">
     <value>Adds a search bar to the saddlebag window.</value>
@@ -1850,7 +1848,7 @@ Must hold shift while right clicking to nav up.</value>
     <value>Better Ultimate Raid Finder</value>
   </data>
   <data name="ModificationDescription_BetterUltimateRaidFinder" xml:space="preserve">
-    <value>Hides the matching requirements, purpose, and practice phase selections in the Ultimate Raids tab to make room for the duty list.</value>
+    <value>Restructures the Raid Finder to show more duties at once.</value>
   </data>
   <data name="ModificationDisplay_AethernetTeleport" xml:space="preserve">
     <value>Aethernet Teleport</value>

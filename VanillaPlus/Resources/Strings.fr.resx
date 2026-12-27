@@ -530,9 +530,7 @@ Exemples : Barre d'incantation, Barre de vie cible, Inventaire, Liste des tâche
     <value>Affiche tous les vents éthéréens disponibles sur la carte.</value>
   </data>
   <data name="ModificationDescription_SelectNextLootItem" xml:space="preserve">
-    <value>Passe automatiquement à l'objet de butin suivant après avoir cliqué sur Besoin, Cupidité ou Passer.
-
-Note : cette modification ne lance pas automatiquement les dés.</value>
+    <value>Automatically advance to the next loot item after clicking Need, Greed, or Pass.</value>
   </data>
   <data name="ModificationDescription_SaddlebagSearchBar" xml:space="preserve">
     <value>Ajoute une barre de recherche à la fenêtre de la sacoche chocobo.</value>
@@ -1850,7 +1848,7 @@ Vous devez maintenir la touche Maj enfoncée tout en cliquant avec le bouton dro
     <value>Better Ultimate Raid Finder</value>
   </data>
   <data name="ModificationDescription_BetterUltimateRaidFinder" xml:space="preserve">
-    <value>Hides the matching requirements, purpose, and practice phase selections in the Ultimate Raids tab to make room for the duty list.</value>
+    <value>Restructures the Raid Finder to show more duties at once.</value>
   </data>
   <data name="ModificationDisplay_AethernetTeleport" xml:space="preserve">
     <value>Téléportation Éthérite</value>

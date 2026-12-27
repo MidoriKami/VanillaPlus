@@ -530,9 +530,7 @@ VanillaPlus 版を使用するには、Simple Tweaks でその機能を無効に
     <value>マップ上にすべての風脈の泉を表示します。</value>
   </data>
   <data name="ModificationDescription_SelectNextLootItem" xml:space="preserve">
-    <value>Need/Greed/Passを押したあと自動で次の戦利品にフォーカスします。
-
-※自動でロットは行いません。</value>
+    <value>Automatically advance to the next loot item after clicking Need, Greed, or Pass.</value>
   </data>
   <data name="ModificationDescription_SaddlebagSearchBar" xml:space="preserve">
     <value>チョコボかばんに検索欄を追加します。</value>
@@ -1853,7 +1851,7 @@ VanillaPlus 版を使用するには、Hasel Tweaks でその機能を無効に�
     <value>Better Ultimate Raid Finder</value>
   </data>
   <data name="ModificationDescription_BetterUltimateRaidFinder" xml:space="preserve">
-    <value>Hides the matching requirements, purpose, and practice phase selections in the Ultimate Raids tab to make room for the duty list.</value>
+    <value>Restructures the Raid Finder to show more duties at once.</value>
   </data>
   <data name="ModificationDisplay_AethernetTeleport" xml:space="preserve">
     <value>Aethernet Teleport</value>
