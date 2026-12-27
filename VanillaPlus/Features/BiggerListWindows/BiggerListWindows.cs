@@ -2,8 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 using System.Threading.Tasks;
-using Dalamud.Plugin.Services;
-using Dalamud.Utility.Signatures;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using FFXIVClientStructs.Interop;
 using KamiToolKit.Controls.Builders;
@@ -25,24 +23,16 @@ public class BiggerListWindows : GameModification {
         "ShopExchangeItem", "Shop", "GrandCompanySupplyList", "InclusionShop", "SalvageItemSelector",
     ];
 
-    private unsafe delegate void RebuildRendererNodesDelegate(AtkComponentList* thisPtr, short newNodeCount, uint categoryNodeId, uint rendererNodeId);
-
-    [Signature("40 53 56 57 41 55 41 56 48 83 EC ?? 33 FF")]
-    private RebuildRendererNodesDelegate? rebuildRendererNodes;
-
     private DynamicAddonController? addonController;
     private BiggerListWindowsConfig? config;
 
     public override async Task OnEnableAsync() {
         config = await BiggerListWindowsConfig.Load();
 
-        await IGameInteropProvider.Get().InitializeFromAttributesAsync(this);
-
         unsafe {
             addonController = new DynamicAddonController {
                 AddonNames = [..shopAddonNames],
                 OnPreSetup = OnShopPreSetup,
-                OnPostSetup = OnShopPostSetup,
                 OnFinalize = OnShopFinalize,
             };
         }
@@ -53,8 +43,6 @@ public class BiggerListWindows : GameModification {
     public override async Task OnDisableAsync() {
         await addonController.DisposeAsyncSafe();
         addonController = null;
-
-        rebuildRendererNodes = null;
 
         config = null;
     }
@@ -74,21 +62,10 @@ public class BiggerListWindows : GameModification {
         foreach (var listNode in GetShopList(addon)) {
             if (listNode.Value is null) continue;
 
-            ResizeRenderNodeLists(listNode, (ushort)(listNode.Value->OwnerNode->AtkResNode.Height + config.AdditionalHeight));
-        }
-    }
-
-    private unsafe void OnShopPostSetup(AtkUnitBase* addon) {
-        if (config is null) return;
-
-        foreach (var listNode in GetShopList(addon)) {
-            if (listNode.Value is null) continue;
-
-            var ownerNodeSize = listNode.Value->OwnerNode->AtkResNode.Size;
-            listNode.Value->SetSize((ushort)ownerNodeSize.X, (ushort)(ownerNodeSize.Y + config.AdditionalHeight));
+            listNode.Value->ResizeHeight(config.AdditionalHeight);
         }
 
-        ApplyAdditionalEdits(addon, true);
+        ApplyAdditionalEdits(addon, config.AdditionalHeight);
 
         addon->Size += new Vector2(0.0f, config.AdditionalHeight);
     }
@@ -99,49 +76,30 @@ public class BiggerListWindows : GameModification {
         foreach (var listNode in GetShopList(addon)) {
             if (listNode.Value is null) continue;
 
-            var ownerNodeSize = listNode.Value->OwnerNode->AtkResNode.Size;
-            listNode.Value->SetSize((ushort)ownerNodeSize.X, (ushort)(ownerNodeSize.Y - config.AdditionalHeight));
+            listNode.Value->ResizeHeight(-config.AdditionalHeight);
         }
 
-        ApplyAdditionalEdits(addon, false);
+        ApplyAdditionalEdits(addon, -config.AdditionalHeight);
 
         addon->Size -= new Vector2(0.0f, config.AdditionalHeight);
     }
 
-    private unsafe void ResizeRenderNodeLists(AtkComponentTreeList* list, ushort targetHeight) {
-        for (var index = 0; index < list->NumCategoryRenderers; ++index) {
-            var category = list->CategoryItemRendererList[index];
-            var renderer = category.AtkComponentListItemRenderer;
-            if (renderer is null) continue;
-
-            var rendererHeight = renderer->OwnerNode->AtkResNode.Height;
-            if (rendererHeight is 0) continue;
-
-            var requiredCapacity = targetHeight / rendererHeight + 2;
-            if (category.NodeCount >= requiredCapacity) continue;
-
-            rebuildRendererNodes?.Invoke((AtkComponentList*)list, (short)requiredCapacity, 0, 0);
-        }
-    }
-
-    private static unsafe List<Pointer<AtkComponentTreeList>> GetShopList(AtkUnitBase* addon) {
+    private static unsafe List<Pointer<AtkComponentList>> GetShopList(AtkUnitBase* addon) {
         return addon->NameString switch {
-            "ShopExchangeItem" => [ addon->GetComponentById<AtkComponentTreeList>(20) ],
-            "Shop" => [ addon->GetComponentById<AtkComponentTreeList>(16) ],
+            "ShopExchangeItem" => [ addon->GetComponentById<AtkComponentList>(20) ],
+            "Shop" => [ addon->GetComponentById<AtkComponentList>(16) ],
             "GrandCompanySupplyList" => [
-                addon->GetComponentById<AtkComponentTreeList>(23),
-                addon->GetComponentById<AtkComponentTreeList>(24),
+                addon->GetComponentById<AtkComponentList>(23),
+                addon->GetComponentById<AtkComponentList>(24),
             ],
-            "InclusionShop" => [ addon->GetComponentById<AtkComponentTreeList>(19) ],
-            "SalvageItemSelector" => [ addon->GetComponentById<AtkComponentTreeList>(12) ],
+            "InclusionShop" => [ addon->GetComponentById<AtkComponentList>(19) ],
+            "SalvageItemSelector" => [ addon->GetComponentById<AtkComponentList>(12) ],
             _ => throw new ArgumentOutOfRangeException($"{addon->NameString}'s GetShopList entry was not defined."),
         };
     }
 
-    private unsafe void ApplyAdditionalEdits(AtkUnitBase* addon, bool isSetup) {
+    private unsafe void ApplyAdditionalEdits(AtkUnitBase* addon, float heightChange) {
         if (config is null) return;
-
-        var heightChange = isSetup ? config.AdditionalHeight : -config.AdditionalHeight;
 
         switch (addon->NameString) {
             case "GrandCompanySupplyList":

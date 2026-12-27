@@ -1,7 +1,6 @@
 using System.Numerics;
 using System.Threading.Tasks;
 using Dalamud.Plugin.Services;
-using Dalamud.Utility.Signatures;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Services.Controllers;
@@ -19,11 +18,6 @@ public class BetterUltimateRaidFinder : GameModification {
         Tags = ["Duty Finder"],
     };
 
-    private unsafe delegate void RebuildRendererNodesDelegate(AtkComponentList* thisPtr, short newNodeCount, uint categoryNodeId, uint rendererNodeId);
-
-    [Signature("40 53 56 57 41 55 41 56 48 83 EC ?? 33 FF")]
-    private RebuildRendererNodesDelegate? rebuildRendererNodes;
-
     private AddonController<AddonRaidFinder>? raidFinderController;
 
     public override async Task OnEnableAsync() {
@@ -33,7 +27,6 @@ public class BetterUltimateRaidFinder : GameModification {
             raidFinderController = new AddonController<AddonRaidFinder> {
                 AddonName = "RaidFinder",
                 OnPreSetup = SetupRaidFinder,
-                OnPostSetup = PostSetupRaidFinder,
                 OnFinalize = FinalizeRaidFinder,
             };
         }
@@ -44,8 +37,6 @@ public class BetterUltimateRaidFinder : GameModification {
     public override async Task OnDisableAsync() {
         await raidFinderController.DisposeAsyncSafe();
         raidFinderController = null;
-
-        rebuildRendererNodes = null;
     }
 
     private unsafe void SetupRaidFinder(AddonRaidFinder* addon) {
@@ -77,19 +68,7 @@ public class BetterUltimateRaidFinder : GameModification {
         var listComponent = addon->AtkUnitBase.GetComponentById<AtkComponentList>(46);
         if (listComponent is not null) {
 
-            ResizeRenderNodeLists(listComponent, (ushort)(listComponent->OwnerNode->AtkResNode.Height + textBoxNode->Size.Y));
-        }
-    }
-
-    private unsafe void PostSetupRaidFinder(AddonRaidFinder* addon) {
-        var textBoxNode = addon->AtkUnitBase.GetNodeById<AtkResNode>(60);
-        if (textBoxNode is null) return;
-
-        var listComponent = addon->AtkUnitBase.GetComponentById<AtkComponentList>(46);
-        if (listComponent is not null) {
-
-            var ownerNodeSize = listComponent->OwnerNode->AtkResNode.Size;
-            listComponent->SetSize((ushort)ownerNodeSize.X, (ushort)(ownerNodeSize.Y + textBoxNode->Size.Y));
+            listComponent->ResizeHeight(textBoxNode->Size.Y);
         }
     }
 
@@ -122,24 +101,7 @@ public class BetterUltimateRaidFinder : GameModification {
         var listComponent = addon->AtkUnitBase.GetComponentById<AtkComponentList>(46);
         if (listComponent is not null) {
 
-            var ownerNodeSize = listComponent->OwnerNode->AtkResNode.Size;
-            listComponent->SetSize((ushort)ownerNodeSize.X, (ushort)(ownerNodeSize.Y - textBoxNode->Size.Y));
-        }
-    }
-
-    private unsafe void ResizeRenderNodeLists(AtkComponentList* list, ushort targetHeight) {
-        for (var index = 0; index < list->NumCategoryRenderers; ++index) {
-            var category = list->CategoryItemRendererList[index];
-            var renderer = category.AtkComponentListItemRenderer;
-            if (renderer is null) continue;
-
-            var rendererHeight = renderer->OwnerNode->AtkResNode.Height;
-            if (rendererHeight is 0) continue;
-
-            var requiredCapacity = targetHeight / rendererHeight + 2;
-            if (category.NodeCount >= requiredCapacity) continue;
-
-            rebuildRendererNodes?.Invoke(list, (short)requiredCapacity, 0, 0);
+            listComponent->ResizeHeight(-textBoxNode->Size.Y);
         }
     }
 }

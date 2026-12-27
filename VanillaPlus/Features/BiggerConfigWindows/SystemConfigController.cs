@@ -38,8 +38,6 @@ public class SystemConfigController : IAsyncDisposable {
             return;
         }
 
-        addon->Size += new Vector2(0.0f, Config.SystemConfigAdditionalHeight);
-
         // Adjust scrollable containers
         foreach (var scrollBarId in scrollBarIdList) {
             var scrollBarComponent = addon->GetComponentById<AtkComponentScrollBar>(scrollBarId);
@@ -53,11 +51,11 @@ public class SystemConfigController : IAsyncDisposable {
 
         // Adjust vertical line ninegridnode
         addon->GetNodeById(15)->Size += new Vector2(0.0f, Config.SystemConfigAdditionalHeight);
+
+        addon->Size += new Vector2(0.0f, Config.SystemConfigAdditionalHeight);
     }
 
     private unsafe void FinalizeConfigSystem(AtkUnitBase* addon) {
-        addon->Size -= new Vector2(0.0f, Config.SystemConfigAdditionalHeight);
-
         // Adjust containers and scroll
         foreach (var scrollBarId in scrollBarIdList) {
             var scrollBarComponent = addon->GetComponentById<AtkComponentScrollBar>(scrollBarId);
@@ -71,5 +69,7 @@ public class SystemConfigController : IAsyncDisposable {
 
         // Adjust vertical line ninegridnode
         addon->GetNodeById(15)->Size -= new Vector2(0.0f, Config.SystemConfigAdditionalHeight);
+
+        addon->Size -= new Vector2(0.0f, Config.SystemConfigAdditionalHeight);
     }
 }
