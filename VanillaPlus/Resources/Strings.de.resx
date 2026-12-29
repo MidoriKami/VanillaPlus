@@ -1892,4 +1892,40 @@ Must hold shift while right clicking to nav up.</value>
   <data name="AethernetTeleport_ChatTeleportingTo" xml:space="preserve">
     <value>Teleporting to </value>
   </data>
+  <data name="ModificationDisplay_PositionalHelper" xml:space="preserve">
+    <value>Positions-Helfer</value>
+  </data>
+  <data name="ModificationDescription_PositionalHelper" xml:space="preserve">
+    <value>Lernt Positions-Ergebnisse anhand wiederholter Aktionspotenzwerte pro Stufe; ein höherer beobachteter Wert gilt als erfolgreicher Positionsangriff.</value>
+  </data>
+  <data name="PositionalHelper_SuccessCue" xml:space="preserve">
+    <value>Positionsangriff erfolgreich: {0}</value>
+  </data>
+  <data name="PositionalHelper_MissCue" xml:space="preserve">
+    <value>Positionsangriff verfehlt: {0}</value>
+  </data>
+  <data name="PositionalHelper_CombatHitRatioMessage" xml:space="preserve">
+    <value>Positions-Trefferquote: {0}/{1} ({2:0.0} %).</value>
+  </data>
+  <data name="PositionalHelper_LearnedComboedCue" xml:space="preserve">
+    <value>Positionsangriff mit Combo gelernt: {0}</value>
+  </data>
+  <data name="PositionalHelper_LearnedUncomboedCue" xml:space="preserve">
+    <value>Positionsangriff ohne Combo gelernt: {0}</value>
+  </data>
+  <data name="PositionalHelper_EnableMoving" xml:space="preserve">
+    <value>Bewegen aktivieren</value>
+  </data>
+  <data name="PositionalHelper_MovePlaceholder" xml:space="preserve">
+    <value>Vorschau der Positionsrückmeldung</value>
+  </data>
+  <data name="PositionalHelper_ShowLearned" xml:space="preserve">
+    <value>Gelernte Hinweise anzeigen</value>
+  </data>
+  <data name="PositionalHelper_ShowHits" xml:space="preserve">
+    <value>Treffer anzeigen</value>
+  </data>
+  <data name="PositionalHelper_ShowMisses" xml:space="preserve">
+    <value>Fehlschläge anzeigen</value>
+  </data>
 </root>

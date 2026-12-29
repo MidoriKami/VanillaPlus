@@ -631,6 +631,9 @@ Additionally fades actions that are not available because you are sync'd down.</
   <data name="ModificationDescription_DotDurationOnActions" xml:space="preserve">
     <value>Shows the remaining duration of your damage-over-time effects on their corresponding hotbar actions for the current target.</value>
   </data>
+  <data name="ModificationDescription_PositionalHelper" xml:space="preserve">
+    <value>Indicates when positionals are hit or missed, this feature automatically learns which skills have positionals and self-updates. To learn an action, simply hit and miss a positional.</value>
+  </data>
   <data name="DoTHelper_LabelShowRemainingDotTimeAsRechargeTime" xml:space="preserve">
     <value>Show numeric DoT countdown</value>
   </data>
@@ -884,6 +887,9 @@ This game modification fixes it by always triggering the normal mouse click in a
   </data>
   <data name="ModificationDisplay_DotHelper" xml:space="preserve">
     <value>DoT Helper</value>
+  </data>
+  <data name="ModificationDisplay_PositionalHelper" xml:space="preserve">
+    <value>Positional Helper</value>
   </data>
   <data name="ModificationDisplay_FasterScroll" xml:space="preserve">
     <value>Faster Scrollbars</value>
@@ -1891,5 +1897,35 @@ Must hold shift while right clicking to nav up.</value>
   </data>
   <data name="AethernetTeleport_ChatTeleportingTo" xml:space="preserve">
     <value>Teleporting to </value>
+  </data>
+  <data name="PositionalHelper_SuccessCue" xml:space="preserve">
+    <value>Positional hit: {0}</value>
+  </data>
+  <data name="PositionalHelper_MissCue" xml:space="preserve">
+    <value>Positional miss: {0}</value>
+  </data>
+  <data name="PositionalHelper_CombatHitRatioMessage" xml:space="preserve">
+    <value>Positional hit rate: {0}/{1} ({2:0.0}%).</value>
+  </data>
+  <data name="PositionalHelper_LearnedComboedCue" xml:space="preserve">
+    <value>Learned comboed positional: {0}</value>
+  </data>
+  <data name="PositionalHelper_LearnedUncomboedCue" xml:space="preserve">
+    <value>Learned uncomboed positional: {0}</value>
+  </data>
+  <data name="PositionalHelper_EnableMoving" xml:space="preserve">
+    <value>Enable Moving</value>
+  </data>
+  <data name="PositionalHelper_MovePlaceholder" xml:space="preserve">
+    <value>Positional feedback preview</value>
+  </data>
+  <data name="PositionalHelper_ShowLearned" xml:space="preserve">
+    <value>Show Learned</value>
+  </data>
+  <data name="PositionalHelper_ShowHits" xml:space="preserve">
+    <value>Show Hits</value>
+  </data>
+  <data name="PositionalHelper_ShowMisses" xml:space="preserve">
+    <value>Show Misses</value>
   </data>
 </root>

@@ -1895,4 +1895,40 @@ VanillaPlus 版を使用するには、Hasel Tweaks でその機能を無効に�
   <data name="AethernetTeleport_ChatTeleportingTo" xml:space="preserve">
     <value>Teleporting to </value>
   </data>
+  <data name="ModificationDisplay_PositionalHelper" xml:space="preserve">
+    <value>ポジショナルヘルパー</value>
+  </data>
+  <data name="ModificationDescription_PositionalHelper" xml:space="preserve">
+    <value>レベルごとにアクション効果のポテンシー値を繰り返し学習し、最も高い値をポジショナル成功として扱います。</value>
+  </data>
+  <data name="PositionalHelper_SuccessCue" xml:space="preserve">
+    <value>方向指定成功：{0}</value>
+  </data>
+  <data name="PositionalHelper_MissCue" xml:space="preserve">
+    <value>方向指定失敗：{0}</value>
+  </data>
+  <data name="PositionalHelper_CombatHitRatioMessage" xml:space="preserve">
+    <value>方向指定の成功率: {0}/{1} ({2:0.0}%)。</value>
+  </data>
+  <data name="PositionalHelper_LearnedComboedCue" xml:space="preserve">
+    <value>コンボ中の方向指定を学習：{0}</value>
+  </data>
+  <data name="PositionalHelper_LearnedUncomboedCue" xml:space="preserve">
+    <value>非コンボ時の方向指定を学習：{0}</value>
+  </data>
+  <data name="PositionalHelper_EnableMoving" xml:space="preserve">
+    <value>移動を有効にする</value>
+  </data>
+  <data name="PositionalHelper_MovePlaceholder" xml:space="preserve">
+    <value>位置フィードバックのプレビュー</value>
+  </data>
+  <data name="PositionalHelper_ShowLearned" xml:space="preserve">
+    <value>学習通知を表示</value>
+  </data>
+  <data name="PositionalHelper_ShowHits" xml:space="preserve">
+    <value>成功を表示</value>
+  </data>
+  <data name="PositionalHelper_ShowMisses" xml:space="preserve">
+    <value>失敗を表示</value>
+  </data>
 </root>

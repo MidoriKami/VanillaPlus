@@ -3167,6 +3167,15 @@ namespace Resources {
         }
         
         /// <summary>
+        ///     Looks up a localized string similar to Indicates when positionals are hit or missed, this feature automatically learns which skills have positionals and self-updates. To learn an action, simply hit and miss a positional..
+        /// </summary>
+        internal static string ModificationDescription_PositionalHelper {
+            get {
+                return ResourceManager.GetString("ModificationDescription_PositionalHelper", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///     Looks up a localized string similar to Displays a list of all available quests for the currently occupied zone..
         /// </summary>
         internal static string ModificationDescription_QuestListWindow {
@@ -3938,6 +3947,15 @@ namespace Resources {
         }
         
         /// <summary>
+        ///     Looks up a localized string similar to Positional Helper.
+        /// </summary>
+        internal static string ModificationDisplay_PositionalHelper {
+            get {
+                return ResourceManager.GetString("ModificationDisplay_PositionalHelper", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///     Looks up a localized string similar to Quest List Window.
         /// </summary>
         internal static string ModificationDisplay_QuestListWindow {
@@ -4483,6 +4501,96 @@ namespace Resources {
         internal static string PetSize_OptionSmall {
             get {
                 return ResourceManager.GetString("PetSize_OptionSmall", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///     Looks up a localized string similar to Positional hit rate: {0}/{1} ({2:0.0}%)..
+        /// </summary>
+        internal static string PositionalHelper_CombatHitRatioMessage {
+            get {
+                return ResourceManager.GetString("PositionalHelper_CombatHitRatioMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///     Looks up a localized string similar to Enable Moving.
+        /// </summary>
+        internal static string PositionalHelper_EnableMoving {
+            get {
+                return ResourceManager.GetString("PositionalHelper_EnableMoving", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///     Looks up a localized string similar to Learned comboed positional: {0}.
+        /// </summary>
+        internal static string PositionalHelper_LearnedComboedCue {
+            get {
+                return ResourceManager.GetString("PositionalHelper_LearnedComboedCue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///     Looks up a localized string similar to Learned uncomboed positional: {0}.
+        /// </summary>
+        internal static string PositionalHelper_LearnedUncomboedCue {
+            get {
+                return ResourceManager.GetString("PositionalHelper_LearnedUncomboedCue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///     Looks up a localized string similar to Positional miss: {0}.
+        /// </summary>
+        internal static string PositionalHelper_MissCue {
+            get {
+                return ResourceManager.GetString("PositionalHelper_MissCue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///     Looks up a localized string similar to Positional feedback preview.
+        /// </summary>
+        internal static string PositionalHelper_MovePlaceholder {
+            get {
+                return ResourceManager.GetString("PositionalHelper_MovePlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///     Looks up a localized string similar to Show Hits.
+        /// </summary>
+        internal static string PositionalHelper_ShowHits {
+            get {
+                return ResourceManager.GetString("PositionalHelper_ShowHits", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///     Looks up a localized string similar to Show Learned.
+        /// </summary>
+        internal static string PositionalHelper_ShowLearned {
+            get {
+                return ResourceManager.GetString("PositionalHelper_ShowLearned", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///     Looks up a localized string similar to Show Misses.
+        /// </summary>
+        internal static string PositionalHelper_ShowMisses {
+            get {
+                return ResourceManager.GetString("PositionalHelper_ShowMisses", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///     Looks up a localized string similar to Positional hit: {0}.
+        /// </summary>
+        internal static string PositionalHelper_SuccessCue {
+            get {
+                return ResourceManager.GetString("PositionalHelper_SuccessCue", resourceCulture);
             }
         }
         
