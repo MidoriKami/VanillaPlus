@@ -631,6 +631,9 @@ VanillaPlus 版を使用するには、Simple Tweaks でその機能を無効に
   <data name="ModificationDescription_DotDurationOnActions" xml:space="preserve">
     <value>Shows the remaining duration of your damage-over-time effects on their corresponding hotbar actions for the current target.</value>
   </data>
+  <data name="ModificationDescription_PositionalHelper" xml:space="preserve">
+    <value>Indicates when positionals are hit or missed, this feature automatically learns which skills have positionals and self-updates. To learn an action, simply hit and miss a positional.</value>
+  </data>
   <data name="DoTHelper_LabelShowRemainingDotTimeAsRechargeTime" xml:space="preserve">
     <value>Show numeric DoT countdown</value>
   </data>
@@ -884,6 +887,9 @@ VanillaPlus 版を使用するには、Simple Tweaks でその機能を無効に
   </data>
   <data name="ModificationDisplay_DotHelper" xml:space="preserve">
     <value>DoT Helper</value>
+  </data>
+  <data name="ModificationDisplay_PositionalHelper" xml:space="preserve">
+    <value>Positional Helper</value>
   </data>
   <data name="ModificationDisplay_FasterScroll" xml:space="preserve">
     <value>高速スクロール</value>
@@ -1895,43 +1901,37 @@ VanillaPlus 版を使用するには、Hasel Tweaks でその機能を無効に�
   <data name="AethernetTeleport_ChatTeleportingTo" xml:space="preserve">
     <value>Teleporting to </value>
   </data>
-  <data name="ModificationDisplay_PositionalHelper" xml:space="preserve">
-    <value>ポジショナルヘルパー</value>
-  </data>
-  <data name="ModificationDescription_PositionalHelper" xml:space="preserve">
-    <value>レベルごとにアクション効果のポテンシー値を繰り返し学習し、最も高い値をポジショナル成功として扱います。</value>
-  </data>
   <data name="PositionalHelper_SuccessCue" xml:space="preserve">
-    <value>方向指定成功：{0}</value>
+    <value>Positional hit: {0}</value>
   </data>
   <data name="PositionalHelper_MissCue" xml:space="preserve">
-    <value>方向指定失敗：{0}</value>
+    <value>Positional miss: {0}</value>
   </data>
   <data name="PositionalHelper_CombatHitRatioMessage" xml:space="preserve">
-    <value>方向指定の成功率: {0}/{1} ({2:0.0}%)。</value>
+    <value>Positional hit rate: {0}/{1} ({2:0.0}%).</value>
   </data>
   <data name="PositionalHelper_LearnedComboedCue" xml:space="preserve">
-    <value>コンボ中の方向指定を学習：{0}</value>
+    <value>Learned comboed positional: {0}</value>
   </data>
   <data name="PositionalHelper_LearnedUncomboedCue" xml:space="preserve">
-    <value>非コンボ時の方向指定を学習：{0}</value>
+    <value>Learned uncomboed positional: {0}</value>
   </data>
   <data name="PositionalHelper_EnableMoving" xml:space="preserve">
-    <value>移動を有効にする</value>
+    <value>Enable Moving</value>
   </data>
   <data name="PositionalHelper_MovePlaceholder" xml:space="preserve">
-    <value>位置フィードバックのプレビュー</value>
+    <value>Positional feedback preview</value>
   </data>
   <data name="PositionalHelper_ShowLearned" xml:space="preserve">
-    <value>学習通知を表示</value>
+    <value>Show Learned</value>
   </data>
   <data name="PositionalHelper_ShowHits" xml:space="preserve">
-    <value>成功を表示</value>
+    <value>Show Hits</value>
   </data>
   <data name="PositionalHelper_ShowChatMessage" xml:space="preserve">
-    <value>戦闘時の命中率をチャットに表示</value>
+    <value>Show Combat Hit Rate in Chat</value>
   </data>
   <data name="PositionalHelper_ShowMisses" xml:space="preserve">
-    <value>失敗を表示</value>
+    <value>Show Misses</value>
   </data>
 </root>
