@@ -54,6 +54,7 @@ public class DoTHelper : GameModification {
         // We learn and cache DoTs but need to reset every game version to prevent stale data.
         var gameVersion = IDataManager.Get().GameData.Repositories.TryGetValue("ffxiv", out var repository) ? repository.Version : string.Empty;
         if (string.IsNullOrWhiteSpace(gameVersion) || !string.Equals(data.GameVersion, gameVersion, StringComparison.Ordinal)) {
+            IPluginLog.Get().Info("Reseting DoT data due to game version mismatch.");
             data.GameVersion = gameVersion;
             data.ActionStatuses = [];
             data.StatusDurations = [];

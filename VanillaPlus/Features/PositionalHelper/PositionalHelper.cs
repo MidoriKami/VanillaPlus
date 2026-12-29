@@ -42,7 +42,7 @@ public class PositionalHelper : GameModification {
 
         var gameVersion = IDataManager.Get().GameData.Repositories.TryGetValue("ffxiv", out var repository) ? repository.Version : string.Empty;
         if (gameVersion != data.GameVersion) {
-            IPluginLog.Get().Debug($"Reset positional learner data on enable for game data version '{gameVersion}', clearing {data.PotencyData.Count} action-level mappings.");
+            IPluginLog.Get().Info("Reseting positional data due to game version mismatch.");
             data.GameVersion = gameVersion;
             data.PotencyData.Clear();
             await data.Save();
