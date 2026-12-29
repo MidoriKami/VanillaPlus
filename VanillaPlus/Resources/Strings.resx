@@ -1925,6 +1925,9 @@ Must hold shift while right clicking to nav up.</value>
   <data name="PositionalHelper_ShowHits" xml:space="preserve">
     <value>Show Hits</value>
   </data>
+  <data name="PositionalHelper_ShowChatMessage" xml:space="preserve">
+    <value>Show Combat Hit Rate in Chat</value>
+  </data>
   <data name="PositionalHelper_ShowMisses" xml:space="preserve">
     <value>Show Misses</value>
   </data>

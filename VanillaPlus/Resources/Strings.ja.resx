@@ -1928,6 +1928,9 @@ VanillaPlus 版を使用するには、Hasel Tweaks でその機能を無効に�
   <data name="PositionalHelper_ShowHits" xml:space="preserve">
     <value>成功を表示</value>
   </data>
+  <data name="PositionalHelper_ShowChatMessage" xml:space="preserve">
+    <value>戦闘時の命中率をチャットに表示</value>
+  </data>
   <data name="PositionalHelper_ShowMisses" xml:space="preserve">
     <value>失敗を表示</value>
   </data>

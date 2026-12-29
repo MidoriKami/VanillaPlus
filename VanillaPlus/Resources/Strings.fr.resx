@@ -1925,6 +1925,9 @@ Vous devez maintenir la touche Maj enfoncée tout en cliquant avec le bouton dro
   <data name="PositionalHelper_ShowHits" xml:space="preserve">
     <value>Afficher les réussites</value>
   </data>
+  <data name="PositionalHelper_ShowChatMessage" xml:space="preserve">
+    <value>Afficher le taux de réussite du combat dans le chat</value>
+  </data>
   <data name="PositionalHelper_ShowMisses" xml:space="preserve">
     <value>Afficher les échecs</value>
   </data>

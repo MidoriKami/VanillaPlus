@@ -4566,6 +4566,15 @@ namespace Resources {
                 return ResourceManager.GetString("PositionalHelper_ShowHits", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Show Combat Hit Rate in Chat.
+        /// </summary>
+        internal static string PositionalHelper_ShowChatMessage {
+            get {
+                return ResourceManager.GetString("PositionalHelper_ShowChatMessage", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///     Looks up a localized string similar to Show Learned.

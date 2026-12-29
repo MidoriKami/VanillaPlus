@@ -110,6 +110,10 @@ public class PositionalHelper : GameModification {
             config?.ShowMiss = newValue;
             config?.Save();
         })
+        .CheckboxRow(Strings.PositionalHelper_ShowChatMessage, config?.ShowChatMessage ?? true, newValue => {
+            config?.ShowChatMessage = newValue;
+            config?.Save();
+        })
         .CheckboxRow(Strings.PositionalHelper_EnableMoving, config?.IsMoveable ?? false, newValue => {
             config?.IsMoveable = newValue;
             config?.Save();
@@ -120,7 +124,7 @@ public class PositionalHelper : GameModification {
 
         if (wasInCombat && !isInCombat) {
             var attempts = positionalHits + positionalMisses;
-            if (attempts is not 0) {
+            if (attempts is not 0 && (config?.ShowChatMessage ?? true)) {
                 var hitRatio = (float)positionalHits / attempts;
                 var message = Strings.PositionalHelper_CombatHitRatioMessage.Format(positionalHits, attempts, hitRatio * 100.0f);
 

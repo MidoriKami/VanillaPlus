@@ -11,6 +11,7 @@ public class PositionalHelperConfig : GameModificationConfig<PositionalHelperCon
     public bool ShowLearned = true;
     public bool ShowHit = true;
     public bool ShowMiss = true;
+    public bool ShowChatMessage = true;
 
     [JsonIgnore]
     public bool IsMoveable = false;

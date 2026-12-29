@@ -1925,6 +1925,9 @@
   <data name="PositionalHelper_ShowHits" xml:space="preserve">
     <value>显示成功</value>
   </data>
+  <data name="PositionalHelper_ShowChatMessage" xml:space="preserve">
+    <value>在聊天中显示战斗命中率</value>
+  </data>
   <data name="PositionalHelper_ShowMisses" xml:space="preserve">
     <value>显示失误</value>
   </data>
