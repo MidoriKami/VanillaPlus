@@ -631,6 +631,9 @@
   <data name="ModificationDescription_DotDurationOnActions" xml:space="preserve">
     <value>在对应热键栏技能上显示当前目标持续伤害效果的剩余时间。</value>
   </data>
+  <data name="ModificationDescription_PositionalHelper" xml:space="preserve">
+    <value>Indicates when positionals are hit or missed, this feature automatically learns which skills have positionals and self-updates. To learn an action, simply hit and miss a positional.</value>
+  </data>
   <data name="DoTHelper_LabelShowRemainingDotTimeAsRechargeTime" xml:space="preserve">
     <value>显示持续伤害倒计时数字</value>
   </data>
@@ -884,6 +887,9 @@
   </data>
   <data name="ModificationDisplay_DotHelper" xml:space="preserve">
     <value>持续伤害助手</value>
+  </data>
+  <data name="ModificationDisplay_PositionalHelper" xml:space="preserve">
+    <value>Positional Helper</value>
   </data>
   <data name="ModificationDisplay_FasterScroll" xml:space="preserve">
     <value>快速滚动条</value>
@@ -1892,43 +1898,37 @@
   <data name="AethernetTeleport_ChatTeleportingTo" xml:space="preserve">
     <value>正在传送至 </value>
   </data>
-  <data name="ModificationDisplay_PositionalHelper" xml:space="preserve">
-    <value>身位助手</value>
-  </data>
-  <data name="ModificationDescription_PositionalHelper" xml:space="preserve">
-    <value>按等级从重复的动作效果威力值中学习身位结果，并将观察到的较高值视为身位成功。</value>
-  </data>
   <data name="PositionalHelper_SuccessCue" xml:space="preserve">
-    <value>身位成功：{0}</value>
+    <value>Positional hit: {0}</value>
   </data>
   <data name="PositionalHelper_MissCue" xml:space="preserve">
-    <value>身位未命中：{0}</value>
+    <value>Positional miss: {0}</value>
   </data>
   <data name="PositionalHelper_CombatHitRatioMessage" xml:space="preserve">
-    <value>身位命中率：{0}/{1}（{2:0.0}%）。</value>
+    <value>Positional hit rate: {0}/{1} ({2:0.0}%).</value>
   </data>
   <data name="PositionalHelper_LearnedComboedCue" xml:space="preserve">
-    <value>已学习连击身位：{0}</value>
+    <value>Learned comboed positional: {0}</value>
   </data>
   <data name="PositionalHelper_LearnedUncomboedCue" xml:space="preserve">
-    <value>已学习非连击身位：{0}</value>
+    <value>Learned uncomboed positional: {0}</value>
   </data>
   <data name="PositionalHelper_EnableMoving" xml:space="preserve">
-    <value>启用移动</value>
+    <value>Enable Moving</value>
   </data>
   <data name="PositionalHelper_MovePlaceholder" xml:space="preserve">
-    <value>身位反馈预览</value>
+    <value>Positional feedback preview</value>
   </data>
   <data name="PositionalHelper_ShowLearned" xml:space="preserve">
-    <value>显示学习提示</value>
+    <value>Show Learned</value>
   </data>
   <data name="PositionalHelper_ShowHits" xml:space="preserve">
-    <value>显示成功</value>
+    <value>Show Hits</value>
   </data>
   <data name="PositionalHelper_ShowChatMessage" xml:space="preserve">
-    <value>在聊天中显示战斗命中率</value>
+    <value>Show Combat Hit Rate in Chat</value>
   </data>
   <data name="PositionalHelper_ShowMisses" xml:space="preserve">
-    <value>显示失误</value>
+    <value>Show Misses</value>
   </data>
 </root>
