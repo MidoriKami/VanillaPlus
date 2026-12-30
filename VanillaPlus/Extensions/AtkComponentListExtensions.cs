@@ -13,7 +13,7 @@ public static class AtkComponentListExtensions {
                 var rendererHeight = renderer->OwnerNode->AtkResNode.Height;
                 if (rendererHeight is 0) continue;
 
-                var targetHeight = renderer->OwnerNode->AtkResNode.Height + sizeAdjustment;
+                var targetHeight = renderer->OwnerNode->AtkResNode.Height + sizeAdjustment * 2.0f;
 
                 var requiredCapacity = targetHeight / rendererHeight + 2;
                 if (category.NodeCount >= requiredCapacity) continue;
