@@ -530,7 +530,7 @@ Exemples : Barre d'incantation, Barre de vie cible, Inventaire, Liste des tâche
     <value>Affiche tous les vents éthéréens disponibles sur la carte.</value>
   </data>
   <data name="ModificationDescription_SelectNextLootItem" xml:space="preserve">
-    <value>Automatically advance to the next loot item after clicking Need, Greed, or Pass.</value>
+    <value>Passer automatiquement à l'objet suivant après avoir cliqué sur Besoin, Cupidité ou Passer.</value>
   </data>
   <data name="ModificationDescription_SaddlebagSearchBar" xml:space="preserve">
     <value>Ajoute une barre de recherche à la fenêtre de la sacoche chocobo.</value>
@@ -632,7 +632,7 @@ Estompe également les actions indisponibles à cause de la synchronisation de n
     <value>Affiche la durée restante de vos effets de dégâts répétés sur les actions correspondantes de la barre d'action pour la cible actuelle.</value>
   </data>
   <data name="ModificationDescription_PositionalHelper" xml:space="preserve">
-    <value>Indicates when positionals are hit or missed, this feature automatically learns which skills have positionals and self-updates. To learn an action, simply hit and miss a positional.</value>
+    <value>Indique si les attaques positionnelles touchent ou ratent leur cible ; cette fonction apprend automatiquement quelles compétences ont des positionnelles et se met à jour toute seule. Pour qu'elle apprenne une action, il suffit de réussir puis de rater une positionnelle.</value>
   </data>
   <data name="DoTHelper_LabelShowRemainingDotTimeAsRechargeTime" xml:space="preserve">
     <value>Afficher le compte à rebours numérique des DoT</value>
@@ -889,7 +889,7 @@ Cette modification corrige cela en déclenchant toujours le clic normal en plus 
     <value>Aide DoT</value>
   </data>
   <data name="ModificationDisplay_PositionalHelper" xml:space="preserve">
-    <value>Positional Helper</value>
+    <value>Assistant Positionnel</value>
   </data>
   <data name="ModificationDisplay_FasterScroll" xml:space="preserve">
     <value>Défilement Plus Rapide</value>
@@ -1854,7 +1854,7 @@ Vous devez maintenir la touche Maj enfoncée tout en cliquant avec le bouton dro
     <value>Better Ultimate Raid Finder</value>
   </data>
   <data name="ModificationDescription_BetterUltimateRaidFinder" xml:space="preserve">
-    <value>Restructures the Raid Finder to show more duties at once.</value>
+    <value>Réorganise l'outil de recherche de raid pour afficher davantage de missions à la fois.</value>
   </data>
   <data name="ModificationDisplay_AethernetTeleport" xml:space="preserve">
     <value>Téléportation Éthérite</value>
@@ -1899,36 +1899,36 @@ Vous devez maintenir la touche Maj enfoncée tout en cliquant avec le bouton dro
     <value>Téléportation à </value>
   </data>
   <data name="PositionalHelper_SuccessCue" xml:space="preserve">
-    <value>Positional hit: {0}</value>
+    <value>Succès positionnels : {0}</value>
   </data>
   <data name="PositionalHelper_MissCue" xml:space="preserve">
-    <value>Positional miss: {0}</value>
+    <value>Échecs positionnels : {0}</value>
   </data>
   <data name="PositionalHelper_CombatHitRatioMessage" xml:space="preserve">
-    <value>Positional hit rate: {0}/{1} ({2:0.0}%).</value>
+    <value>Taux de succès positionnels : {0}/{1} ({2:0.0} %).</value>
   </data>
   <data name="PositionalHelper_LearnedComboedCue" xml:space="preserve">
-    <value>Learned comboed positional: {0}</value>
+    <value>Combo positionnel appris : {0}</value>
   </data>
   <data name="PositionalHelper_LearnedUncomboedCue" xml:space="preserve">
-    <value>Learned uncomboed positional: {0}</value>
+    <value>Position sans combo apprise : {0}</value>
   </data>
   <data name="PositionalHelper_EnableMoving" xml:space="preserve">
-    <value>Enable Moving</value>
+    <value>Activer le déplacement</value>
   </data>
   <data name="PositionalHelper_MovePlaceholder" xml:space="preserve">
-    <value>Positional feedback preview</value>
+    <value>Aperçu du retour positionnel</value>
   </data>
   <data name="PositionalHelper_ShowLearned" xml:space="preserve">
-    <value>Show Learned</value>
+    <value>Afficher les acquis</value>
   </data>
   <data name="PositionalHelper_ShowHits" xml:space="preserve">
-    <value>Show Hits</value>
+    <value>Afficher les résultats</value>
   </data>
   <data name="PositionalHelper_ShowChatMessage" xml:space="preserve">
-    <value>Show Combat Hit Rate in Chat</value>
+    <value>Afficher le taux de coups critiques dans le chat</value>
   </data>
   <data name="PositionalHelper_ShowMisses" xml:space="preserve">
-    <value>Show Misses</value>
+    <value>Afficher les manqués</value>
   </data>
 </root>
