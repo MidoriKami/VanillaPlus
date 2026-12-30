@@ -631,6 +631,9 @@ Estompe également les actions indisponibles à cause de la synchronisation de n
   <data name="ModificationDescription_DotDurationOnActions" xml:space="preserve">
     <value>Affiche la durée restante de vos effets de dégâts répétés sur les actions correspondantes de la barre d'action pour la cible actuelle.</value>
   </data>
+  <data name="ModificationDescription_PositionalHelper" xml:space="preserve">
+    <value>Indicates when positionals are hit or missed, this feature automatically learns which skills have positionals and self-updates. To learn an action, simply hit and miss a positional.</value>
+  </data>
   <data name="DoTHelper_LabelShowRemainingDotTimeAsRechargeTime" xml:space="preserve">
     <value>Afficher le compte à rebours numérique des DoT</value>
   </data>
@@ -884,6 +887,9 @@ Cette modification corrige cela en déclenchant toujours le clic normal en plus 
   </data>
   <data name="ModificationDisplay_DotHelper" xml:space="preserve">
     <value>Aide DoT</value>
+  </data>
+  <data name="ModificationDisplay_PositionalHelper" xml:space="preserve">
+    <value>Positional Helper</value>
   </data>
   <data name="ModificationDisplay_FasterScroll" xml:space="preserve">
     <value>Défilement Plus Rapide</value>
@@ -1892,43 +1898,37 @@ Vous devez maintenir la touche Maj enfoncée tout en cliquant avec le bouton dro
   <data name="AethernetTeleport_ChatTeleportingTo" xml:space="preserve">
     <value>Téléportation à </value>
   </data>
-  <data name="ModificationDisplay_PositionalHelper" xml:space="preserve">
-    <value>Assistant de position</value>
-  </data>
-  <data name="ModificationDescription_PositionalHelper" xml:space="preserve">
-    <value>Apprend les résultats positionnels à partir des valeurs de puissance répétées par niveau ; la valeur observée la plus élevée est considérée comme un positionnel réussi.</value>
-  </data>
   <data name="PositionalHelper_SuccessCue" xml:space="preserve">
-    <value>Positionnel réussi : {0}</value>
+    <value>Positional hit: {0}</value>
   </data>
   <data name="PositionalHelper_MissCue" xml:space="preserve">
-    <value>Positionnel manqué : {0}</value>
+    <value>Positional miss: {0}</value>
   </data>
   <data name="PositionalHelper_CombatHitRatioMessage" xml:space="preserve">
-    <value>Taux de réussite des positionnels : {0}/{1} ({2:0.0} %).</value>
+    <value>Positional hit rate: {0}/{1} ({2:0.0}%).</value>
   </data>
   <data name="PositionalHelper_LearnedComboedCue" xml:space="preserve">
-    <value>Positionnel appris en combo : {0}</value>
+    <value>Learned comboed positional: {0}</value>
   </data>
   <data name="PositionalHelper_LearnedUncomboedCue" xml:space="preserve">
-    <value>Positionnel appris hors combo : {0}</value>
+    <value>Learned uncomboed positional: {0}</value>
   </data>
   <data name="PositionalHelper_EnableMoving" xml:space="preserve">
-    <value>Activer le déplacement</value>
+    <value>Enable Moving</value>
   </data>
   <data name="PositionalHelper_MovePlaceholder" xml:space="preserve">
-    <value>Aperçu du retour de position</value>
+    <value>Positional feedback preview</value>
   </data>
   <data name="PositionalHelper_ShowLearned" xml:space="preserve">
-    <value>Afficher les apprentissages</value>
+    <value>Show Learned</value>
   </data>
   <data name="PositionalHelper_ShowHits" xml:space="preserve">
-    <value>Afficher les réussites</value>
+    <value>Show Hits</value>
   </data>
   <data name="PositionalHelper_ShowChatMessage" xml:space="preserve">
-    <value>Afficher le taux de réussite du combat dans le chat</value>
+    <value>Show Combat Hit Rate in Chat</value>
   </data>
   <data name="PositionalHelper_ShowMisses" xml:space="preserve">
-    <value>Afficher les échecs</value>
+    <value>Show Misses</value>
   </data>
 </root>
