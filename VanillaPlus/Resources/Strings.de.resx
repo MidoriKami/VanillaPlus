@@ -1910,6 +1910,24 @@ Must hold shift while right clicking to nav up.</value>
   <data name="PositionalHelper_EnableMoving" xml:space="preserve">
     <value>Enable Moving</value>
   </data>
+  <data name="PositionalHelper_EnablePreview" xml:space="preserve">
+    <value>Enable Preview</value>
+  </data>
+  <data name="PositionalHelper_TextEdge" xml:space="preserve">
+    <value>Text Edge</value>
+  </data>
+  <data name="PositionalHelper_TextGlare" xml:space="preserve">
+    <value>Text Glare</value>
+  </data>
+  <data name="PositionalHelper_TextGlow" xml:space="preserve">
+    <value>Text Glow</value>
+  </data>
+  <data name="PositionalHelper_HitColor" xml:space="preserve">
+    <value>Hit Text Color</value>
+  </data>
+  <data name="PositionalHelper_MissColor" xml:space="preserve">
+    <value>Miss Text Color</value>
+  </data>
   <data name="PositionalHelper_MovePlaceholder" xml:space="preserve">
     <value>Positional feedback preview</value>
   </data>
@@ -1921,5 +1939,20 @@ Must hold shift while right clicking to nav up.</value>
   </data>
   <data name="PositionalHelper_ShowMisses" xml:space="preserve">
     <value>Show Misses</value>
+  </data>
+  <data name="PositionalHelper_CategoryVisualStyle" xml:space="preserve">
+    <value>Visual Style</value>
+  </data>
+  <data name="PositionalHelper_LabelFont" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="PositionalHelper_LabelFontSize" xml:space="preserve">
+    <value>Font Size</value>
+  </data>
+  <data name="PositionalHelper_LabelScale" xml:space="preserve">
+    <value>Scale</value>
+  </data>
+  <data name="PositionalHelper_LabelTextOutline" xml:space="preserve">
+    <value>Text Outline</value>
   </data>
 </root>
