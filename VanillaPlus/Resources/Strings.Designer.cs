@@ -2633,7 +2633,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///     Looks up a localized string similar to Vanilla Plus Modification Browser.
+        ///     Looks up a localized string similar to Modification Browser.
         /// </summary>
         internal static string ModificationBrowser_Title {
             get {
@@ -4505,20 +4505,20 @@ namespace Resources {
         }
         
         /// <summary>
-        ///     Looks up a localized string similar to Positional hit rate: {0}/{1} ({2:0.0}%)..
-        /// </summary>
-        internal static string PositionalHelper_CombatHitRatioMessage {
-            get {
-                return ResourceManager.GetString("PositionalHelper_CombatHitRatioMessage", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///     Looks up a localized string similar to Visual Style.
         /// </summary>
         internal static string PositionalHelper_CategoryVisualStyle {
             get {
                 return ResourceManager.GetString("PositionalHelper_CategoryVisualStyle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Positional hit rate: {0}/{1} ({2:0.0}%)..
+        /// </summary>
+        internal static string PositionalHelper_CombatHitRatioMessage {
+            get {
+                return ResourceManager.GetString("PositionalHelper_CombatHitRatioMessage", resourceCulture);
             }
         }
 
@@ -4537,33 +4537,6 @@ namespace Resources {
         internal static string PositionalHelper_EnablePreview {
             get {
                 return ResourceManager.GetString("PositionalHelper_EnablePreview", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///     Looks up a localized string similar to Text Edge.
-        /// </summary>
-        internal static string PositionalHelper_TextEdge {
-            get {
-                return ResourceManager.GetString("PositionalHelper_TextEdge", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///     Looks up a localized string similar to Text Glare.
-        /// </summary>
-        internal static string PositionalHelper_TextGlare {
-            get {
-                return ResourceManager.GetString("PositionalHelper_TextGlare", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///     Looks up a localized string similar to Text Glow.
-        /// </summary>
-        internal static string PositionalHelper_TextGlow {
-            get {
-                return ResourceManager.GetString("PositionalHelper_TextGlow", resourceCulture);
             }
         }
 
@@ -4675,6 +4648,15 @@ namespace Resources {
             }
         }
         
+        /// <summary>
+        ///     Looks up a localized string similar to Text Glare.
+        /// </summary>
+        internal static string PositionalHelper_TextGlare {
+            get {
+                return ResourceManager.GetString("PositionalHelper_TextGlare", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///     Looks up a localized string similar to No Presets Saved.
         /// </summary>
