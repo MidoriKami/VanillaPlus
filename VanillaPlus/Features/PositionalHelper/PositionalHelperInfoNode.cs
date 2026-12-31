@@ -34,12 +34,26 @@ public sealed class PositionalHelperInfoNode : OverlayNode {
         base.OnSizeChanged();
 
         feedbackText.Size = Size;
+        Origin = Size / 2.0f;
     }
 
     protected override void OnUpdate() {
         EnableMoving = Config.IsMoveable;
 
-        if (Config.IsMoveable) {
+        if (Config.IsStyleDirty) {
+            Scale = new Vector2(Math.Clamp(Config.Scale, 0.5f, 3.0f));
+            Size = new Vector2(420.0f, 38.0f);
+
+            feedbackText.FontSize = (uint)Math.Clamp(Config.FontSize, 8, 48);
+            feedbackText.FontType = Config.FontType;
+            feedbackText.TextFlags = (Config.TextGlare ? TextFlags.Glare : TextFlags.None) | TextFlags.Edge;
+            feedbackText.TextOutlineColor = Config.TextOutlineColor;
+
+            Config.IsStyleDirty = false;
+        }
+
+        var showFeedback = DateTime.UtcNow < visibleUntil;
+        if (Config.IsMoveable || Config.EnablePreview && !showFeedback) {
             feedbackText.String = Strings.PositionalHelper_MovePlaceholder;
             feedbackText.TextColor = new Vector4(0.65f, 0.85f, 1.0f, 1.0f);
             IsVisible = true;
@@ -49,17 +63,13 @@ public sealed class PositionalHelperInfoNode : OverlayNode {
         feedbackText.String = currentMessage;
         feedbackText.TextColor = currentColor;
 
-        IsVisible = DateTime.UtcNow < visibleUntil;
+        IsVisible = showFeedback;
     }
 
     public void Show(ReadOnlySeString actionName, bool isSuccess) {
         var message = string.Format(isSuccess ? Strings.PositionalHelper_SuccessCue : Strings.PositionalHelper_MissCue, actionName);
 
-        var color = isSuccess
-            ? new Vector4(0.35f, 1.0f, 0.35f, 1.0f)
-            : new Vector4(1.0f, 0.35f, 0.35f, 1.0f);
-
-        Show(message, color);
+        Show(message, isSuccess ? Config.HitColor : Config.MissColor);
     }
 
     private void Show(string message, Vector4 color) {

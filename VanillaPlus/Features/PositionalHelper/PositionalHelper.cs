@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Linq;
 using System.Numerics;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
@@ -58,13 +59,15 @@ public class PositionalHelper : GameModification {
         if (config.Position == Vector2.Zero) {
             unsafe {
                 var screenSize = (Vector2)AtkStage.Instance()->ScreenSize;
-                config.Position = new Vector2((screenSize.X - 420.0f) / 2.0f, screenSize.Y * 0.68f);
+                var overlaySize = new Vector2(420.0f, 38.0f) * Math.Clamp(config.Scale, 0.5f, 3.0f);
+                config.Position = new Vector2((screenSize.X - overlaySize.X) / 2.0f, screenSize.Y * 0.68f);
             }
         }
 
         await INativeOverlayProvider.Get().AddNodeAsync(() => infoNode = new PositionalHelperInfoNode {
             Config = config,
             Size = new Vector2(420.0f, 38.0f),
+            Scale = new Vector2(config.Scale, config.Scale),
             Position = config.Position,
             OnMoveComplete = thisNode => {
                 config.Position = thisNode.Position;
@@ -129,10 +132,54 @@ public class PositionalHelper : GameModification {
             config?.ShowChatMessage = newValue;
             config?.Save();
         })
+        .CheckboxRow(Strings.PositionalHelper_EnablePreview, config?.EnablePreview ?? false, newValue => {
+            config?.EnablePreview = newValue;
+            config?.Save();
+        })
         .CheckboxRow(Strings.PositionalHelper_EnableMoving, config?.IsMoveable ?? false, newValue => {
             config?.IsMoveable = newValue;
             config?.Save();
-        });
+        })
+        .Spacer(10.0f)
+        .TextCentered(Strings.PositionalHelper_CategoryVisualStyle, 18)
+        .Spacer(2.0f)
+        .Separator()
+        .Spacer(6.0f)
+        .FloatSliderRow(Strings.PositionalHelper_LabelScale, config?.Scale ?? 1.0f, 0.5f, 3.0f, newValue => {
+            config?.Scale = newValue;
+            config?.IsStyleDirty = true;
+            config?.Save();
+        }, configureSlider: slider => slider.Step = 0.05f)
+        .IntSliderRow(Strings.PositionalHelper_LabelFontSize, config?.FontSize ?? 24, 8, 48, newValue => {
+            config?.FontSize = newValue;
+            config?.IsStyleDirty = true;
+            config?.Save();
+        }, configureSlider: slider => slider.Step = 1)
+        .CheckboxRow(Strings.PositionalHelper_TextGlare, config?.TextGlare ?? true, newValue => {
+            config?.TextGlare = newValue;
+            config?.IsStyleDirty = true;
+            config?.Save();
+        })
+        .ColorEditRow(Strings.PositionalHelper_HitColor, config?.HitColor ?? KnownColor.ForestGreen.Vector(), KnownColor.ForestGreen.Vector(), newValue => {
+            config?.HitColor = newValue;
+            config?.IsStyleDirty = true;
+            config?.Save();
+        })
+        .ColorEditRow(Strings.PositionalHelper_MissColor, config?.MissColor ?? KnownColor.OrangeRed.Vector(), KnownColor.OrangeRed.Vector(), newValue => {
+            config?.MissColor = newValue;
+            config?.IsStyleDirty = true;
+            config?.Save();
+        })
+        .ColorEditRow(Strings.PositionalHelper_LabelTextOutline, config?.TextOutlineColor ?? KnownColor.Black.Vector(), KnownColor.Black.Vector(), newValue => {
+            config?.TextOutlineColor = newValue;
+            config?.IsStyleDirty = true;
+            config?.Save();
+        })
+        .ComboRow(Strings.PositionalHelper_LabelFont, [.. Enum.GetValues<FontType>().Distinct()], config?.FontType ?? FontType.Axis, newValue => {
+            config?.FontType = newValue;
+            config?.IsStyleDirty = true;
+            config?.Save();
+        }, value => value.Description);
 
     private void OnFrameworkUpdate(IFramework framework) {
         var isInCombat = ICondition.Get().IsInCombat;
