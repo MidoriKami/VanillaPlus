@@ -262,7 +262,7 @@
     <value>Par {0}</value>
   </data>
   <data name="ModificationBrowser_Title" xml:space="preserve">
-    <value>Navigateur de Modifications de Vanilla Plus</value>
+    <value>Modification Browser</value>
   </data>
   <data name="ModificationType_Debug" xml:space="preserve">
     <value>Débogage</value>
