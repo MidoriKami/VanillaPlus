@@ -1913,14 +1913,8 @@ Must hold shift while right clicking to nav up.</value>
   <data name="PositionalHelper_EnablePreview" xml:space="preserve">
     <value>Enable Preview</value>
   </data>
-  <data name="PositionalHelper_TextEdge" xml:space="preserve">
-    <value>Text Edge</value>
-  </data>
   <data name="PositionalHelper_TextGlare" xml:space="preserve">
     <value>Text Glare</value>
-  </data>
-  <data name="PositionalHelper_TextGlow" xml:space="preserve">
-    <value>Text Glow</value>
   </data>
   <data name="PositionalHelper_HitColor" xml:space="preserve">
     <value>Hit Text Color</value>

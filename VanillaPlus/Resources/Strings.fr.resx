@@ -1913,14 +1913,8 @@ Vous devez maintenir la touche Maj enfoncée tout en cliquant avec le bouton dro
   <data name="PositionalHelper_EnablePreview" xml:space="preserve">
     <value>Activer l'aperçu</value>
   </data>
-  <data name="PositionalHelper_TextEdge" xml:space="preserve">
-    <value>Texte Edge</value>
-  </data>
   <data name="PositionalHelper_TextGlare" xml:space="preserve">
     <value>Texte Glare</value>
-  </data>
-  <data name="PositionalHelper_TextGlow" xml:space="preserve">
-    <value>Texte Glow</value>
   </data>
   <data name="PositionalHelper_HitColor" xml:space="preserve">
     <value>Couleur du texte réussi</value>
