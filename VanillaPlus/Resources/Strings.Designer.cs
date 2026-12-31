@@ -4523,24 +4523,6 @@ namespace Resources {
         }
         
         /// <summary>
-        ///     Looks up a localized string similar to Learned comboed positional: {0}.
-        /// </summary>
-        internal static string PositionalHelper_LearnedComboedCue {
-            get {
-                return ResourceManager.GetString("PositionalHelper_LearnedComboedCue", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///     Looks up a localized string similar to Learned uncomboed positional: {0}.
-        /// </summary>
-        internal static string PositionalHelper_LearnedUncomboedCue {
-            get {
-                return ResourceManager.GetString("PositionalHelper_LearnedUncomboedCue", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///     Looks up a localized string similar to Positional miss: {0}.
         /// </summary>
         internal static string PositionalHelper_MissCue {
@@ -4559,15 +4541,6 @@ namespace Resources {
         }
         
         /// <summary>
-        ///     Looks up a localized string similar to Show Hits.
-        /// </summary>
-        internal static string PositionalHelper_ShowHits {
-            get {
-                return ResourceManager.GetString("PositionalHelper_ShowHits", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///     Looks up a localized string similar to Show Combat Hit Rate in Chat.
         /// </summary>
         internal static string PositionalHelper_ShowChatMessage {
@@ -4577,11 +4550,11 @@ namespace Resources {
         }
         
         /// <summary>
-        ///     Looks up a localized string similar to Show Learned.
+        ///     Looks up a localized string similar to Show Hits.
         /// </summary>
-        internal static string PositionalHelper_ShowLearned {
+        internal static string PositionalHelper_ShowHits {
             get {
-                return ResourceManager.GetString("PositionalHelper_ShowLearned", resourceCulture);
+                return ResourceManager.GetString("PositionalHelper_ShowHits", resourceCulture);
             }
         }
         

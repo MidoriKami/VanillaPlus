@@ -1907,20 +1907,11 @@ Must hold shift while right clicking to nav up.</value>
   <data name="PositionalHelper_CombatHitRatioMessage" xml:space="preserve">
     <value>Positional hit rate: {0}/{1} ({2:0.0}%).</value>
   </data>
-  <data name="PositionalHelper_LearnedComboedCue" xml:space="preserve">
-    <value>Learned comboed positional: {0}</value>
-  </data>
-  <data name="PositionalHelper_LearnedUncomboedCue" xml:space="preserve">
-    <value>Learned uncomboed positional: {0}</value>
-  </data>
   <data name="PositionalHelper_EnableMoving" xml:space="preserve">
     <value>Enable Moving</value>
   </data>
   <data name="PositionalHelper_MovePlaceholder" xml:space="preserve">
     <value>Positional feedback preview</value>
-  </data>
-  <data name="PositionalHelper_ShowLearned" xml:space="preserve">
-    <value>Show Learned</value>
   </data>
   <data name="PositionalHelper_ShowHits" xml:space="preserve">
     <value>Show Hits</value>

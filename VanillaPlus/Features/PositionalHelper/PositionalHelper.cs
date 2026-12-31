@@ -1,18 +1,23 @@
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Numerics;
+using System.Runtime.InteropServices;
 using System.Threading.Tasks;
+using Dalamud.Game;
 using Dalamud.Hooking;
 using Dalamud.Interface;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Character;
+using FFXIVClientStructs.FFXIV.Client.Game.Control;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Controls.Builders;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 using Action = Lumina.Excel.Sheets.Action;
+using ActionTransient = Lumina.Excel.Sheets.ActionTransient;
 
 namespace VanillaPlus.Features.PositionalHelper;
 
@@ -28,7 +33,10 @@ public class PositionalHelper : GameModification {
     private PositionalHelperData? data;
     private PositionalHelperConfig? config;
 
+    private Hook<ActionManager.Delegates.UseActionLocation>? actionUseHook;
     private Hook<ActionEffectHandler.Delegates.Receive>? actionEffectHook;
+
+    private UsedActionData? lastUsedAction;
 
     private PositionalHelperInfoNode? infoNode;
 
@@ -42,9 +50,8 @@ public class PositionalHelper : GameModification {
 
         var gameVersion = IDataManager.Get().GameData.Repositories.TryGetValue("ffxiv", out var repository) ? repository.Version : string.Empty;
         if (gameVersion != data.GameVersion) {
-            IPluginLog.Get().Info("Resetting positional data due to game version mismatch.");
+            data.PositionalActions = GeneratePositionalActionList();
             data.GameVersion = gameVersion;
-            data.PotencyData.Clear();
             await data.Save();
         }
 
@@ -66,6 +73,15 @@ public class PositionalHelper : GameModification {
         }, 4);
 
         unsafe {
+            actionUseHook = IGameInteropProvider.Get().HookFromAddress<ActionManager.Delegates.UseActionLocation>(
+                ActionManager.MemberFunctionPointers.UseActionLocation,
+                OnUseActionLocation
+            );
+        }
+
+        await actionUseHook.EnableAsync();
+
+        unsafe {
             actionEffectHook = IGameInteropProvider.Get().HookFromAddress<ActionEffectHandler.Delegates.Receive>(
                 ActionEffectHandler.MemberFunctionPointers.Receive,
                 OnReceiveActionEffect
@@ -74,13 +90,14 @@ public class PositionalHelper : GameModification {
 
         await actionEffectHook.EnableAsync();
 
-        wasInCombat = ICondition.Get().IsInCombat;
-
         IFramework.Get().Update += OnFrameworkUpdate;
     }
 
     public override async Task OnDisableAsync() {
         IFramework.Get().Update -= OnFrameworkUpdate;
+
+        await actionUseHook.DisposeAsync();
+        actionUseHook = null;
 
         await actionEffectHook.DisposeAsync();
         actionEffectHook = null;
@@ -92,16 +109,14 @@ public class PositionalHelper : GameModification {
         positionalHits = 0;
         positionalMisses = 0;
 
+        lastUsedAction = null;
+
         data = null;
         config = null;
     }
 
     public override void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
         .Spacer(10.0f)
-        .CheckboxRow(Strings.PositionalHelper_ShowLearned, config?.ShowLearned ?? true, newValue => {
-            config?.ShowLearned = newValue;
-            config?.Save();
-        })
         .CheckboxRow(Strings.PositionalHelper_ShowHits, config?.ShowHit ?? true, newValue => {
             config?.ShowHit = newValue;
             config?.Save();
@@ -146,169 +161,124 @@ public class PositionalHelper : GameModification {
         wasInCombat = isInCombat;
     }
 
-    private unsafe void OnReceiveActionEffect(uint casterEntityId, Character* casterPtr, Vector3* targetPos, ActionEffectHandler.Header* header, ActionEffectHandler.TargetEffects* effects, GameObjectId* targetEntityIds) {
-        var actionManager = ActionManager.Instance();
-        var comboActionId = actionManager->Combo.Action;
-        var comboTimer = actionManager->Combo.Timer;
-
-        actionEffectHook!.Original(casterEntityId, casterPtr, targetPos, header, effects, targetEntityIds);
-
-        var hasModifiedData = false;
+    private unsafe bool OnUseActionLocation(ActionManager* actionManager, ActionType actionType, uint actionId, ulong targetId, Vector3* location, uint extraParam, byte a7) {
+        var result = actionUseHook!.Original(actionManager, actionType, actionId, targetId, location, extraParam, a7);
 
         try {
-            if (data is null) return;
+            if (data is null) return result;
+            lastUsedAction = null;
 
-            var localPlayer = IObjectTable.Get().LocalPlayer;
-            if (localPlayer is null) return;
-            if (casterEntityId != localPlayer.EntityId) return;
+            if (!data.PositionalActions.TryGetValue(actionId, out var positionalSide)) return result;
 
-            var actionId = actionManager->GetAdjustedActionId(header->ActionId);
+            var targetObject = GameObjectManager.Instance()->Objects.GetObjectByEntityId((uint) targetId);
+            if (targetObject is null) return result;
 
-            var actionData = IDataManager.Get().GetExcelSheet<Action>().GetRowOrDefault(actionId);
-            if (actionData is not { ClassJobLevel: not 0 } actionRow) return;
+            var targetCharacter = targetObject->GetAsCharacter();
+            if (targetCharacter is null) return result;
 
-            var actionLevel = (int)actionRow.ClassJobLevel;
-            var requiredComboActionId = actionManager->GetAdjustedActionId(actionRow.ActionCombo.RowId);
-            var adjustedComboActionId = actionManager->GetAdjustedActionId(comboActionId);
-            var isComboed = requiredComboActionId is not 0 && comboTimer > 0.0f && adjustedComboActionId == requiredComboActionId;
+            // If target ignores positionals, basically if it has inverted nipple target indicator.
+            var targetFlags = Marshal.ReadByte((nint)targetCharacter, 0x236C);
+            if ((targetFlags & 8) != 0) return result;
 
-            if (!data.PotencyData.TryGetValue(actionLevel, out var levelActions)) {
-                levelActions = [];
-                data.PotencyData[actionLevel] = levelActions;
-            }
+            var playerObject = Control.GetLocalPlayer();
+            if (playerObject is null) return result;
 
-            var learningCueShown = false;
-            for (var targetIndex = 0; targetIndex < header->NumTargets; targetIndex++) {
-                var targetId = targetEntityIds[targetIndex].Id;
-                if (targetId is 0 or 0xE0000000) continue;
+            // True North
+            if (playerObject->StatusManager.HasStatus(1250)) return result;
 
-                var targetEffects = effects[targetIndex].Effects;
-                if (!HasDamageEffect(targetEffects)) continue;
+            lastUsedAction = new UsedActionData(
+                actionId,
+                actionManager->LastUsedActionSequence,
+                EvaluatePosition(
+                    positionalSide,
+                    playerObject->Position,
+                    targetObject->Position,
+                    ToDegrees(targetObject->Rotation)
+                )
+            );
+        }
+        catch (Exception e) {
+            IPluginLog.Get().Exception(e);
+        }
 
-                if (!levelActions.TryGetValue(actionId, out var actionEvidence)) {
-                    actionEvidence = new PositionalData();
-                    levelActions[actionId] = actionEvidence;
-                }
+        return result;
+    }
 
-                foreach (var effect in targetEffects) {
-                    if (effect.Type is not 0x03) continue;
+    private unsafe void OnReceiveActionEffect(uint casterEntityId, Character* casterPtr, Vector3* targetPos, ActionEffectHandler.Header* header, ActionEffectHandler.TargetEffects* effects, GameObjectId* targetEntityIds) {
+        actionEffectHook!.Original(casterEntityId, casterPtr, targetPos, header, effects, targetEntityIds);
 
-                    var potency = (int)effect.Param2;
-                    if (potency < 0) continue;
+        try {
+            if (config is null) return;
+            if (lastUsedAction is null) return;
+            if (Control.Instance()->LocalPlayerEntityId != casterEntityId) return;
+            if (header->SourceSequence != lastUsedAction.SequenceId) return;
 
-                    var wasLearned = IsLearned(actionEvidence, isComboed);
-                    var outcome = AddPotencySample(actionEvidence, potency, isComboed, out var newPotencyAdded);
-                    var learnedNow = !wasLearned && IsLearned(actionEvidence, isComboed);
-                    hasModifiedData |= newPotencyAdded;
+            switch (lastUsedAction.PositionalOutcome) {
+                case PositionalOutcome.Hit:
+                    positionalHits++;
 
-                    if (newPotencyAdded) {
-                        IPluginLog.Get().Debug($"Added positional potency value: action={actionId}, actionLevel={actionLevel}, comboed={isComboed}, potency={potency}.");
+                    if (config.ShowHit) {
+                        infoNode?.Show(lastUsedAction.ActionName, true);
                     }
+                    break;
 
-                    if (outcome is PositionalHitOutcome.Unknown) continue;
+                case PositionalOutcome.Miss:
+                    positionalMisses++;
 
-                    RecordHit(outcome);
-
-                    if (learnedNow && (config?.ShowLearned ?? true)) {
-                        IPluginLog.Get().Debug($"Learned positional mapping: action={actionId}, actionLevel={actionLevel}, comboed={isComboed}.");
-                        infoNode?.ShowLearned(actionRow.Name.ToString(), isComboed);
-                        learningCueShown = true;
+                    if (config.ShowMiss) {
+                        infoNode?.Show(lastUsedAction.ActionName, false);
                     }
-                    else if (!learningCueShown) {
-                        if (outcome is PositionalHitOutcome.Success && (config?.ShowHit ?? true)) {
-                            infoNode?.Show(actionRow.Name.ToString(), true);
-                        }
-                        else if (outcome is PositionalHitOutcome.Miss && (config?.ShowMiss ?? true)) {
-                            infoNode?.Show(actionRow.Name.ToString(), false);
-                        }
-                    }
-                }
-            }
-
-            if (hasModifiedData) {
-                data.Save();
+                    break;
             }
         }
-        catch (Exception exception) {
-            IPluginLog.Get().Error(exception, "Failed to process a resolved positional action effect.");
+        catch (Exception e) {
+            IPluginLog.Get().Exception(e);
         }
     }
 
-    private static bool HasDamageEffect(Span<ActionEffectHandler.Effect> targetEffects) {
-        foreach (var effect in targetEffects) {
-            if (effect.Type is 0x03) {
-                return true;
-            }
+    private static Dictionary<uint, PositionalSide> GeneratePositionalActionList() {
+        var transientActions = IDataManager.Get().GetExcelSheet<ActionTransient>(ClientLanguage.English);
+        Dictionary<uint, PositionalSide> positionalActions = [];
+
+        foreach (var action in IDataManager.Get().GetExcelSheet<Action>(ClientLanguage.English)) {
+            if (transientActions.GetRowOrDefault(action.RowId) is not { } transientAction) continue;
+
+            var description = transientAction.Description.ToString();
+
+            var requiresRear = description.Contains("from a target's rear", StringComparison.OrdinalIgnoreCase)
+                               || description.Contains("rear combo potency", StringComparison.OrdinalIgnoreCase);
+
+            var requiresFlank = description.Contains("from a target's flank", StringComparison.OrdinalIgnoreCase)
+                                || description.Contains("flank combo potency", StringComparison.OrdinalIgnoreCase);
+
+            if (requiresRear == requiresFlank) continue;
+
+            positionalActions[action.RowId] = requiresRear ? PositionalSide.Rear : PositionalSide.Flank;
         }
 
-        return false;
+        return positionalActions;
     }
 
-    private static PositionalHitOutcome AddPotencySample(PositionalData data, int potency, bool isComboed, out bool newPotencyAdded) {
-        if (potency < 0) {
-            newPotencyAdded = false;
-            return PositionalHitOutcome.Unknown;
-        }
+    private static PositionalOutcome EvaluatePosition(PositionalSide side, Vector3 playerPosition, Vector3 targetPosition, float targetRotationDegrees) {
+        var offsetX = playerPosition.X - targetPosition.X;
+        var offsetZ = playerPosition.Z - targetPosition.Z;
+        if (offsetX * offsetX + offsetZ * offsetZ < 0.01f) return PositionalOutcome.Unknown;
 
-        var potencyValues = isComboed ? data.ComboedPotencyValues : data.UncomboPotencyValues;
-        newPotencyAdded = potencyValues.Add(potency);
+        var angleFromFrontDegrees = MathF.Abs(MathF.IEEERemainder(ToDegrees(MathF.Atan2(offsetX, offsetZ)) - targetRotationDegrees, 360.0f));
 
-        return EvaluatePotencyHit(data, potency, isComboed);
+        var isInRequiredSide = side is PositionalSide.Rear
+                                   ? angleFromFrontDegrees > 135.0f
+                                   : angleFromFrontDegrees is > 45.0f and < 135.0f;
+
+        return isInRequiredSide ? PositionalOutcome.Hit : PositionalOutcome.Miss;
     }
 
-    private static PositionalHitOutcome EvaluatePotencyHit(PositionalData data, int potency, bool isComboed) {
-        if (potency < 0) return PositionalHitOutcome.Unknown;
-
-        var potencyValues = isComboed ? data.ComboedPotencyValues : data.UncomboPotencyValues;
-
-        if (!potencyValues.Contains(potency)) return PositionalHitOutcome.Unknown;
-        if (!IsLearned(data, isComboed)) return PositionalHitOutcome.Unknown;
-
-        var highestPotency = int.MinValue;
-        foreach (var observedPotency in potencyValues) {
-            if (observedPotency > highestPotency) {
-                highestPotency = observedPotency;
-            }
-        }
-
-        return potency == highestPotency ? PositionalHitOutcome.Success : PositionalHitOutcome.Miss;
-    }
-
-    /// <summary>
-    /// An action is learned when two or more distinct potency values have been observed.
-    /// Comboed and uncomboed values are stored separately.
-    /// </summary>
-    private static bool IsLearned(PositionalData data, bool isComboed) {
-        var potencyValues = isComboed ? data.ComboedPotencyValues : data.UncomboPotencyValues;
-        return potencyValues.Count >= 2;
-    }
-
-    private void RecordHit(PositionalHitOutcome outcome) {
-        if (!ICondition.Get().IsInCombat) return;
-
-        if (!wasInCombat) {
-            positionalHits = 0;
-            positionalMisses = 0;
-            wasInCombat = true;
-        }
-
-        if (outcome is PositionalHitOutcome.Success) {
-            positionalHits++;
-        }
-        else if (outcome is PositionalHitOutcome.Miss) {
-            positionalMisses++;
-        }
-    }
+    private static float ToDegrees(float angleInRadians)
+        => angleInRadians * (180.0f / MathF.PI);
 
     private static Vector4 GetHitRatioColor(float hitRatio) => hitRatio switch {
         >= 0.75f => KnownColor.MediumSeaGreen.Vector(),
         >= 0.5f => KnownColor.Gold.Vector(),
         _ => KnownColor.LightCoral.Vector(),
     };
-
-    private enum PositionalHitOutcome {
-        Unknown,
-        Success,
-        Miss,
-    }
 }

@@ -8,7 +8,6 @@ public class PositionalHelperConfig : GameModificationConfig<PositionalHelperCon
     protected override string FileName => "PositionalHelper";
 
     public Vector2 Position = Vector2.Zero;
-    public bool ShowLearned = true;
     public bool ShowHit = true;
     public bool ShowMiss = true;
     public bool ShowChatMessage = true;

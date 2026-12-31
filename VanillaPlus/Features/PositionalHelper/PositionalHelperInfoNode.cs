@@ -5,6 +5,7 @@ using Dalamud.Interface;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Overlays.UiOverlay;
+using Lumina.Text.ReadOnly;
 
 namespace VanillaPlus.Features.PositionalHelper;
 
@@ -51,7 +52,7 @@ public sealed class PositionalHelperInfoNode : OverlayNode {
         IsVisible = DateTime.UtcNow < visibleUntil;
     }
 
-    public void Show(string actionName, bool isSuccess) {
+    public void Show(ReadOnlySeString actionName, bool isSuccess) {
         var message = string.Format(isSuccess ? Strings.PositionalHelper_SuccessCue : Strings.PositionalHelper_MissCue, actionName);
 
         var color = isSuccess
@@ -59,12 +60,6 @@ public sealed class PositionalHelperInfoNode : OverlayNode {
             : new Vector4(1.0f, 0.35f, 0.35f, 1.0f);
 
         Show(message, color);
-    }
-
-    public void ShowLearned(string actionName, bool isComboed) {
-        var message = string.Format(isComboed ? Strings.PositionalHelper_LearnedComboedCue : Strings.PositionalHelper_LearnedUncomboedCue, actionName);
-
-        Show(message, new Vector4(0.65f, 0.85f, 1.0f, 1.0f));
     }
 
     private void Show(string message, Vector4 color) {
