@@ -51,9 +51,13 @@ public class HideMpBars : GameModification {
         }
 
         await paramController.EnableAsync();
+
+        IClientState.Get().EnterPvP += OnEnterPvP;
     }
 
     public override async Task OnDisableAsync() {
+        IClientState.Get().EnterPvP -= OnEnterPvP;
+
         await partyListController.DisposeAsyncSafe();
         partyListController = null;
 
@@ -81,7 +85,13 @@ public class HideMpBars : GameModification {
             ResetParamWidget();
         });
 
+    private static unsafe void OnEnterPvP() {
+        ResetParamWidget();
+        ResetPartyList();
+    }
+
     private unsafe void UpdatePartyList(AddonPartyList* addon) {
+        if (IClientState.Get().IsPvP) return;
         if (manaUsingClassJobs is null) return;
         if (IObjectTable.Get().LocalPlayer is not { ClassJob: { IsValid: true, Value: var classJob }, EntityId: var playerId } localPlayer) return;
 
@@ -104,6 +114,7 @@ public class HideMpBars : GameModification {
     }
 
     private unsafe void UpdateParamWidget(AddonParameterWidget* addon) {
+        if (IClientState.Get().IsPvP) return;
         if (manaUsingClassJobs is null) return;
         if (IObjectTable.Get().LocalPlayer is not { ClassJob: { IsValid: true, Value: var classJob } }) return;
 
