@@ -1911,10 +1911,10 @@ Vous devez maintenir la touche Maj enfoncée tout en cliquant avec le bouton dro
     <value>Activer le déplacement</value>
   </data>
   <data name="PositionalHelper_EnablePreview" xml:space="preserve">
-    <value>Enable Preview</value>
+    <value>Activer l'aperçu</value>
   </data>
   <data name="PositionalHelper_TextEdge" xml:space="preserve">
-    <value>Text Edge</value>
+    <value>Bord du texte</value>
   </data>
   <data name="PositionalHelper_TextGlare" xml:space="preserve">
     <value>Text Glare</value>
