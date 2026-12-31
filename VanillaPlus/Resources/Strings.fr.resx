@@ -1910,6 +1910,24 @@ Vous devez maintenir la touche Maj enfoncée tout en cliquant avec le bouton dro
   <data name="PositionalHelper_EnableMoving" xml:space="preserve">
     <value>Activer le déplacement</value>
   </data>
+  <data name="PositionalHelper_EnablePreview" xml:space="preserve">
+    <value>Activer l'aperçu</value>
+  </data>
+  <data name="PositionalHelper_TextEdge" xml:space="preserve">
+    <value>Texte Edge</value>
+  </data>
+  <data name="PositionalHelper_TextGlare" xml:space="preserve">
+    <value>Texte Glare</value>
+  </data>
+  <data name="PositionalHelper_TextGlow" xml:space="preserve">
+    <value>Texte Glow</value>
+  </data>
+  <data name="PositionalHelper_HitColor" xml:space="preserve">
+    <value>Couleur du texte réussi</value>
+  </data>
+  <data name="PositionalHelper_MissColor" xml:space="preserve">
+    <value>Couleur du texte manqué</value>
+  </data>
   <data name="PositionalHelper_MovePlaceholder" xml:space="preserve">
     <value>Aperçu du retour positionnel</value>
   </data>
@@ -1917,9 +1935,24 @@ Vous devez maintenir la touche Maj enfoncée tout en cliquant avec le bouton dro
     <value>Afficher les résultats</value>
   </data>
   <data name="PositionalHelper_ShowChatMessage" xml:space="preserve">
-    <value>Afficher le taux de coups critiques dans le chat</value>
+    <value>Afficher le taux de CC dans le chat</value>
   </data>
   <data name="PositionalHelper_ShowMisses" xml:space="preserve">
     <value>Afficher les manqués</value>
+  </data>
+  <data name="PositionalHelper_CategoryVisualStyle" xml:space="preserve">
+    <value>Style visuel</value>
+  </data>
+  <data name="PositionalHelper_LabelFont" xml:space="preserve">
+    <value>Police</value>
+  </data>
+  <data name="PositionalHelper_LabelFontSize" xml:space="preserve">
+    <value>Taille de la police</value>
+  </data>
+  <data name="PositionalHelper_LabelScale" xml:space="preserve">
+    <value>Échelle</value>
+  </data>
+  <data name="PositionalHelper_LabelTextOutline" xml:space="preserve">
+    <value>Contour du texte</value>
   </data>
 </root>
