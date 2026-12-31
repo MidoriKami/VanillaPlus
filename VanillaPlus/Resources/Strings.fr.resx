@@ -1914,19 +1914,19 @@ Vous devez maintenir la touche Maj enfoncée tout en cliquant avec le bouton dro
     <value>Activer l'aperçu</value>
   </data>
   <data name="PositionalHelper_TextEdge" xml:space="preserve">
-    <value>Bord du texte</value>
+    <value>Texte Edge</value>
   </data>
   <data name="PositionalHelper_TextGlare" xml:space="preserve">
-    <value>Text Glare</value>
+    <value>Texte Glare</value>
   </data>
   <data name="PositionalHelper_TextGlow" xml:space="preserve">
-    <value>Text Glow</value>
+    <value>Texte Glow</value>
   </data>
   <data name="PositionalHelper_HitColor" xml:space="preserve">
-    <value>Hit Text Color</value>
+    <value>Couleur du texte réussi</value>
   </data>
   <data name="PositionalHelper_MissColor" xml:space="preserve">
-    <value>Miss Text Color</value>
+    <value>Couleur du texte manqué</value>
   </data>
   <data name="PositionalHelper_MovePlaceholder" xml:space="preserve">
     <value>Aperçu du retour positionnel</value>
@@ -1935,24 +1935,24 @@ Vous devez maintenir la touche Maj enfoncée tout en cliquant avec le bouton dro
     <value>Afficher les résultats</value>
   </data>
   <data name="PositionalHelper_ShowChatMessage" xml:space="preserve">
-    <value>Afficher le taux de coups critiques dans le chat</value>
+    <value>Afficher le taux de CC dans le chat</value>
   </data>
   <data name="PositionalHelper_ShowMisses" xml:space="preserve">
     <value>Afficher les manqués</value>
   </data>
   <data name="PositionalHelper_CategoryVisualStyle" xml:space="preserve">
-    <value>Visual Style</value>
+    <value>Style visuel</value>
   </data>
   <data name="PositionalHelper_LabelFont" xml:space="preserve">
-    <value>Font</value>
+    <value>Police</value>
   </data>
   <data name="PositionalHelper_LabelFontSize" xml:space="preserve">
-    <value>Font Size</value>
+    <value>Taille de la police</value>
   </data>
   <data name="PositionalHelper_LabelScale" xml:space="preserve">
-    <value>Scale</value>
+    <value>Échelle</value>
   </data>
   <data name="PositionalHelper_LabelTextOutline" xml:space="preserve">
-    <value>Text Outline</value>
+    <value>Contour du texte</value>
   </data>
 </root>
