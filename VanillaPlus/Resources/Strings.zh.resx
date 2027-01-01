@@ -262,7 +262,7 @@
     <value>作者：{0}</value>
   </data>
   <data name="ModificationBrowser_Title" xml:space="preserve">
-    <value>Modification Browser</value>
+    <value>修改项浏览器</value>
   </data>
   <data name="ModificationType_Debug" xml:space="preserve">
     <value>调试</value>
@@ -530,7 +530,7 @@
     <value>在地图上显示所有可获取的风脉泉。</value>
   </data>
   <data name="ModificationDescription_SelectNextLootItem" xml:space="preserve">
-    <value>Automatically advance to the next loot item after clicking Need, Greed, or Pass.</value>
+    <value>点击 “需求”、“贪婪” 或 “放弃” 后，自动切换到下一件战利品。</value>
   </data>
   <data name="ModificationDescription_SaddlebagSearchBar" xml:space="preserve">
     <value>在陆行鸟鞍囊窗口添加搜索栏。</value>
@@ -632,7 +632,7 @@
     <value>在对应热键栏技能上显示当前目标持续伤害效果的剩余时间。</value>
   </data>
   <data name="ModificationDescription_PositionalHelper" xml:space="preserve">
-    <value>Indicates when positionals are hit or missed, this feature automatically learns which skills have positionals and self-updates. To learn an action, simply hit and miss a positional.</value>
+    <value>显示身位是否打中或打空；此功能会自动学习哪些技能有身位要求并自动更新。要学习某个技能，只需分别打中和打空一次身位。</value>
   </data>
   <data name="DoTHelper_LabelShowRemainingDotTimeAsRechargeTime" xml:space="preserve">
     <value>显示持续伤害倒计时数字</value>
@@ -889,7 +889,7 @@
     <value>持续伤害助手</value>
   </data>
   <data name="ModificationDisplay_PositionalHelper" xml:space="preserve">
-    <value>Positional Helper</value>
+    <value>身位助手</value>
   </data>
   <data name="ModificationDisplay_FasterScroll" xml:space="preserve">
     <value>快速滚动条</value>
@@ -1854,7 +1854,7 @@
     <value>更好的绝境战搜索器</value>
   </data>
   <data name="ModificationDescription_BetterUltimateRaidFinder" xml:space="preserve">
-    <value>Restructures the Raid Finder to show more duties at once.</value>
+    <value>重构高难度任务搜索器，使其一次显示更多副本。</value>
   </data>
   <data name="ModificationDisplay_AethernetTeleport" xml:space="preserve">
     <value>以太网传送</value>
@@ -1899,54 +1899,54 @@
     <value>正在传送至 </value>
   </data>
   <data name="PositionalHelper_SuccessCue" xml:space="preserve">
-    <value>Positional hit: {0}</value>
+    <value>身位打中：{0}</value>
   </data>
   <data name="PositionalHelper_MissCue" xml:space="preserve">
-    <value>Positional miss: {0}</value>
+    <value>身位打空：{0}</value>
   </data>
   <data name="PositionalHelper_CombatHitRatioMessage" xml:space="preserve">
-    <value>Positional hit rate: {0}/{1} ({2:0.0}%).</value>
+    <value>身位命中率：{0}/{1}（{2:0.0}%）。</value>
   </data>
   <data name="PositionalHelper_EnableMoving" xml:space="preserve">
-    <value>Enable Moving</value>
+    <value>启用移动</value>
   </data>
   <data name="PositionalHelper_EnablePreview" xml:space="preserve">
-    <value>Enable Preview</value>
+    <value>启用预览</value>
   </data>
   <data name="PositionalHelper_TextGlare" xml:space="preserve">
-    <value>Text Glare</value>
+    <value>文字渐变</value>
   </data>
   <data name="PositionalHelper_HitColor" xml:space="preserve">
-    <value>Hit Text Color</value>
+    <value>打中文本颜色</value>
   </data>
   <data name="PositionalHelper_MissColor" xml:space="preserve">
-    <value>Miss Text Color</value>
+    <value>打空文本颜色</value>
   </data>
   <data name="PositionalHelper_MovePlaceholder" xml:space="preserve">
-    <value>Positional feedback preview</value>
+    <value>身位反馈预览</value>
   </data>
   <data name="PositionalHelper_ShowHits" xml:space="preserve">
-    <value>Show Hits</value>
+    <value>显示打中</value>
   </data>
   <data name="PositionalHelper_ShowChatMessage" xml:space="preserve">
-    <value>Show Combat Hit Rate in Chat</value>
+    <value>在聊天框显示战斗身为命中率</value>
   </data>
   <data name="PositionalHelper_ShowMisses" xml:space="preserve">
-    <value>Show Misses</value>
+    <value>显示打空</value>
   </data>
   <data name="PositionalHelper_CategoryVisualStyle" xml:space="preserve">
-    <value>Visual Style</value>
+    <value>视觉样式</value>
   </data>
   <data name="PositionalHelper_LabelFont" xml:space="preserve">
-    <value>Font</value>
+    <value>字体</value>
   </data>
   <data name="PositionalHelper_LabelFontSize" xml:space="preserve">
-    <value>Font Size</value>
+    <value>字体大小</value>
   </data>
   <data name="PositionalHelper_LabelScale" xml:space="preserve">
-    <value>Scale</value>
+    <value>缩放</value>
   </data>
   <data name="PositionalHelper_LabelTextOutline" xml:space="preserve">
-    <value>Text Outline</value>
+    <value>文字描边</value>
   </data>
 </root>
