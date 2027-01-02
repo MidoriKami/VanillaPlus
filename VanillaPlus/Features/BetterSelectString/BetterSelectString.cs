@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
@@ -25,12 +26,23 @@ public class BetterSelectString : GameModification {
     private NativeListController? selectStringListController;
     private NativeListController? selectIconStringListController;
 
+    private readonly HashSet<VirtualKey> trackedKeys = [
+        VirtualKey.NUMPAD0, VirtualKey.NUMPAD1, VirtualKey.NUMPAD2, VirtualKey.NUMPAD3, VirtualKey.NUMPAD4,
+        VirtualKey.NUMPAD5, VirtualKey.NUMPAD6, VirtualKey.NUMPAD7, VirtualKey.NUMPAD8, VirtualKey.NUMPAD9,
+        VirtualKey.KEY_0, VirtualKey.KEY_1, VirtualKey.KEY_2, VirtualKey.KEY_3, VirtualKey.KEY_4,
+        VirtualKey.KEY_5, VirtualKey.KEY_6, VirtualKey.KEY_7, VirtualKey.KEY_8, VirtualKey.KEY_9,
+        VirtualKey.SHIFT,
+    ];
+
+    private bool isSelectStringActive;
+    private readonly HashSet<VirtualKey> capturedInputs = [];
+
     public override async Task OnEnableAsync() {
         unsafe {
             selectStringController = new DynamicAddonController {
                 AddonNames = [ "SelectString", "SelectIconString" ],
                 OnPostSetup = OnSelectStringSetup,
-                OnPostUpdate = UpdateSelectString,
+                OnPreUpdate = UpdateSelectString,
                 OnFinalize = OnSelectStringFinalize,
             };
         }
@@ -56,9 +68,13 @@ public class BetterSelectString : GameModification {
         }
 
         await selectIconStringListController.EnableAsync();
+
+        IFramework.Get().Update += OnFrameworkUpdate;
     }
 
     public override async Task OnDisableAsync() {
+        IFramework.Get().Update -= OnFrameworkUpdate;
+
         await selectStringListController.DisposeAsyncSafe();
         selectStringListController = null;
 
@@ -69,11 +85,31 @@ public class BetterSelectString : GameModification {
         selectIconStringListController = null;
     }
 
-    private static unsafe void OnSelectStringSetup(AtkUnitBase* addon)
-        => addon->Size += new Vector2(32.0f, 0.0f);
+    private void OnFrameworkUpdate(IFramework framework) {
+        if (!isSelectStringActive) return;
 
-    private static unsafe void OnSelectStringFinalize(AtkUnitBase* addon)
-        => addon->Size -= new Vector2(32.0f, 0.0f);
+        capturedInputs.Clear();
+
+        foreach (var trackedKey in trackedKeys) {
+            if (IKeyState.Get().IsVirtualKeyValid(trackedKey)) {
+                if (IKeyState.Get().GetRawValue(trackedKey) is not 0) {
+                    capturedInputs.Add(trackedKey);
+                }
+            }
+        }
+
+        IKeyState.Get().ResetKeyCombo(capturedInputs);
+    }
+
+    private unsafe void OnSelectStringSetup(AtkUnitBase* addon) {
+        addon->Size += new Vector2(32.0f, 0.0f);
+        isSelectStringActive = true;
+    }
+
+    private unsafe void OnSelectStringFinalize(AtkUnitBase* addon) {
+        addon->Size -= new Vector2(32.0f, 0.0f);
+        isSelectStringActive = false;
+    }
 
     private static unsafe AtkComponentListItemRenderer* GetListPopulator(AtkUnitBase* addon)
         => addon->GetComponentListById(3)->GetComponentItemRendererById(5);
@@ -94,37 +130,26 @@ public class BetterSelectString : GameModification {
         textNode->SetText(builtString);
     }
 
-    private static unsafe void UpdateSelectString(AtkUnitBase* addon) {
+    private unsafe void UpdateSelectString(AtkUnitBase* addon) {
         if (RaptureAtkModule.Instance()->IsTextInputActive()) return;
 
         var listComponent = addon->GetComponentListById(3);
         if (listComponent is null) return;
 
-        // Doesn't need to have any actual data, just needs to exist so the game can set it as "handled"
-        var isShiftPressed = IKeyState.Get().IsVirtualKeyValid(VirtualKey.SHIFT) && IKeyState.Get()[(int)VirtualKey.SHIFT];
-
         foreach (var index in Enumerable.Range(0, listComponent->ListLength)) {
             if (index >= 20) break;
-            if (isShiftPressed != index >= 10) continue;
+            if (capturedInputs.Contains(VirtualKey.SHIFT) != index >= 10) continue;
 
             var keyIndex = (index + 1) % 10;
 
             var topRowKey = VirtualKey.KEY_0 + (ushort)keyIndex;
-            var isTopRowKeyPressed = IKeyState.Get().IsVirtualKeyValid(topRowKey) && IKeyState.Get()[(int)topRowKey];
-
-            if (isTopRowKeyPressed) {
-                IKeyState.Get()[(int)topRowKey] = false;
-
+            if (capturedInputs.Contains(topRowKey)) {
                 ActivateButton(addon, index);
                 return;
             }
 
             var numpadKey = VirtualKey.NUMPAD0 + (ushort)keyIndex;
-            var isNumpadKeyPressed = IKeyState.Get().IsVirtualKeyValid(numpadKey) && IKeyState.Get()[(int)numpadKey];
-
-            if (isNumpadKeyPressed) {
-                IKeyState.Get()[(int)numpadKey] = false;
-
+            if (capturedInputs.Contains(numpadKey)) {
                 ActivateButton(addon, index);
                 return;
             }
