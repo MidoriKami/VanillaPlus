@@ -170,7 +170,7 @@ public class HUDPresets : GameModification {
         labelNode = null;
     }
 
-    private unsafe void LoadPreset() {
+    private unsafe void LoadPreset(TextButtonNode textButtonNode) {
         if (presetDropdownNode?.SelectedOption is null) return;
         if (presetDropdownNode.SelectedOption == HUDPresetManager.DefaultOption) return;
 
@@ -182,7 +182,7 @@ public class HUDPresets : GameModification {
         }
     }
 
-    private async void SaveCurrentLayout() {
+    private async void SaveCurrentLayout(TextButtonNode textButtonNode) {
         try {
             var newName = await RenameAddon.ShowAsync(CancellationToken, placeholderString: Strings.HUDPresets_PlaceholderNewPreset);
             if (newName is null) return;
@@ -197,14 +197,14 @@ public class HUDPresets : GameModification {
         }
     }
 
-    private void OverwriteSelectedPreset() {
+    private void OverwriteSelectedPreset(TextButtonNode textButtonNode) {
         if (presetDropdownNode?.SelectedOption is null) return;
         if (presetDropdownNode.SelectedOption == HUDPresetManager.DefaultOption) return;
 
         HUDPresetManager.SavePreset(presetDropdownNode.SelectedOption);
     }
 
-    private void DeleteSelectedPreset() {
+    private void DeleteSelectedPreset(TextButtonNode textButtonNode) {
         if (presetDropdownNode is null) return;
         if (presetDropdownNode.SelectedOption is null) return;
         if (presetDropdownNode.SelectedOption == HUDPresetManager.DefaultOption) return;

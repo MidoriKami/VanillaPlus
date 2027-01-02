@@ -38,6 +38,7 @@ public class FeatureErrorStateNode : ResNode {
         reloadButton = new CircleButtonNode {
             Icon = CircleButtonIcon.Refresh,
             TextTooltip = Strings.Tooltip_RetryCompatibility,
+            OnClick = RetryCompatibilityCheck,
         };
         reloadButton.AttachNode(this);
     }
@@ -62,13 +63,13 @@ public class FeatureErrorStateNode : ResNode {
         errorImageNode.TextTooltip = modification.ErrorMessage;
         reloadButton.IsVisible = modification.State is LoadedState.CompatError;
         reloadButton.IsEnabled = true;
-        reloadButton.OnClick = RetryCompatibilityCheck;
         UpdateTextLayout();
     }
 
-    private void RetryCompatibilityCheck() {
-        reloadButton.IsEnabled = false;
-        reloadButton.HideTooltip();
+    private void RetryCompatibilityCheck(CircleButtonNode circleButtonNode) {
+        circleButtonNode.IsEnabled = false;
+        circleButtonNode.HideTooltip();
+
         System.ModificationManager.ReloadConflictedModules();
     }
 

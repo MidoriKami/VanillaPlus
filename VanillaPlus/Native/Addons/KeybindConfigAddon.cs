@@ -119,7 +119,7 @@ public unsafe class KeybindConfigAddon : AbstractModalAddon<Keybind> {
             Position = ContentStartPosition + new Vector2(0.0f, ContentSize.Y - 26.0f),
             Size = new Vector2(100.0f, 24.0f),
             String = Strings.Common_Confirm,
-            OnClick = () => {
+            OnClick = _ => {
                 var newKeybind = new Keybind {
                     Key = combo.FirstOrNull(key => key.IsKey) ?? VirtualKey.NO_KEY,
                     Modifiers = [ .. combo.Where(key => key.IsModifier) ],
@@ -135,7 +135,7 @@ public unsafe class KeybindConfigAddon : AbstractModalAddon<Keybind> {
             Position = ContentStartPosition + new Vector2(ContentSize.X / 2.0f - 100.0f / 2.0f, ContentSize.Y - 26.0f),
             Size = new Vector2(100.0f, 24.0f),
             String = "Clear",
-            OnClick = () => {
+            OnClick = _ => {
                 var newKeybind = new Keybind {
                     Key = VirtualKey.NO_KEY,
                     Modifiers = [],
@@ -151,7 +151,7 @@ public unsafe class KeybindConfigAddon : AbstractModalAddon<Keybind> {
             Position = ContentStartPosition + new Vector2(ContentSize.X - 100.0f, ContentSize.Y - 26.0f),
             Size = new Vector2(100.0f, 24.0f),
             String = Strings.Common_Cancel,
-            OnClick = Close,
+            OnClick = _ => Close(),
         };
         cancelButtonNode.AttachNode(this);
 

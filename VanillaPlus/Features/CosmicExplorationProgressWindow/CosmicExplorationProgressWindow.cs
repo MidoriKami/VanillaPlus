@@ -64,7 +64,7 @@ public class CosmicExplorationProgressWindow : GameModification {
             AddColor = new Vector3(0.0f, -0.125f, 128f / 255f),
             Size = new Vector2(28.0f),
             Position = new Vector2(26.0f, 26.0f),
-            OnClick = progressAddon.Toggle,
+            OnClick = _ => progressAddon.Toggle(),
             TextTooltip = Strings.CosmicExplorationProgressWindow_HudButtonTooltip,
         };
 

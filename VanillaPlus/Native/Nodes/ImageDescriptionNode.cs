@@ -48,11 +48,11 @@ internal sealed class ImageDescriptionNode : ResNode {
         };
         frameNode.AttachNode(imageContainerNode);
 
-        previousImageButton = CreateGalleryButton(-90.0f, () => ChangeSelectedImage(-1));
+        previousImageButton = CreateGalleryButton(-90.0f, _ => ChangeSelectedImage(-1));
         previousImageButton.AttachNode(imageContainerNode);
         previousImageButton.IsVisible = imagePaths.Count > 1;
 
-        nextImageButton = CreateGalleryButton(90.0f, () => ChangeSelectedImage(1));
+        nextImageButton = CreateGalleryButton(90.0f, _ => ChangeSelectedImage(1));
         nextImageButton.AttachNode(imageContainerNode);
         nextImageButton.IsVisible = imagePaths.Count > 1;
 
@@ -105,7 +105,7 @@ internal sealed class ImageDescriptionNode : ResNode {
         description.Position = new Vector2(32.0f, sectionHeight + 16.0f);
     }
 
-    private static TextureButtonNode CreateGalleryButton(float rotationDegrees, Action onClick) {
+    private static TextureButtonNode CreateGalleryButton(float rotationDegrees, Action<TextureButtonNode> onClick) {
         var imageSize = new Vector2(48.0f, 28.0f);
         var button = new TextureButtonNode {
             Size = new Vector2(48.0f),

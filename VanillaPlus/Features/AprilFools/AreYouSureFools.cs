@@ -31,7 +31,7 @@ public class AreYouSureFools : FoolsModule {
                 Size = new Vector2(100.0f, 36.0f),
                 Position = ContentStartPosition + new Vector2(ContentSize.X / 2.0f - 100.0f / 2.0f, ContentSize.Y - 32.0f),
                 String = "Probably",
-                OnClick = Close,
+                OnClick = _ => Close(),
             }.AttachNode(this);
         }
     }

@@ -78,12 +78,12 @@ public class SeasonEventAddon : NativeAddon {
                         new TextButtonNode {
                             Width = 200.0f,
                             String = Strings.SeasonEventNotice_ButtonDismiss,
-                            OnClick = Close,
+                            OnClick = _ => Close(),
                         },
                         new TextButtonNode {
                             Width = 200.0f,
                             String = Strings.SeasonEventNotice_ButtonOpen,
-                            OnClick = System.ModificationBrowserAddon.Toggle,
+                            OnClick = _ => System.ModificationBrowserAddon.Toggle(),
                         },
                     ],
                 },

@@ -66,7 +66,7 @@ public class IndecisiveFools : FoolsModule {
                 String = buttonPhrase,
             };
 
-            newButton.OnClick = () => {
+            newButton.OnClick = _ => {
                 newButton.IsEnabled = false;
                 UIGlobals.PlayChatSoundEffect((uint)Random.Shared.Next(1, 17));
             };

@@ -113,7 +113,7 @@ public static class NodeBuilderIconExtensions {
             Position = new Vector2(60.0f, 74.0f),
             Size = new Vector2(140.0f, 24.0f),
             String = "Browse Icons",
-            OnClick = () => ICommandManager.Get().ProcessCommand("/xldata icons"),
+            OnClick = _ => ICommandManager.Get().ProcessCommand("/xldata icons"),
         };
         openIconDataButton.AttachNode(node);
 

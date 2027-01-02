@@ -6,6 +6,7 @@ using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Services.Controllers;
+using KamiToolKit.UI.Nodes.Components;
 using VanillaPlus.Classes;
 using VanillaPlus.Enums;
 
@@ -99,9 +100,8 @@ public class LockChatButton : GameModification {
             Size = new Vector2(20.0f, 24.0f),
             IsLocked = data.IsLocked,
             TextTooltip = data.IsLocked ? Strings.LockChatButton_TooltipUnlock : Strings.LockChatButton_TooltipLock,
+            OnClick = OnLockButtonClicked,
         };
-
-        mainPanelButton.OnClick = () => OnLockButtonClicked(mainPanelButton);
         mainPanelButton.AttachNode(&addon->AtkUnitBase);
     }
 
@@ -128,14 +128,14 @@ public class LockChatButton : GameModification {
         mainPanelButton = null;
     }
 
-    private void OnLockButtonClicked(PadlockButtonNode thisButton) {
+    private void OnLockButtonClicked(TextureButtonNode textureButtonNode) {
         if (data is null) return;
 
         data.IsLocked = !data.IsLocked;
         data.Save();
 
-        thisButton.TextTooltip = data.IsLocked ? Strings.LockChatButton_TooltipUnlock : Strings.LockChatButton_TooltipLock;
-        thisButton.ShowTooltip();
+        textureButtonNode.TextTooltip = data.IsLocked ? Strings.LockChatButton_TooltipUnlock : Strings.LockChatButton_TooltipLock;
+        textureButtonNode.ShowTooltip();
     }
 
     private unsafe void OnAddonControl(AtkEventListener* thisPtr, AtkEventType eventType, int eventParam, AtkEvent* atkEvent, AtkEventData* atkEventData) {

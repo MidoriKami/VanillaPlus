@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Services.Controllers;
+using KamiToolKit.UI.Nodes.Components;
 
 namespace VanillaPlus.Features.LockChatButton;
 
@@ -45,9 +46,8 @@ public class ChatPanelController : IAsyncDisposable {
             IsLocked = data.IsLocked,
             Position = new Vector2(positionX, positioningNode->Y + 2.0f * addonGlobalScale),
             TextTooltip = data.IsLocked ? Strings.LockChatButton_TooltipUnlock : Strings.LockChatButton_TooltipLock,
+            OnClick = OnLockButtonClicked,
         };
-
-        buttonNode.OnClick = () => OnLockButtonClicked(buttonNode);
         buttonNode.AttachNode(containerNode);
     }
 
@@ -60,7 +60,7 @@ public class ChatPanelController : IAsyncDisposable {
         buttonNode = null;
     }
 
-    private void OnLockButtonClicked(PadlockButtonNode thisButton) {
+    private void OnLockButtonClicked(TextureButtonNode thisButton) {
         data.IsLocked = !data.IsLocked;
         data.Save();
 

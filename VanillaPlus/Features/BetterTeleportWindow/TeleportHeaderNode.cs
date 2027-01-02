@@ -21,7 +21,7 @@ public unsafe class TeleportHeaderNode : SimpleComponentNode {
             Size = new Vector2(28.0f, 28.0f),
             Icon = CircleButtonIcon.GearCog,
             TextTooltip = IDataManager.Get().GetAddonText(8515), // "Open Teleport Settings"
-            OnClick = () => AgentTeleport.Instance()->AgentInterface.SendCommand(2, [3, 0, 0]),
+            OnClick = _ => AgentTeleport.Instance()->AgentInterface.SendCommand(2, [3, 0, 0]),
         };
         ticketConfigButton.AttachNode(this);
 

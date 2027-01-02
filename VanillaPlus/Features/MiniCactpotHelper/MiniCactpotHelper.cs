@@ -33,7 +33,7 @@ public class MiniCactpotHelper : GameModification {
     private int[]? boardState;
     private GameGrid? gameGrid;
     private Task? gameTask;
-    private ButtonBase? configButton;
+    private CircleButtonNode? configButton;
 
     public override async Task OnEnableAsync() {
         config = await MiniCactpotHelperConfig.Load();
@@ -118,7 +118,7 @@ public class MiniCactpotHelper : GameModification {
             Size = new Vector2(32.0f, 32.0f),
             Icon = CircleButtonIcon.GearCog,
             TextTooltip = Strings.Tooltip_ConfigEzMiniCactpot,
-            OnClick = System.ModificationBrowserAddon.Toggle,
+            OnClick = _ => System.ModificationBrowserAddon.Toggle(),
         };
         configButton.AttachNode(buttonContainerNode);
     }
