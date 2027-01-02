@@ -10,7 +10,7 @@ namespace VanillaPlus.DevFeatures.DebugGameModification;
 /// <summary>
 /// Debug Game Modification for use with playing around with ideas, DO NOT commit changes to this file
 /// </summary>
-public unsafe class DebugGameModification : GameModification {
+public class DebugGameModification : GameModification {
     public override ModificationInfo ModificationInfo => new() {
         DisplayName = "Debug Game Modification",
         Description = "A module for playing around and testing VanillaPlus features",
