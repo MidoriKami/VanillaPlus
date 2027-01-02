@@ -46,8 +46,8 @@ internal sealed class ModuleWarningNode : ResNode {
             retryCompatibilityButton = new CircleButtonNode {
                 Icon = CircleButtonIcon.Refresh,
                 TextTooltip = Strings.Tooltip_RetryCompatibility,
-                OnClick = RetryCompatibilityCheck,
             };
+            retryCompatibilityButton.OnClick = RetryCompatibilityCheck;
             retryCompatibilityButton.AttachNode(this);
         }
         else {
@@ -55,7 +55,7 @@ internal sealed class ModuleWarningNode : ResNode {
         }
     }
 
-    private async void RetryCompatibilityCheck(CircleButtonNode circleButtonNode) {
+    private async void RetryCompatibilityCheck() {
         var button = retryCompatibilityButton;
         if (button is null) return;
 

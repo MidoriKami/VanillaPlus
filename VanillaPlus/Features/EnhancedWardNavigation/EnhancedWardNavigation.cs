@@ -58,7 +58,7 @@ public class EnhancedWardNavigation : GameModification {
             Position = new Vector2(buttonX, buttonY),
             Size = new Vector2(56.0f, 28.0f),
             String = Strings.EnhancedWardNavigation_ButtonPrevious,
-            OnClick = _ => SetCurrentWard(),
+            OnClick = () => SetCurrentWard(),
             IsEnabled = false,
         };
         previousWardButtonNode.AttachNode(addon->RootNode);
@@ -67,7 +67,7 @@ public class EnhancedWardNavigation : GameModification {
             Position = new Vector2(buttonX + 60.0f, buttonY),
             Size = new Vector2(56.0f, 28.0f),
             String = Strings.EnhancedWardNavigation_ButtonNext,
-            OnClick = _ => SetCurrentWard(true),
+            OnClick = () => SetCurrentWard(true),
         };
         nextWardButtonNode.AttachNode(addon->RootNode);
     }

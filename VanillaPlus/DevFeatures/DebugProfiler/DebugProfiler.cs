@@ -95,13 +95,13 @@ public class DebugProfiler : GameModification {
                     configure.FitContents = true;
                 },
                 methodBuilder => methodBuilder
-                    .TextButton("Method", _ => SetSortColumn(SortColumn.Method), out methodSortButtonNode, configure => configure.AlignmentType = AlignmentType.Left),
+                    .TextButton("Method", () => SetSortColumn(SortColumn.Method), out methodSortButtonNode, configure => configure.AlignmentType = AlignmentType.Left),
                 lastBuilder => lastBuilder
-                    .TextButton("Last", _ => SetSortColumn(SortColumn.Last), out lastSortButtonNode, configure => configure.AlignmentType = AlignmentType.Center),
+                    .TextButton("Last", () => SetSortColumn(SortColumn.Last), out lastSortButtonNode, configure => configure.AlignmentType = AlignmentType.Center),
                 longestBuilder => longestBuilder
-                    .TextButton("Longest", _ => SetSortColumn(SortColumn.Longest), out longestSortButtonNode, configure => configure.AlignmentType = AlignmentType.Center),
+                    .TextButton("Longest", () => SetSortColumn(SortColumn.Longest), out longestSortButtonNode, configure => configure.AlignmentType = AlignmentType.Center),
                 averageBuilder => averageBuilder
-                    .TextButton("Average", _ => SetSortColumn(SortColumn.Average), out averageSortButtonNode, configure => configure.AlignmentType = AlignmentType.Center))
+                    .TextButton("Average", () => SetSortColumn(SortColumn.Average), out averageSortButtonNode, configure => configure.AlignmentType = AlignmentType.Center))
             .List([], out timingListNode, configure => {
                 configure.AutoResetScroll = false;
                 configure.EnableSelection = false;

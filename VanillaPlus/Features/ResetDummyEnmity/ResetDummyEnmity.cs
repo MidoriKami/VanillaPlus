@@ -71,7 +71,7 @@ public class ResetDummyEnmity : GameModification {
                 TextTooltip = Strings.ResetDummyEnmity_ResetEnmityToolTip,
                 IsVisible = false,
                 IsEnabled = false,
-                OnClick = _ => ResetDummy(i),
+                OnClick = () => ResetDummy(i),
             };
             button.AttachNode(&addon->AtkUnitBase);
 

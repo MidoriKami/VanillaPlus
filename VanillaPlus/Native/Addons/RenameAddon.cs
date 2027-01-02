@@ -26,7 +26,7 @@ public sealed class RenameAddon : AbstractModalAddon<string> {
         DepthLayer = 6;
     }
 
-    public static Task<string?> ShowAsync(CancellationToken cancellationToken = default, string defaultString = "", string placeholderString = "")
+    public static Task<string?> ShowAsync( CancellationToken cancellationToken = default, string defaultString = "", string placeholderString = "")
         => new RenameAddon(defaultString, placeholderString).ShowModalAsync(cancellationToken);
 
     protected override unsafe void OnSetup(AtkUnitBase* addon, Span<AtkValue> atkValueSpan) {
@@ -56,7 +56,7 @@ public sealed class RenameAddon : AbstractModalAddon<string> {
             Position = new Vector2(ContentStartPosition.X, targetYPos),
             Size = buttonSize,
             String = Strings.Common_Confirm,
-            OnClick = _ => OnConfirm(),
+            OnClick = OnConfirm,
         };
         confirmButton.AttachNode(this);
 
@@ -64,7 +64,7 @@ public sealed class RenameAddon : AbstractModalAddon<string> {
             Position = new Vector2(ContentSize.X - buttonSize.X + ContentPadding.X, targetYPos),
             Size = buttonSize,
             String = Strings.Common_Cancel,
-            OnClick = _ => Close(),
+            OnClick = Close,
         };
         cancelButton.AttachNode(this);
 

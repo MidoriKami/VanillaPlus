@@ -137,7 +137,7 @@ public class TeleportAddon(BetterTeleportWindowConfig config) : NativeAddon {
                 Height = 24.0f,
                 IsSelected = premadeOption == config.LastListMode,
                 String = premadeOption.Description,
-                OnClick = _ => OnPremadeOptionClicked(premadeOption),
+                OnClick = () => OnPremadeOptionClicked(premadeOption),
             };
 
             nodeList.Add(newSelectableOption);
@@ -167,7 +167,7 @@ public class TeleportAddon(BetterTeleportWindowConfig config) : NativeAddon {
             .Select(entry => new ListButtonNode {
                 Height = 24.0f,
                 String = entry.RegionName,
-                OnClick = _ => OnRegionEntryClicked(entry),
+                OnClick = () => OnRegionEntryClicked(entry),
             })
             .ToList();
 
